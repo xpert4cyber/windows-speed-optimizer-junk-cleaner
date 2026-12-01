@@ -403,13 +403,46 @@
       display: block;
     }
 
-    /* Sections */
-    section {
-      padding: 64px 0;
+    /* Sections — Visually Distinct Alternating Bands & Separators */
+    main > section {
+      position: relative;
+      padding: 76px 0;
+      scroll-margin-top: 76px;
+    }
+    main > section.hero {
+      padding: 60px 0 68px;
+      background:
+        radial-gradient(760px 420px at 14% 10%, rgba(0, 180, 255, 0.13), transparent 65%),
+        radial-gradient(640px 380px at 88% 20%, rgba(16, 185, 129, 0.10), transparent 65%);
+    }
+    main > section:not(.hero) {
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    main > section:not(.hero)::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(220px, 44%);
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, var(--cyan) 30%, var(--emerald) 70%, transparent 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+    main > section:nth-of-type(even) {
+      background:
+        radial-gradient(820px 360px at 85% 0%, rgba(14, 165, 233, 0.09), transparent 65%),
+        linear-gradient(180deg, #0b1428 0%, #0d1930 50%, #091224 100%);
+    }
+    main > section:nth-of-type(odd):not(.hero) {
+      background:
+        radial-gradient(820px 360px at 12% 0%, rgba(16, 185, 129, 0.08), transparent 65%),
+        linear-gradient(180deg, #050a16 0%, #070e1e 100%);
     }
     .section-head {
       max-width: 780px;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
     .eyebrow {
       display: inline-block;
@@ -667,8 +700,9 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 40px 0 54px;
+      background: #040812;
+      border-top: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 44px 0 54px;
       color: var(--text-2);
       font-size: 0.92rem;
     }
@@ -683,6 +717,72 @@
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
+      align-items: center;
+    }
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    /* Animated Rocket Go-To-Top Button */
+    .go-top-rocket {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(14, 28, 56, 0.96), rgba(7, 14, 29, 0.98));
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      color: var(--text-0);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(14, 165, 233, 0.16);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .go-top-rocket:hover {
+      transform: translateY(-3px);
+      border-color: var(--mint);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.28);
+    }
+    .go-top-rocket .top-rocket-ship {
+      transform-origin: 20px 18px;
+      animation: topRocketIdle 2.2s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+    .go-top-rocket:hover .top-rocket-ship {
+      transform: translateY(-3px);
+    }
+    .go-top-rocket .top-rocket-flame {
+      transform-origin: 20px 28px;
+      animation: flameFlicker 0.34s ease-in-out infinite;
+    }
+    .go-top-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      padding: 6px;
+      min-width: 52px;
+      min-height: 52px;
+      border-radius: 50%;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+    .go-top-float.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    @keyframes topRocketIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
     }
 
     /* Pure SVG + CSS Animations */
@@ -1313,20 +1413,51 @@
     </section>
   </main>
 
-  <footer>
+  <footer id="siteFooter">
     <div class="container footer-inner">
       <div>
         <strong style="color:var(--text-0);">WSOC — Windows Speed Optimizer &amp; Junk Cleaner (v2.0.0)</strong><br/>
         <span>Built for Windows 10 &amp; Windows 11 &bull; Open-Source Batch + PowerShell</span>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download .BAT</a>
-        <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">Releases (v2.0.0)</a>
-        <a href="sitemap.xml">Sitemap</a>
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download .BAT</a>
+          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">Releases (v2.0.0)</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </div>
+
+        <button class="go-top-rocket" id="goTopFooter" type="button" aria-label="Go to top of page" title="Launch back to top">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#070e1d" stroke="#1e3a5f" stroke-width="1.2"/>
+            <g class="top-rocket-ship">
+              <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
+              <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
+              <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
+              <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
+              <circle cx="20" cy="17.5" r="2.6" fill="#070e1d" stroke="#7dd3fc" stroke-width="1.2"/>
+              <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
+            </g>
+          </svg>
+          <span>Top</span>
+        </button>
       </div>
     </div>
   </footer>
+
+  <!-- Floating Rocket Go-To-Top Button (shows while scrolling; hides at footer so corner stays clean) -->
+  <button class="go-top-rocket go-top-float" id="goTopFloat" type="button" aria-label="Go to top of page" title="Launch back to top">
+    <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <g class="top-rocket-ship">
+        <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
+        <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
+        <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
+        <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
+        <circle cx="20" cy="17.5" r="2.6" fill="#070e1d" stroke="#7dd3fc" stroke-width="1.2"/>
+        <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
+      </g>
+    </svg>
+  </button>
 
   <script>
     (function () {
@@ -1400,6 +1531,41 @@
 
       wireCopy('copyCliBtn', function () { return cliPreview.textContent; }, 'Copy Command');
       wireCopy('copyShaBtn', function () { return document.getElementById('shaHash').textContent; }, 'Copy SHA-256');
+
+      var goTopFooter = document.getElementById('goTopFooter');
+      var goTopFloat = document.getElementById('goTopFloat');
+      var siteFooter = document.getElementById('siteFooter');
+      var footerVisible = false;
+
+      function scrollToTop() {
+        if (nav && nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (goTopFooter) goTopFooter.addEventListener('click', scrollToTop);
+      if (goTopFloat) goTopFloat.addEventListener('click', scrollToTop);
+
+      function syncFloatBtn() {
+        if (!goTopFloat) return;
+        if (window.scrollY > 360 && !footerVisible) {
+          goTopFloat.classList.add('is-visible');
+        } else {
+          goTopFloat.classList.remove('is-visible');
+        }
+      }
+
+      if (siteFooter && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          footerVisible = entries.some(function (e) { return e.isIntersecting; });
+          syncFloatBtn();
+        }, { threshold: 0.1 });
+        obs.observe(siteFooter);
+      }
+      window.addEventListener('scroll', syncFloatBtn, { passive: true });
+      syncFloatBtn();
     })();
   </script>
 </body>
