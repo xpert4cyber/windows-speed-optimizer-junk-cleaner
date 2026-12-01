@@ -11,6 +11,7 @@
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Third--Party%20Tools-0F172A?style=for-the-badge)](#why-wsoc-vs-generic-batch-cleaners)
 
 <p>
+  <a href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/"><strong>Live Website</strong></a> &bull;
   <a href="#why-wsoc-vs-generic-batch-cleaners">Why WSOC</a> &bull;
   <a href="#live-terminal-preview">Preview</a> &bull;
   <a href="#complete-a-z-strategy-map">A-Z Strategies</a> &bull;
@@ -111,10 +112,10 @@ Many "Windows Speed Booster" scripts copy outdated myths that slow down Windows 
 
 ## Quick Start
 
-1. **Download** [WSOC - Windows Speed Optimizer & Junk Cleaner.bat](./WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat) (or clone the repository):
+1. **Download** [WSOC - Windows Speed Optimizer & Junk Cleaner.bat](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat) (or clone the repository):
    ```powershell
-   git clone https://github.com/<YOUR-USERNAME>/<YOUR-REPO>.git
-   cd <YOUR-REPO>
+   git clone https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner.git
+   cd windows-speed-optimizer-junk-cleaner
    ```
 2. **Preview safely first (no changes made):**
    ```cmd

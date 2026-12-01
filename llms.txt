@@ -1,0 +1,14 @@
+# WSOC — Windows Speed Optimizer & Junk Cleaner
+
+> Official GitHub Pages portal for WSOC v2.0.0 (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`), a free, open-source, reversible Windows 10 and Windows 11 speed optimizer and A-Z junk cleaner.
+
+## Main Links
+- [Homepage](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/): Full interactive A-Z module explorer, Dry-Run CLI builder, comparison matrix, and FAQ.
+- [Download WSOC (.bat)](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat): Main Windows Batch + PowerShell script.
+- [GitHub Repository](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner): Source code, animated README, and issue tracker.
+- [Releases (v2.0.0)](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest): Standalone script, full ZIP package, and SHA-256 checksums.
+
+## Key Facts
+- Operating systems supported: Windows 10 and Windows 11 (including 24H2 and 26H2 without `wmic`).
+- Safety mechanisms: `/DRYRUN` preview mode, ACL-preserving directory cleaning, NTFS reparse-point skipping, pending-reboot guard for Windows Update, System Restore Point prompt, and 1-click `/RESTORE` rollback.
+- SHA-256 (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`): `B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36`
