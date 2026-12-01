@@ -159,7 +159,11 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      max-width: 100%;
+    }
     body {
       margin: 0;
       font-family: var(--font-sans);
@@ -170,7 +174,24 @@
       color: var(--text-0);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    code {
+      font-family: var(--font-mono);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .hero-grid > *,
+    .cards-grid > *,
+    .az-grid > *,
+    .faq-grid > *,
+    .az-item > div,
+    .verify-banner > *,
+    .cli-output-row > *,
+    .footer-inner > * {
+      min-width: 0;
+      max-width: 100%;
     }
 
     a { color: var(--sky); text-decoration: none; }
@@ -284,11 +305,12 @@
       align-items: center;
     }
     .badge-row {
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
       margin-bottom: 18px;
+      max-width: 100%;
     }
     .pill {
       display: inline-flex;
@@ -302,6 +324,7 @@
       background: rgba(14, 165, 233, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
+      max-width: 100%;
     }
     .pill-green {
       background: rgba(16, 185, 129, 0.12);
@@ -319,8 +342,8 @@
 
     h1 {
       margin: 0 0 16px;
-      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
-      line-height: 1.12;
+      font-size: clamp(1.75rem, 4.2vw, 3.35rem);
+      line-height: 1.14;
       letter-spacing: -0.025em;
       font-weight: 800;
     }
@@ -332,7 +355,7 @@
     }
     .hero-lead {
       margin: 0 0 26px;
-      font-size: 1.08rem;
+      font-size: clamp(0.96rem, 2vw, 1.08rem);
       color: var(--text-1);
       max-width: 62ch;
     }
@@ -349,10 +372,12 @@
       justify-content: center;
       gap: 10px;
       min-height: 48px;
-      padding: 0 22px;
+      max-width: 100%;
+      padding: 8px 20px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.96rem;
+      text-align: center;
       cursor: pointer;
       border: 1px solid transparent;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -387,16 +412,22 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
+    .trust-item svg { flex-shrink: 0; }
 
     /* Animated Enterprise SVG Stage */
     .hero-visual {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       background: linear-gradient(160deg, rgba(15, 25, 47, 0.92), rgba(7, 13, 26, 0.96));
       border: 1px solid var(--border-strong);
       border-radius: 22px;
       padding: 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
     }
+    svg { max-width: 100%; }
     .hero-visual svg {
       width: 100%;
       height: auto;
@@ -840,7 +871,14 @@
     }
 
     @media (max-width: 760px) {
-      .menu-btn { display: inline-flex; }
+      .navbar nav {
+        display: flex;
+        align-items: center;
+      }
+      .menu-btn {
+        display: inline-flex;
+        flex-shrink: 0;
+      }
       .nav-links {
         display: none;
         position: absolute;
@@ -848,14 +886,98 @@
         right: 0;
         top: 68px;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 6px;
         background: rgba(7, 13, 26, 0.98);
         border-bottom: 1px solid var(--border);
-        padding: 16px 20px;
+        padding: 14px 16px 18px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       }
       .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        border-radius: 8px;
+      }
+      .nav-links a.nav-cta {
+        justify-content: center;
+        margin-top: 6px;
+      }
+
+      main > section { padding: 52px 0; }
+      main > section.hero { padding: 36px 0 48px; }
       .cards-grid { grid-template-columns: 1fr; }
       .trust-grid { grid-template-columns: 1fr; }
+      .hero-visual { padding: 10px; border-radius: 16px; }
+
+      /* Mobile stacked comparison cards (zero horizontal overflow) */
+      .table-wrap { border: 0; background: transparent; overflow: visible; }
+      table, thead, tbody, th, td, tr { display: block; width: 100%; min-width: 0; }
+      thead { display: none; }
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 14px;
+        overflow: hidden;
+      }
+      td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 11px 14px;
+        text-align: right;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-2);
+        text-align: left;
+        flex: 0 0 44%;
+      }
+      td:first-child {
+        display: block;
+        text-align: left;
+        background: rgba(7, 13, 26, 0.72);
+        color: var(--text-0);
+      }
+      td:first-child::before { display: none; }
+
+      .footer-inner { align-items: flex-end; }
+      .footer-right {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+      }
+      .go-top-float { right: 14px; bottom: 14px; }
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 0 16px; }
+      .pill { font-size: 0.72rem; padding: 6px 12px; white-space: normal; }
+      .cta-group { flex-direction: column; }
+      .cta-group .btn,
+      .verify-banner .btn,
+      .cli-output-row .btn { width: 100%; }
+      .card, .faq-card, .cli-box, .verify-banner { padding: 18px 16px; }
+      .az-item { padding: 14px; gap: 12px; }
+      .az-letter { flex: 0 0 34px; height: 34px; font-size: 0.92rem; }
+      .cli-chip { width: 100%; text-align: left; }
+      td {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 4px;
+      }
+      td::before {
+        flex: none;
+        font-size: 0.78rem;
+      }
     }
   </style>
 </head>
@@ -875,15 +997,15 @@
         <span>WSOC <span style="color:var(--mint);font-weight:600;">v2.0</span></span>
       </a>
 
-      <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
       <nav aria-label="Primary navigation">
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
         <ul class="nav-links" id="primaryNav">
           <li><a href="#features">Features</a></li>
           <li><a href="#az-strategies">A–Z Modules</a></li>
@@ -1315,51 +1437,51 @@
             <tbody>
               <tr>
                 <td><strong>100% Open-Source Single File</strong></td>
-                <td class="wsoc-col">Yes (1 auditable <code>.bat</code>)</td>
-                <td>Closed source</td>
-                <td>Open source (installer)</td>
-                <td>Closed source (Store app)</td>
-                <td>Usually unverified pastes</td>
+                <td class="wsoc-col" data-label="WSOC v2.0">Yes (1 auditable <code>.bat</code>)</td>
+                <td data-label="CCleaner Free">Closed source</td>
+                <td data-label="BleachBit">Open source (installer)</td>
+                <td data-label="PC Manager">Closed source (Store app)</td>
+                <td data-label="Generic .bat">Usually unverified pastes</td>
               </tr>
               <tr>
                 <td><strong>Zero Install / Zero Background Service</strong></td>
-                <td class="wsoc-col">Yes (runs on demand)</td>
-                <td>Installs background tasks</td>
-                <td>Portable or installer</td>
-                <td>Installs resident service</td>
-                <td>Runs on demand</td>
+                <td class="wsoc-col" data-label="WSOC v2.0">Yes (runs on demand)</td>
+                <td data-label="CCleaner Free">Installs background tasks</td>
+                <td data-label="BleachBit">Portable or installer</td>
+                <td data-label="PC Manager">Installs resident service</td>
+                <td data-label="Generic .bat">Runs on demand</td>
               </tr>
               <tr>
                 <td><strong>Pre-Run <code>/DRYRUN</code> Simulation</strong></td>
-                <td class="wsoc-col">Yes (every module)</td>
-                <td>Analyze scan only</td>
-                <td>Preview option</td>
-                <td>Scan summary</td>
-                <td>Rarely supported</td>
+                <td class="wsoc-col" data-label="WSOC v2.0">Yes (every module)</td>
+                <td data-label="CCleaner Free">Analyze scan only</td>
+                <td data-label="BleachBit">Preview option</td>
+                <td data-label="PC Manager">Scan summary</td>
+                <td data-label="Generic .bat">Rarely supported</td>
               </tr>
               <tr>
                 <td><strong>Auto Backup &amp; 1-Click <code>/RESTORE</code></strong></td>
-                <td class="wsoc-col">Yes (Registry + Power + NTFS)</td>
-                <td>Manual .reg export</td>
-                <td>No registry tuning</td>
-                <td>Limited</td>
-                <td>Rarely supported</td>
+                <td class="wsoc-col" data-label="WSOC v2.0">Yes (Registry + Power + NTFS)</td>
+                <td data-label="CCleaner Free">Manual .reg export</td>
+                <td data-label="BleachBit">No registry tuning</td>
+                <td data-label="PC Manager">Limited</td>
+                <td data-label="Generic .bat">Rarely supported</td>
               </tr>
               <tr>
                 <td><strong>Windows 11 24H2+ Native (No <code>wmic</code>)</strong></td>
-                <td class="wsoc-col">Yes (100% <code>wmic</code>-free)</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td>Often breaks without <code>wmic</code></td>
+                <td class="wsoc-col" data-label="WSOC v2.0">Yes (100% <code>wmic</code>-free)</td>
+                <td data-label="CCleaner Free">Yes</td>
+                <td data-label="BleachBit">Yes</td>
+                <td data-label="PC Manager">Yes</td>
+                <td data-label="Generic .bat">Often breaks without <code>wmic</code></td>
               </tr>
               <tr>
                 <td><strong>Preserves Active Prefetch &amp; ACLs</strong></td>
-                <td class="wsoc-col">Yes (30+ day prune only)</td>
-                <td>Optional rules</td>
-                <td>Optional rules</td>
-                <td>Yes</td>
-                <td>Often wipes Prefetch/ACLs</td>
+                <td class="wsoc-col" data-label="WSOC v2.0">Yes (30+ day prune only)</td>
+                <td data-label="CCleaner Free">Optional rules</td>
+                <td data-label="BleachBit">Optional rules</td>
+                <td data-label="PC Manager">Yes</td>
+                <td data-label="Generic .bat">Often wipes Prefetch/ACLs</td>
               </tr>
             </tbody>
           </table>
@@ -1467,6 +1589,14 @@
         menuBtn.addEventListener('click', function () {
           var isOpen = nav.classList.toggle('open');
           menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            if (nav.classList.contains('open')) {
+              nav.classList.remove('open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
         });
       }
 
