@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" role="img" aria-label="Animated Windows Terminal Preview of WSOC Dry-Run and A-Z Optimization">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b111e"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b4ff"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <style>
+      .ui { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .term { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; font-size: 13.5px; }
+    </style>
+  </defs>
+
+  <!-- Outer Terminal Window -->
+  <rect x="6" y="6" width="1088" height="388" rx="14" fill="url(#termBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Windows Terminal Title Bar -->
+  <path d="M6 20 Q6 6 20 6 L1080 6 Q1094 6 1094 20 L1094 46 L6 46 Z" fill="#11192b"/>
+  <line x1="6" y1="46" x2="1094" y2="46" stroke="#1e293b" stroke-width="1"/>
+  <circle cx="28" cy="26" r="6" fill="#ef4444"/>
+  <circle cx="48" cy="26" r="6" fill="#f59e0b"/>
+  <circle cx="68" cy="26" r="6" fill="#10b981"/>
+
+  <rect x="96" y="13" width="380" height="26" rx="6" fill="#0b111e" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="112" y="30" fill="#e2e8f0" font-size="12" class="ui" font-weight="600">Administrator: WSOC A-Z Optimizer (/DRYRUN)</text>
+  <text x="900" y="30" fill="#64748b" font-size="12" class="term">Windows 10 / 11</text>
+
+  <!-- Command Prompt Line -->
+  <text x="26" y="76" class="term" fill="#38bdf8">C:\WSOC&gt;</text>
+  <text x="108" y="76" class="term" fill="#f8fafc">&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /ALL /DRYRUN /SILENT</text>
+
+  <!-- Animated Streaming Output Lines -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="106" class="term" fill="#94a3b8">[INFO] OS: Windows 11 Home / Pro (Build 26320) | RAM: 16 GB | Profile: Laptop/Desktop Aware</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.10;0.15;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="132" class="term" fill="#38bdf8">[A] Active System &amp; User Temp (ACL-Safe)</text>
+    <text x="415" y="132" class="term" fill="#34d399">[DRY-RUN] Preserves ACLs &amp; active 1h files</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.23;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="158" class="term" fill="#38bdf8">[B] Browser Disposable Caches</text>
+    <text x="415" y="158" class="term" fill="#34d399">[DRY-RUN] Keeps Cookies, Passwords &amp; History</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.26;0.31;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="184" class="term" fill="#38bdf8">[D] WU Download &amp; Delivery Optimization</text>
+    <text x="415" y="184" class="term" fill="#fbbf24">[GUARD] Checks pending reboot; keeps DataStore</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.34;0.39;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="210" class="term" fill="#38bdf8">[K-M] Safe cleanmgr + DISM WinSxS</text>
+    <text x="415" y="210" class="term" fill="#34d399">[DRY-RUN] Downloads protected | /StartComponentCleanup</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.42;0.47;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="236" class="term" fill="#34d399">[N-P] Network, SSD TRIM &amp; Power Plan</text>
+    <text x="415" y="236" class="term" fill="#34d399">[OK] autotuninglevel=normal | defrag /C /O /H</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.50;0.55;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="262" class="term" fill="#34d399">[Q-X] NTFS, Startup, Visuals &amp; Game Mode</text>
+    <text x="415" y="262" class="term" fill="#34d399">[OK] Reversible backup saved before reg edits</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.58;0.63;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <text x="26" y="288" class="term" fill="#34d399">[Y-Z] Storage Health &amp; Prefetch (30+ days)</text>
+    <text x="415" y="288" class="term" fill="#34d399">[OK] Low-space alert (&lt;15%) + active .pf kept</text>
+  </g>
+
+  <!-- Summary Banner & Animated Progress Bar -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.66;0.71;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <rect x="26" y="310" width="1048" height="36" rx="8" fill="#0d1e32" stroke="#0ea5e9" stroke-width="1"/>
+    <text x="42" y="333" class="term" fill="#e0f2fe">[SUMMARY] Dry-Run complete across 26 A-Z modules | Full Backup &amp; Restore Point ready</text>
+  </g>
+
+  <!-- Bottom Live Progress Meter -->
+  <text x="26" y="372" class="term" fill="#64748b">A-Z Pipeline:</text>
+  <rect x="142" y="361" width="840" height="10" rx="5" fill="#162033"/>
+  <rect x="142" y="361" width="24" height="10" rx="5" fill="url(#barGrad)">
+    <animate attributeName="width" values="24;840;840;24" keyTimes="0;0.68;0.94;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Blinking Cursor -->
+  <rect x="1002" y="357" width="10" height="17" rx="2" fill="#38bdf8">
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
+</svg>

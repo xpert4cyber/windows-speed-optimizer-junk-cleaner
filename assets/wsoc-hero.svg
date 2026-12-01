@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="WSOC - Windows Speed Optimizer and Junk Cleaner Animated Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1a"/>
+      <stop offset="50%" stop-color="#0d172a"/>
+      <stop offset="100%" stop-color="#091322"/>
+    </linearGradient>
+    <linearGradient id="winCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00b4ff"/>
+      <stop offset="100%" stop-color="#0078d4"/>
+    </linearGradient>
+    <linearGradient id="boostGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b4ff"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="sweepBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00b4ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0090ff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0090ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="8" y="8" width="1184" height="324" rx="22"/>
+    </clipPath>
+    <style>
+      .title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: 800; }
+      .sub { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .mono { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; font-weight: 600; }
+      @keyframes floatPane {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes dashSweep {
+        0% { stroke-dashoffset: 340; }
+        50% { stroke-dashoffset: 85; }
+        100% { stroke-dashoffset: 340; }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .pane-anim { animation: floatPane 4.2s ease-in-out infinite; }
+      .arc-anim { stroke-dasharray: 340; animation: dashSweep 3.8s ease-in-out infinite; }
+      .glow-anim { animation: pulseGlow 3s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect x="8" y="8" width="1184" height="324" rx="22" fill="url(#bgGrad)"/>
+
+    <!-- Subtle Ambient Orbs -->
+    <circle cx="210" cy="170" r="210" fill="url(#orbBlue)"/>
+    <circle cx="1010" cy="95" r="190" fill="url(#orbGreen)"/>
+
+    <!-- Subtle Tech Grid -->
+    <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+      <line x1="8" y1="68" x2="1192" y2="68"/>
+      <line x1="8" y1="128" x2="1192" y2="128"/>
+      <line x1="8" y1="188" x2="1192" y2="188"/>
+      <line x1="8" y1="248" x2="1192" y2="248"/>
+      <line x1="160" y1="8" x2="160" y2="332"/>
+      <line x1="360" y1="8" x2="360" y2="332"/>
+      <line x1="560" y1="8" x2="560" y2="332"/>
+      <line x1="760" y1="8" x2="760" y2="332"/>
+      <line x1="960" y1="8" x2="960" y2="332"/>
+    </g>
+
+    <!-- Animated Light Sweep Across Card -->
+    <rect x="-320" y="8" width="320" height="324" fill="url(#sweepBeam)">
+      <animate attributeName="x" values="-320;1260;-320" keyTimes="0;0.55;1" dur="7s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Left Windows Speed Ring + 4-Pane Emblem -->
+    <g transform="translate(155,170)">
+      <!-- Outer Gauge Track -->
+      <circle cx="0" cy="0" r="88" fill="#0b1426" stroke="#1e293b" stroke-width="10"/>
+      <!-- Animated Boost Arc -->
+      <circle cx="0" cy="0" r="88" fill="none" stroke="url(#boostGreen)" stroke-width="10" stroke-linecap="round" transform="rotate(-135)" class="arc-anim"/>
+      <!-- Inner Ring -->
+      <circle cx="0" cy="0" r="68" fill="#0d182d" stroke="#1e3a5f" stroke-width="1.5"/>
+
+      <!-- Windows 4-Pane Icon -->
+      <g class="pane-anim">
+        <rect x="-32" y="-32" width="29" height="29" rx="4" fill="url(#winCyan)"/>
+        <rect x="3" y="-32" width="29" height="29" rx="4" fill="url(#winCyan)" opacity="0.92"/>
+        <rect x="-32" y="3" width="29" height="29" rx="4" fill="url(#winCyan)" opacity="0.88"/>
+        <rect x="3" y="3" width="29" height="29" rx="4" fill="#10b981"/>
+      </g>
+
+      <!-- Orbiting Sparkle Dot -->
+      <circle cx="0" cy="-88" r="4.5" fill="#38bdf8" class="glow-anim">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Top Badge Pills -->
+    <g transform="translate(295,54)">
+      <rect x="0" y="0" width="174" height="28" rx="14" fill="#0c2645" stroke="#0284c7" stroke-width="1.2"/>
+      <circle cx="16" cy="14" r="4.5" fill="#10b981">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="29" y="18.5" fill="#7dd3fc" font-size="12" class="mono">WSOC v2.0 • A-Z</text>
+
+      <rect x="186" y="0" width="182" height="28" rx="14" fill="#0d2624" stroke="#10b981" stroke-width="1.2"/>
+      <text x="202" y="18.5" fill="#6ee7b7" font-size="12" class="mono">WINDOWS 10 &amp; 11</text>
+
+      <rect x="380" y="0" width="206" height="28" rx="14" fill="#161f33" stroke="#334155" stroke-width="1.2"/>
+      <text x="396" y="18.5" fill="#cbd5e1" font-size="12" class="mono">DRY-RUN &amp; REVERSIBLE</text>
+    </g>
+
+    <!-- Main Title & Value Proposition -->
+    <text x="295" y="136" fill="#f8fafc" font-size="40" class="title">Windows Speed Optimizer &amp; Junk Cleaner</text>
+    <text x="295" y="174" fill="#94a3b8" font-size="18.5" class="sub">26 Verified A-Z Strategies • Safe ACL-Preserving Cleanup • Hardware-Aware Speed Boost</text>
+
+    <!-- Animated Dual Progress Indicators (Cleaner + Speed Boost) -->
+    <g transform="translate(295,204)">
+      <!-- Cleaner Track -->
+      <rect x="0" y="0" width="415" height="62" rx="12" fill="#0b1324" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="16" y="24" fill="#38bdf8" font-size="13" class="mono">[A-M] DEEP JUNK CLEANER</text>
+      <text x="16" y="45" fill="#cbd5e1" font-size="12" class="sub">Temp • Browsers • WU Download • WinSxS • Logs</text>
+      <rect x="280" y="14" width="118" height="8" rx="4" fill="#1e293b"/>
+      <rect x="280" y="14" width="16" height="8" rx="4" fill="url(#winCyan)">
+        <animate attributeName="width" values="18;118;18" dur="3.4s" repeatCount="indefinite"/>
+      </rect>
+
+      <!-- Speed Boost Track -->
+      <rect x="432" y="0" width="420" height="62" rx="12" fill="#0b1324" stroke="#1e293b" stroke-width="1.2"/>
+      <text x="448" y="24" fill="#34d399" font-size="13" class="mono">[N-Z] SYSTEM SPEED BOOST</text>
+      <text x="448" y="45" fill="#cbd5e1" font-size="12" class="sub">SSD TRIM • NTFS • TCP/DNS • Power • Game Mode</text>
+      <rect x="716" y="14" width="118" height="8" rx="4" fill="#1e293b"/>
+      <rect x="716" y="14" width="16" height="8" rx="4" fill="url(#boostGreen)">
+        <animate attributeName="width" values="24;118;24" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Subtle Bottom Accent Line -->
+    <rect x="295" y="290" width="852" height="3" rx="1.5" fill="#1e293b"/>
+    <rect x="295" y="290" width="210" height="3" rx="1.5" fill="url(#boostGreen)">
+      <animate attributeName="x" values="295;937;295" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="8.5" y="8.5" width="1183" height="323" rx="22" fill="none" stroke="#1e3a5f" stroke-width="1.5"/>
+</svg>
