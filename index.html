@@ -834,13 +834,48 @@
       width: 100%;
       padding-top: 18px;
       border-top: 1px solid rgba(56, 189, 248, 0.16);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-2);
       overflow-wrap: anywhere;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .footer-copy a {
-      color: var(--mint);
-      font-weight: 600;
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none !important;
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dev-badge:hover {
+      transform: translateY(-2px);
+      border-color: var(--mint);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.34);
+    }
+    .dev-badge-text {
+      background: linear-gradient(90deg, #38bdf8 0%, #34d399 45%, #e0f2fe 70%, #38bdf8 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: devShimmer 3.2s linear infinite;
+    }
+    .dev-badge-dot {
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+    @keyframes devShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
     }
 
     /* Animated Rocket Mouse Cursor (Desktop Fine-Pointer Only) */
@@ -1820,7 +1855,16 @@
       </nav>
 
       <div class="footer-copy">
-        &copy; 2026 WSOC &mdash; All Rights Reserved &bull; Developed by <a href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer">https://github.com/xpert4cyber</a>
+        <span>&copy; 2026 WSOC &mdash; All Rights Reserved &bull; Developed by</span>
+        <a class="dev-badge" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer" aria-label="Developed by Xpert4Cyber on GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="#10b981" class="dev-badge-dot"/>
+            <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="16 8">
+              <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="5s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          <span class="dev-badge-text">Xpert4Cyber</span>
+        </a>
       </div>
     </div>
   </footer>
