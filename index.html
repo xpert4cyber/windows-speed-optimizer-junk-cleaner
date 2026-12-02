@@ -699,11 +699,27 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 22px 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .verify-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px 16px;
+    }
+    .verify-row > div {
+      min-width: 0;
+      max-width: 100%;
+      flex: 1 1 320px;
+    }
+    .verify-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 5px;
     }
     .hash-code {
       font-family: var(--font-mono);
@@ -715,6 +731,7 @@
       border: 1px solid var(--border);
       word-break: break-all;
     }
+    .hash-code.is-zip { color: #6ee7b7; }
 
     /* A-Z Explorer */
     .filter-bar {
@@ -1803,11 +1820,21 @@
 
         <!-- SHA-256 Verification Banner -->
         <div class="verify-banner">
-          <div>
-            <strong style="display:block;margin-bottom:4px;">Verify Official Release Integrity (SHA-256)</strong>
-            <div class="hash-code" id="shaHash">B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36</div>
+          <strong style="display:block;font-size:1.02rem;">Verify Official Release Integrity (SHA-256 &bull; v2.0.0)</strong>
+          <div class="verify-row">
+            <div>
+              <span class="verify-label">Standalone Script (<code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code>)</span>
+              <div class="hash-code" id="shaHash">B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36</div>
+            </div>
+            <button class="btn btn-secondary" id="copyShaBtn" type="button">Copy .BAT SHA-256</button>
           </div>
-          <button class="btn btn-secondary" id="copyShaBtn" type="button">Copy SHA-256</button>
+          <div class="verify-row">
+            <div>
+              <span class="verify-label">Release Archive (<code>WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip</code>)</span>
+              <div class="hash-code is-zip" id="shaZipHash">8BE3616E391A6949DE6E4BD52D08FDECC9CCEA816DB59926AF14E4E169CF709E</div>
+            </div>
+            <button class="btn btn-secondary" id="copyZipShaBtn" type="button">Copy .ZIP SHA-256</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2328,7 +2355,8 @@
       }
 
       wireCopy('copyCliBtn', function () { return cliPreview.textContent; }, 'Copy Command');
-      wireCopy('copyShaBtn', function () { return document.getElementById('shaHash').textContent; }, 'Copy SHA-256');
+      wireCopy('copyShaBtn', function () { return document.getElementById('shaHash').textContent; }, 'Copy .BAT SHA-256');
+      wireCopy('copyZipShaBtn', function () { return document.getElementById('shaZipHash').textContent; }, 'Copy .ZIP SHA-256');
 
       var goTopFooter = document.getElementById('goTopFooter');
       var goTopFloat = document.getElementById('goTopFloat');

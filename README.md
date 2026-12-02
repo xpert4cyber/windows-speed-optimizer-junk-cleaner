@@ -203,6 +203,22 @@ Run with `/DRYRUN` (or choose menu option `[7]`) to simulate the entire run firs
 
 ---
 
+## Checksum Verification (SHA-256)
+
+Verify the standalone script integrity in PowerShell before running:
+
+```powershell
+Get-FileHash ".\WSOC - Windows Speed Optimizer & Junk Cleaner.bat" -Algorithm SHA256
+```
+
+- **Standalone Script (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`):**
+  ```text
+  B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36
+  ```
+- **Release ZIP Archive (`WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip`):** Verify against `SHA256SUMS.txt` attached on the [v2.0.0 GitHub Release](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest) or on the [Official Website](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/#features).
+
+---
+
 ## Project Files
 
 - [WSOC - Windows Speed Optimizer & Junk Cleaner.bat](./WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat) — Main A–Z optimizer & cleaner executable batch tool
