@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 116" width="680" height="116" role="img" aria-label="Animated Download Button for WSOC Official Website">
+  <defs>
+    <linearGradient id="ctaBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#006cbe"/>
+      <stop offset="52%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="ctaBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="ctaSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ctaClip">
+      <rect x="14" y="14" width="652" height="88" rx="20"/>
+    </clipPath>
+    <style>
+      .cta-title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; font-weight: 800; }
+      .cta-sub { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Outer Animated Pulse Halo -->
+  <rect x="10" y="10" width="660" height="96" rx="23" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.45">
+    <animate attributeName="opacity" values="0.22;0.75;0.22" dur="2.4s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Main CTA Pill -->
+  <g clip-path="url(#ctaClip)">
+    <rect x="14" y="14" width="652" height="88" rx="20" fill="url(#ctaBg)"/>
+
+    <!-- Subtle Dark Inner Vignette for Crisp White Text -->
+    <rect x="14" y="14" width="652" height="88" rx="20" fill="#04101f" opacity="0.24"/>
+
+    <!-- Animated Glossy Sweep Beam -->
+    <rect x="-180" y="14" width="160" height="88" fill="url(#ctaSheen)" transform="skewX(-20)">
+      <animate attributeName="x" values="-180;760;-180" keyTimes="0;0.58;1" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Left Animated Download Badge -->
+    <g transform="translate(36,28)">
+      <rect x="0" y="0" width="60" height="60" rx="14" fill="#071326" fill-opacity="0.78" stroke="#7dd3fc" stroke-width="1.4"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,-2;0,3;0,-2" dur="1.6s" repeatCount="indefinite"/>
+        <path d="M30 14 V34" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M21 26 L30 35 L39 26" fill="none" stroke="#34d399" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M18 43 H42" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Primary Text -->
+    <text x="116" y="54" fill="#ffffff" font-size="22.5" letter-spacing="0.4" class="cta-title">DOWNLOAD WSOC v2.0 &amp; OPEN WEBSITE</text>
+
+    <!-- Sublabel with Live Dot -->
+    <circle cx="123" cy="76" r="4.5" fill="#6ee7b7">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="136" y="80" fill="#e0f2fe" font-size="13" class="cta-sub">xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner</text>
+
+    <!-- Right Launch Chevron -->
+    <g transform="translate(612,42)">
+      <circle cx="16" cy="16" r="16" fill="#071326" fill-opacity="0.55" stroke="#a7f3d0" stroke-width="1.2"/>
+      <path d="M13 10 L20 16 L13 22" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <animateTransform attributeName="transform" type="translate" values="-1,0;2,0;-1,0" dur="1.4s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- Crisp Gradient Border -->
+  <rect x="14.75" y="14.75" width="650.5" height="86.5" rx="19.5" fill="none" stroke="url(#ctaBorder)" stroke-width="1.5"/>
+</svg>

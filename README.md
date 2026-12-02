@@ -22,6 +22,14 @@
 
 </div>
 
+<br/>
+
+<div align="center">
+  <a href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/" target="_blank" rel="noopener noreferrer">
+    <img src="assets/wsoc-download-cta.svg" alt="Download WSOC v2.0 and Visit Official Website" width="560" />
+  </a>
+</div>
+
 ---
 
 # WSOC — Windows Speed Optimizer & Junk Cleaner (A–Z Edition)
@@ -199,5 +207,6 @@ Run with `/DRYRUN` (or choose menu option `[7]`) to simulate the entire run firs
 
 - [WSOC - Windows Speed Optimizer & Junk Cleaner.bat](./WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat) — Main A–Z optimizer & cleaner executable batch tool
 - [assets/wsoc-hero.svg](./assets/wsoc-hero.svg) — Animated GitHub hero banner
+- [assets/wsoc-download-cta.svg](./assets/wsoc-download-cta.svg) — Animated big download & website CTA button
 - [assets/wsoc-architecture.svg](./assets/wsoc-architecture.svg) — Animated 4-stage pipeline diagram
 - [assets/wsoc-terminal-demo.svg](./assets/wsoc-terminal-demo.svg) — Animated Windows Terminal preview
