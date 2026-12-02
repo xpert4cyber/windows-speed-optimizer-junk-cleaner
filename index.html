@@ -160,14 +160,16 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html {
+      color-scheme: dark;
+      background-color: #050914;
       scroll-behavior: smooth;
-      overflow-x: clip;
       max-width: 100%;
     }
     body {
       margin: 0;
       font-family: var(--font-sans);
-      background:
+      background-color: #050914;
+      background-image:
         radial-gradient(900px 500px at 10% -5%, rgba(0, 180, 255, 0.14), transparent 60%),
         radial-gradient(850px 520px at 92% 10%, rgba(16, 185, 129, 0.11), transparent 60%),
         linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-0) 100%);
@@ -225,14 +227,15 @@
       padding: 0 20px;
     }
 
-    /* Sticky Navbar */
+    /* Sticky Navbar (Own GPU Layer Without Scroll-Stalling Backdrop Blur) */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(5, 9, 20, 0.84);
-      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(5, 9, 20, 0.98) 0%, rgba(7, 13, 26, 0.95) 100%);
       border-bottom: 1px solid var(--border);
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
     }
     .nav-inner {
       display: flex;
@@ -332,9 +335,13 @@
     .hero-sector-wrap {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+      contain: layout paint;
+      transform: translate3d(0, 0, 0);
     }
     .hero-sector-svg {
       position: absolute;
@@ -504,6 +511,7 @@
       padding: 76px 0;
       scroll-margin-top: 76px;
       overflow: hidden;
+      contain: layout paint;
     }
     main > section > .container {
       position: relative;
@@ -512,9 +520,13 @@
     .sec-bg {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+      contain: layout paint;
+      transform: translate3d(0, 0, 0);
     }
     .sec-bg svg {
       position: absolute;
@@ -3107,11 +3119,34 @@
         }
         if (!reducedMotion) {
           sectorRaf = window.requestAnimationFrame(tickScan);
-        } else {
-          document.querySelectorAll('.sec-bg svg').forEach(function (svgEl) {
-            if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-          });
         }
+      }
+
+      /* Pause Off-Screen Section SVG Animations to Keep Fast Scrolling Silky Smooth */
+      var bgSvgs = document.querySelectorAll('.sec-bg svg');
+      if (reducedMotion) {
+        bgSvgs.forEach(function (svgEl) {
+          if (svgEl.pauseAnimations) svgEl.pauseAnimations();
+        });
+      } else if ('IntersectionObserver' in window && bgSvgs.length) {
+        var bgObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var svgEl = entry.target.querySelector('.sec-bg svg');
+            if (!svgEl) return;
+            if (entry.isIntersecting) {
+              if (svgEl.unpauseAnimations) svgEl.unpauseAnimations();
+            } else {
+              if (svgEl.pauseAnimations) svgEl.pauseAnimations();
+            }
+          });
+        }, { rootMargin: '220px 0px', threshold: 0.01 });
+
+        document.querySelectorAll('main > section').forEach(function (sec) {
+          var svgEl = sec.querySelector('.sec-bg svg');
+          if (!svgEl) return;
+          if (svgEl.pauseAnimations) svgEl.pauseAnimations();
+          bgObs.observe(sec);
+        });
       }
     })();
   </script>
