@@ -251,18 +251,43 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 16px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
     .nav-links a {
       color: var(--text-1);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 500;
       padding: 8px 4px;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--text-0); text-decoration: none; }
+    .nav-donate {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 14px !important;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(245, 158, 11, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #ecfdf5 !important;
+      font-weight: 700 !important;
+      font-size: 0.9rem !important;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-donate:hover {
+      transform: translateY(-1px);
+      border-color: var(--amber);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
+      text-decoration: none;
+    }
+    .nav-donate svg {
+      animation: pulseDot 1.9s ease-in-out infinite;
+    }
     .nav-cta {
       display: inline-flex;
       align-items: center;
@@ -1113,7 +1138,7 @@
       .faq-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 960px) {
       .navbar nav {
         display: flex;
         align-items: center;
@@ -1146,10 +1171,14 @@
         padding: 8px 10px;
         border-radius: 8px;
       }
+      .nav-links a.nav-donate,
       .nav-links a.nav-cta {
         justify-content: center;
-        margin-top: 6px;
+        margin-top: 4px;
       }
+    }
+
+    @media (max-width: 760px) {
 
       main > section { padding: 52px 0; }
       main > section.hero { padding: 36px 0 48px; }
@@ -1250,6 +1279,14 @@
         </button>
 
         <ul class="nav-links" id="primaryNav">
+          <li>
+            <a class="nav-donate" href="https://paypal.me/Xpert4Cyber?locale.x=en_GB&amp;country.x=IN" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Donate
+            </a>
+          </li>
           <li><a href="#about">About</a></li>
           <li><a href="#features">Features</a></li>
           <li><a href="#az-strategies">A–Z Modules</a></li>
