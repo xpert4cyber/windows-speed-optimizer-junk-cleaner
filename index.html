@@ -61,7 +61,7 @@
           "height": 630
         },
         "datePublished": "2026-12-02",
-        "dateModified": "2026-12-02",
+        "dateModified": "2026-12-09",
         "mainEntity": {
           "@id": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/#software"
         }
@@ -135,1394 +135,14 @@
     ]
   }
   </script>
-
-  <style>
-    :root {
-      --bg-0: #050914;
-      --bg-1: #091122;
-      --bg-2: #0f192f;
-      --surface: rgba(15, 25, 47, 0.78);
-      --surface-solid: #0f192f;
-      --border: rgba(56, 189, 248, 0.18);
-      --border-strong: rgba(56, 189, 248, 0.38);
-      --text-0: #f8fafc;
-      --text-1: #cbd5e1;
-      --text-2: #94a3b8;
-      --cyan: #00b4ff;
-      --sky: #38bdf8;
-      --emerald: #10b981;
-      --mint: #34d399;
-      --amber: #f59e0b;
-      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
-      --radius: 16px;
-      --maxw: 1200px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html {
-      color-scheme: dark;
-      background-color: #050914;
-      scroll-behavior: smooth;
-      max-width: 100%;
-    }
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background-color: #050914;
-      background-image:
-        radial-gradient(900px 500px at 10% -5%, rgba(0, 180, 255, 0.14), transparent 60%),
-        radial-gradient(850px 520px at 92% 10%, rgba(16, 185, 129, 0.11), transparent 60%),
-        linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-0) 100%);
-      color: var(--text-0);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-      max-width: 100%;
-    }
-    code {
-      font-family: var(--font-mono);
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    .hero-grid > *,
-    .about-grid > *,
-    .about-stats > *,
-    .cards-grid > *,
-    .az-grid > *,
-    .faq-grid > *,
-    .contact-grid > *,
-    .form-row > *,
-    .form-group > *,
-    .az-item > div,
-    .verify-banner > *,
-    .cli-output-row > *,
-    .footer-inner > * {
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    a { color: var(--sky); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 2px solid var(--sky);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--sky);
-      color: #04101f;
-      padding: 10px 16px;
-      font-weight: 700;
-      z-index: 200;
-    }
-    .skip-link:focus { left: 12px; top: 12px; border-radius: 8px; }
-
-    .container {
-      width: 100%;
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Sticky Navbar (Own GPU Layer Without Scroll-Stalling Backdrop Blur) */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: linear-gradient(180deg, rgba(5, 9, 20, 0.98) 0%, rgba(7, 13, 26, 0.95) 100%);
-      border-bottom: 1px solid var(--border);
-      transform: translate3d(0, 0, 0);
-      backface-visibility: hidden;
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 16px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--text-0);
-      letter-spacing: -0.01em;
-    }
-    .brand:hover { text-decoration: none; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-links a {
-      color: var(--text-1);
-      font-size: 0.92rem;
-      font-weight: 500;
-      padding: 8px 4px;
-      white-space: nowrap;
-    }
-    .nav-links a:hover { color: var(--text-0); text-decoration: none; }
-    .nav-donate {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 0 14px !important;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(245, 158, 11, 0.18));
-      border: 1px solid rgba(52, 211, 153, 0.48);
-      color: #ecfdf5 !important;
-      font-weight: 700 !important;
-      font-size: 0.9rem !important;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .nav-donate:hover {
-      transform: translateY(-1px);
-      border-color: var(--amber);
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
-      text-decoration: none;
-    }
-    .nav-donate svg {
-      animation: pulseDot 1.9s ease-in-out infinite;
-    }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 0 18px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #0078d4, #0ea5e9);
-      color: #ffffff !important;
-      font-weight: 700;
-      font-size: 0.92rem;
-      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.42);
-      text-decoration: none;
-    }
-    .menu-btn {
-      display: none;
-      min-width: 44px;
-      min-height: 44px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text-0);
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 58px 0 46px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-sector-wrap {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      contain: layout paint;
-      transform: translate3d(0, 0, 0);
-    }
-    .hero-sector-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.16;
-    }
-    .hero-sector-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      opacity: 0.34;
-    }
-    .hero-sector-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(680px 440px at 26% 50%, rgba(5, 9, 20, 0.78) 0%, rgba(5, 9, 20, 0.36) 62%, rgba(5, 9, 20, 0.62) 100%),
-        linear-gradient(180deg, rgba(5, 9, 20, 0.55) 0%, transparent 18%, transparent 82%, rgba(5, 9, 20, 0.82) 100%);
-    }
-    .hero > .container {
-      position: relative;
-      z-index: 2;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      max-width: 100%;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      max-width: 100%;
-    }
-    .pill-green {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
-    }
-    .dot-live {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      animation: pulseDot 1.8s ease-in-out infinite;
-    }
-
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(1.75rem, 4.2vw, 3.35rem);
-      line-height: 1.14;
-      letter-spacing: -0.025em;
-      font-weight: 800;
-    }
-    .grad-text {
-      background: linear-gradient(95deg, #38bdf8 0%, #22d3ee 45%, #34d399 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-lead {
-      margin: 0 0 26px;
-      font-size: clamp(0.96rem, 2vw, 1.08rem);
-      color: var(--text-1);
-      max-width: 62ch;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      max-width: 100%;
-      padding: 8px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      text-align: center;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .btn:hover { text-decoration: none; transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, #0078d4 0%, #0ea5e9 55%, #10b981 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.34);
-    }
-    .btn-primary:hover { box-shadow: 0 14px 36px rgba(16, 185, 129, 0.38); }
-    .btn-secondary {
-      background: var(--surface);
-      border-color: var(--border-strong);
-      color: var(--text-0);
-    }
-    .btn-secondary:hover { border-color: var(--mint); }
-    .btn-ghost {
-      background: rgba(15, 25, 47, 0.45);
-      border-color: rgba(148, 163, 184, 0.25);
-      color: var(--text-1);
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px 18px;
-      font-size: 0.9rem;
-      color: var(--text-1);
-    }
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .trust-item svg { flex-shrink: 0; }
-
-    /* Animated Enterprise SVG Stage */
-    .hero-visual {
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      background: linear-gradient(160deg, rgba(15, 25, 47, 0.92), rgba(7, 13, 26, 0.96));
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-    }
-    svg { max-width: 100%; }
-    .hero-visual svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Sections — Visually Distinct Alternating Bands, Separators & Thematic BG */
-    main > section {
-      position: relative;
-      padding: 76px 0;
-      scroll-margin-top: 76px;
-      overflow: hidden;
-      contain: layout paint;
-    }
-    main > section > .container {
-      position: relative;
-      z-index: 2;
-    }
-    .sec-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      contain: layout paint;
-      transform: translate3d(0, 0, 0);
-    }
-    .sec-bg svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      opacity: 0.36;
-    }
-    .sec-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 84% 76% at 50% 50%, rgba(7, 13, 26, 0.3) 0%, rgba(5, 9, 20, 0.78) 100%),
-        linear-gradient(180deg, rgba(5, 9, 20, 0.68) 0%, transparent 14%, transparent 86%, rgba(5, 9, 20, 0.75) 100%);
-    }
-    main > section.hero {
-      padding: 60px 0 68px;
-      background:
-        radial-gradient(760px 420px at 14% 10%, rgba(0, 180, 255, 0.13), transparent 65%),
-        radial-gradient(640px 380px at 88% 20%, rgba(16, 185, 129, 0.10), transparent 65%);
-    }
-    main > section:not(.hero) {
-      border-top: 1px solid rgba(56, 189, 248, 0.2);
-    }
-    main > section:not(.hero)::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      z-index: 3;
-      transform: translateX(-50%);
-      width: min(220px, 44%);
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent 0%, var(--cyan) 30%, var(--emerald) 70%, transparent 100%);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
-    }
-    main > section:nth-of-type(even) {
-      background:
-        radial-gradient(820px 360px at 85% 0%, rgba(14, 165, 233, 0.09), transparent 65%),
-        linear-gradient(180deg, #0b1428 0%, #0d1930 50%, #091224 100%);
-    }
-    main > section:nth-of-type(odd):not(.hero) {
-      background:
-        radial-gradient(820px 360px at 12% 0%, rgba(16, 185, 129, 0.08), transparent 65%),
-        linear-gradient(180deg, #050a16 0%, #070e1e 100%);
-    }
-    .section-head {
-      max-width: 780px;
-      margin-bottom: 36px;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--mint);
-      margin-bottom: 8px;
-    }
-    h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-    .section-desc {
-      margin: 0;
-      color: var(--text-1);
-      font-size: 1.02rem;
-    }
-
-    /* About Section */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 34px;
-      align-items: center;
-    }
-    .about-visual {
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      background: linear-gradient(160deg, rgba(13, 25, 48, 0.92), rgba(6, 12, 24, 0.96));
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
-    }
-    .about-visual svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .about-stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 22px;
-    }
-    .stat-tile {
-      background: rgba(7, 13, 26, 0.68);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .stat-val {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--sky);
-      margin-bottom: 2px;
-    }
-    .stat-tile.is-green .stat-val { color: var(--mint); }
-    .stat-lbl {
-      font-size: 0.86rem;
-      color: var(--text-1);
-    }
-    .about-list {
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-    .about-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.95rem;
-      color: var(--text-1);
-    }
-    .about-list svg {
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-
-    /* Feature Cards with Animated Inline SVGs */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-    }
-    .icon-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(14, 165, 233, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      margin-bottom: 16px;
-    }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 1.14rem;
-    }
-    .card p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-1);
-    }
-
-    /* Verification & Checksum Box */
-    .verify-banner {
-      margin-top: 28px;
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.09), rgba(16, 185, 129, 0.08));
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      display: grid;
-      gap: 14px;
-    }
-    .verify-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 16px;
-    }
-    .verify-row > div {
-      min-width: 0;
-      max-width: 100%;
-      flex: 1 1 320px;
-    }
-    .verify-label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-1);
-      margin-bottom: 5px;
-    }
-    .hash-code {
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: #7dd3fc;
-      background: rgba(5, 9, 20, 0.72);
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      word-break: break-all;
-    }
-    .hash-code.is-zip { color: #6ee7b7; }
-
-    /* A-Z Explorer */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .filter-btn {
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-1);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .filter-btn[aria-pressed="true"] {
-      background: linear-gradient(135deg, rgba(0, 120, 212, 0.32), rgba(16, 185, 129, 0.26));
-      border-color: var(--sky);
-      color: var(--text-0);
-    }
-
-    .az-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .az-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-    .az-item.is-hidden { display: none; }
-    .az-letter {
-      flex: 0 0 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-weight: 800;
-      font-size: 1rem;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--sky);
-    }
-    .az-item[data-cat="boost"] .az-letter {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(52, 211, 153, 0.35);
-      color: var(--mint);
-    }
-    .az-item h3 {
-      margin: 0 0 4px;
-      font-size: 1rem;
-    }
-    .az-item p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-1);
-    }
-
-    /* Interactive CLI Builder */
-    .cli-box {
-      background: #070c18;
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 24px;
-    }
-    .cli-toggles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .cli-chip {
-      min-height: 40px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      background: #0f192f;
-      border: 1px solid var(--border);
-      color: var(--text-1);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .cli-chip.active {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--mint);
-      color: #a7f3d0;
-    }
-    .cli-output-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: #040811;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .cli-cmd {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: #e0f2fe;
-      word-break: break-all;
-    }
-
-    /* Responsive Comparison Table */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--surface);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      font-size: 0.93rem;
-    }
-    th, td {
-      padding: 14px 16px;
-      text-align: left;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      vertical-align: top;
-    }
-    th {
-      background: rgba(7, 13, 26, 0.85);
-      color: var(--text-0);
-      font-weight: 700;
-    }
-    th.wsoc-col { color: var(--mint); }
-    td.wsoc-col {
-      background: rgba(16, 185, 129, 0.06);
-      color: #ecfdf5;
-      font-weight: 600;
-    }
-    tr:last-child td { border-bottom: 0; }
-
-    /* FAQ AEO/AIO Cards (Always visible in initial HTML) */
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .faq-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .faq-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.06rem;
-      color: var(--sky);
-    }
-    .faq-card p {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-1);
-    }
-
-    /* Contact Section (FormSubmit.co Direct Inquiry Form) */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      gap: 26px;
-      align-items: stretch;
-    }
-    .contact-info-panel,
-    .contact-card {
-      background: linear-gradient(160deg, rgba(15, 25, 47, 0.88), rgba(7, 13, 26, 0.94));
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      position: relative;
-      overflow: hidden;
-    }
-    .contact-info-panel::before,
-    .contact-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--emerald), transparent);
-      opacity: 0.7;
-    }
-    .contact-info-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .contact-beacon-box {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(5, 9, 20, 0.68);
-      border: 1px solid var(--border);
-    }
-    .contact-beacon-box svg {
-      flex-shrink: 0;
-    }
-    .contact-beacon-title {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text-0);
-      margin: 0 0 2px;
-    }
-    .contact-beacon-sub {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--text-2);
-    }
-    .contact-channel-list {
-      display: grid;
-      gap: 12px;
-    }
-    .contact-channel-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 13px;
-      background: rgba(7, 13, 26, 0.62);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .contact-channel-item:hover {
-      border-color: rgba(52, 211, 153, 0.42);
-      transform: translateY(-1px);
-    }
-    .contact-channel-icon {
-      flex: 0 0 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--sky);
-    }
-    .contact-channel-label {
-      display: block;
-      font-size: 0.78rem;
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-2);
-      margin-bottom: 2px;
-    }
-    .contact-channel-value {
-      font-weight: 600;
-      font-size: 0.94rem;
-      color: var(--text-0);
-      overflow-wrap: anywhere;
-    }
-    .contact-tips {
-      padding: 15px 16px;
-      border-radius: 14px;
-      background: rgba(16, 185, 129, 0.07);
-      border: 1px solid rgba(52, 211, 153, 0.24);
-    }
-    .contact-tips strong {
-      display: block;
-      font-size: 0.9rem;
-      color: #a7f3d0;
-      margin-bottom: 8px;
-    }
-    .contact-tips ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--text-1);
-      font-size: 0.87rem;
-      display: grid;
-      gap: 4px;
-    }
-    .contact-form {
-      display: grid;
-      gap: 16px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .form-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text-1);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .required-mark {
-      color: var(--mint);
-      font-weight: 800;
-    }
-    .form-input,
-    .form-textarea {
-      width: 100%;
-      background: rgba(5, 9, 20, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 12px;
-      color: var(--text-0);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      padding: 11px 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    .form-input {
-      min-height: 46px;
-    }
-    .form-textarea {
-      min-height: 126px;
-      resize: vertical;
-    }
-    .form-input::placeholder,
-    .form-textarea::placeholder {
-      color: #64748b;
-    }
-    .form-input:hover,
-    .form-textarea:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-    .form-input:focus,
-    .form-textarea:focus {
-      outline: none;
-      border-color: var(--cyan);
-      background: rgba(6, 12, 26, 0.98);
-      box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.18);
-    }
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 16px;
-      margin-top: 4px;
-    }
-    .contact-submit {
-      min-width: 196px;
-    }
-    .contact-submit[disabled] {
-      opacity: 0.72;
-      transform: none !important;
-    }
-    .contact-security-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.82rem;
-      color: var(--text-2);
-    }
-    .contact-status {
-      margin-top: 4px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      border: 1px solid transparent;
-    }
-    .contact-status.is-success {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #d1fae5;
-    }
-    .contact-status.is-info {
-      background: rgba(245, 158, 11, 0.13);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fef3c7;
-    }
-    .contact-status.is-error {
-      background: rgba(239, 68, 68, 0.14);
-      border-color: rgba(248, 113, 113, 0.45);
-      color: #fee2e2;
-    }
-
-    /* Footer — Centered Menu Bar, Go-To-Top Rocket & Copyright */
-    footer {
-      background: linear-gradient(180deg, #0b1428 0%, #050914 100%);
-      border-top: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 48px 0 42px;
-      color: var(--text-2);
-      font-size: 0.92rem;
-    }
-    .footer-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 22px;
-    }
-    .footer-brand {
-      max-width: 640px;
-    }
-    .footer-menu-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 18px 26px;
-      width: 100%;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px 22px;
-      align-items: center;
-    }
-    .footer-copy {
-      width: 100%;
-      padding-top: 18px;
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
-      font-size: 0.9rem;
-      color: var(--text-2);
-      overflow-wrap: anywhere;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .dev-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(14, 165, 233, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-decoration: none !important;
-      box-shadow: 0 0 14px rgba(14, 165, 233, 0.16);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .dev-badge:hover {
-      transform: translateY(-2px);
-      border-color: var(--mint);
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.34);
-    }
-    .dev-badge-text {
-      background: linear-gradient(90deg, #38bdf8 0%, #34d399 45%, #e0f2fe 70%, #38bdf8 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: devShimmer 3.2s linear infinite;
-    }
-    .dev-badge-dot {
-      animation: pulseDot 1.6s ease-in-out infinite;
-    }
-    @keyframes devShimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
-    }
-
-    /* Animated Rocket Mouse Cursor (Desktop Fine-Pointer Only) */
-    .rocket-cursor {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 46px;
-      height: 46px;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0;
-      will-change: transform, opacity;
-      transition: opacity 0.16s ease;
-    }
-    .rocket-cursor.is-active { opacity: 1; }
-    .rocket-cursor svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
-    }
-    .rocket-cursor .rc-fire-outer {
-      transform-origin: 24px 24px;
-      animation: cursorFlameOuter 0.22s ease-in-out infinite alternate;
-    }
-    .rocket-cursor .rc-fire-core {
-      transform-origin: 24px 24px;
-      animation: cursorFlameCore 0.16s ease-in-out infinite alternate;
-    }
-    .rocket-cursor.is-hover .rc-fire-outer,
-    .rocket-cursor.is-boost .rc-fire-outer {
-      animation-duration: 0.12s;
-      filter: drop-shadow(0 0 8px #f97316);
-    }
-    .rocket-cursor .rc-tip-halo {
-      opacity: 0;
-      transition: opacity 0.18s ease;
-    }
-    .rocket-cursor.is-hover .rc-tip-halo {
-      opacity: 0.9;
-    }
-    @keyframes cursorFlameOuter {
-      0% { transform: scale(0.92, 0.9); opacity: 0.86; }
-      100% { transform: scale(1.18, 1.22); opacity: 1; }
-    }
-    @keyframes cursorFlameCore {
-      0% { transform: scale(0.88, 0.88); opacity: 0.9; }
-      100% { transform: scale(1.14, 1.18); opacity: 1; }
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .rocket-cursor { display: block; }
-      body.has-rocket-cursor,
-      body.has-rocket-cursor * {
-        cursor: none !important;
-      }
-    }
-
-    /* Animated Rocket Go-To-Top Button */
-    .go-top-rocket {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 50px;
-      padding: 6px 14px 6px 10px;
-      border-radius: 14px;
-      background: linear-gradient(160deg, rgba(14, 28, 56, 0.96), rgba(7, 14, 29, 0.98));
-      border: 1.5px solid rgba(56, 189, 248, 0.42);
-      color: var(--text-0);
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(14, 165, 233, 0.16);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .go-top-rocket:hover {
-      transform: translateY(-3px);
-      border-color: var(--mint);
-      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.28);
-    }
-    .go-top-rocket .top-rocket-ship {
-      transform-origin: 20px 18px;
-      animation: topRocketIdle 2.2s ease-in-out infinite;
-      transition: transform 0.25s ease;
-    }
-    .go-top-rocket:hover .top-rocket-ship {
-      transform: translateY(-3px);
-    }
-    .go-top-rocket .top-rocket-flame {
-      transform-origin: 20px 28px;
-      animation: flameFlicker 0.34s ease-in-out infinite;
-    }
-    .go-top-float {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 90;
-      padding: 6px;
-      min-width: 52px;
-      min-height: 52px;
-      border-radius: 50%;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(14px);
-    }
-    .go-top-float.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    @keyframes topRocketIdle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-2.5px); }
-    }
-
-    /* Pure SVG + CSS Animations */
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-    @keyframes rocketHover {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-9px) rotate(1deg); }
-    }
-    @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1); opacity: 0.95; }
-      50% { transform: scaleY(1.26); opacity: 0.72; }
-    }
-    @keyframes arcSpin {
-      0% { stroke-dashoffset: 310; }
-      50% { stroke-dashoffset: 75; }
-      100% { stroke-dashoffset: 310; }
-    }
-    @keyframes sweepTilt {
-      0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(12deg); }
-    }
-    @keyframes wavePulse {
-      0%, 100% { opacity: 0.25; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.04); }
-    }
-    @keyframes sparklePop {
-      0%, 100% { opacity: 0.25; transform: scale(0.75); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-
-    .anim-rocket { transform-origin: 260px 155px; animation: rocketHover 3s ease-in-out infinite; }
-    .anim-flame { transform-origin: 260px 212px; animation: flameFlicker 0.38s ease-in-out infinite; }
-    .anim-arc { stroke-dasharray: 310; animation: arcSpin 4s ease-in-out infinite; }
-    .anim-sweep { transform-origin: 28px 28px; animation: sweepTilt 2.4s ease-in-out infinite; }
-    .anim-wave { transform-origin: center; animation: wavePulse 2.2s ease-in-out infinite; }
-    .anim-spark { transform-origin: center; animation: sparklePop 1.9s ease-in-out infinite; }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-      }
-      html { scroll-behavior: auto; }
-    }
-
-    @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .az-grid { grid-template-columns: 1fr; }
-      .faq-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 1060px) {
-      .navbar nav {
-        display: flex;
-        align-items: center;
-      }
-      .menu-btn {
-        display: inline-flex;
-        flex-shrink: 0;
-      }
-      .nav-links {
-        display: none;
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 68px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        background: rgba(7, 13, 26, 0.98);
-        border-bottom: 1px solid var(--border);
-        padding: 14px 16px 18px;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links li { width: 100%; }
-      .nav-links a {
-        display: flex;
-        align-items: center;
-        width: 100%;
-        min-height: 44px;
-        padding: 8px 10px;
-        border-radius: 8px;
-      }
-      .nav-links a.nav-donate,
-      .nav-links a.nav-cta {
-        justify-content: center;
-        margin-top: 4px;
-      }
-    }
-
-    @media (max-width: 760px) {
-
-      main > section { padding: 52px 0; }
-      main > section.hero { padding: 36px 0 48px; }
-      .cards-grid { grid-template-columns: 1fr; }
-      .trust-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .hero-visual { padding: 10px; border-radius: 16px; }
-
-      /* Mobile stacked comparison cards (zero horizontal overflow) */
-      .table-wrap { border: 0; background: transparent; overflow: visible; }
-      table, thead, tbody, th, td, tr { display: block; width: 100%; min-width: 0; }
-      thead { display: none; }
-      tbody tr {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        margin-bottom: 14px;
-        overflow: hidden;
-      }
-      td {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 11px 14px;
-        text-align: right;
-      }
-      td::before {
-        content: attr(data-label);
-        font-weight: 700;
-        color: var(--text-2);
-        text-align: left;
-        flex: 0 0 44%;
-      }
-      td:first-child {
-        display: block;
-        text-align: left;
-        background: rgba(7, 13, 26, 0.72);
-        color: var(--text-0);
-      }
-      td:first-child::before { display: none; }
-
-      .footer-menu-bar {
-        flex-direction: column;
-        gap: 16px;
-      }
-      .go-top-float { right: 14px; bottom: 14px; }
-    }
-
-    @media (max-width: 520px) {
-      .container { padding: 0 16px; }
-      .pill { font-size: 0.72rem; padding: 6px 12px; white-space: normal; }
-      .cta-group { flex-direction: column; }
-      .cta-group .btn,
-      .verify-banner .btn,
-      .cli-output-row .btn,
-      .contact-submit { width: 100%; }
-      .card, .faq-card, .cli-box, .verify-banner, .contact-info-panel, .contact-card { padding: 18px 16px; }
-      .about-visual { padding: 10px; border-radius: 16px; }
-      .about-stats { grid-template-columns: 1fr; }
-      .az-item { padding: 14px; gap: 12px; }
-      .az-letter { flex: 0 0 34px; height: 34px; font-size: 0.92rem; }
-      .cli-chip { width: 100%; text-align: left; }
-      td {
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-        gap: 4px;
-      }
-      td::before {
-        flex: none;
-        font-size: 0.78rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="WSOC Home">
+      <a href="./" class="brand" aria-label="WSOC Home">
         <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
           <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1426" stroke="#38bdf8" stroke-width="2.2"/>
           <rect x="13" y="13" width="17" height="17" rx="3" fill="#00b4ff"/>
@@ -1544,20 +164,19 @@
 
         <ul class="nav-links" id="primaryNav">
           <li>
-            <a class="nav-donate" href="https://paypal.me/Xpert4Cyber?locale.x=en_GB&amp;country.x=IN" target="_blank" rel="noopener noreferrer">
+            <a class="nav-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
               Donate
             </a>
           </li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#az-strategies">A–Z Modules</a></li>
-          <li><a href="#cli-builder">Dry-Run CLI</a></li>
-          <li><a href="#comparison">Alternatives</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="./" class="nav-active">Home</a></li>
+          <li><a href="alternatives/index.html">Alternatives</a></li>
+          <li><a href="guides/index.html">500+ Guides</a></li>
+          <li><a href="index.html#az-strategies">A–Z Modules</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
           <li>
             <a class="nav-cta" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2328,6 +947,89 @@
               </tr>
             </tbody>
           </table>
+        <div class="related-grid" style="margin-top:24px;">
+          <a class="related-link-card" href="alternatives/ccleaner-alternative.html"><span>Deep Comparison</span>Best Free CCleaner Alternative (WSOC vs CCleaner) &rarr;</a>
+          <a class="related-link-card" href="alternatives/bleachbit-vs-wsoc.html"><span>Open-Source Matchup</span>BleachBit vs WSOC: Which Cleaner Is Safer for Win 11? &rarr;</a>
+          <a class="related-link-card" href="alternatives/microsoft-pc-manager-vs-wsoc.html"><span>Built-In App vs CLI</span>Microsoft PC Manager vs WSOC v2.0 &rarr;</a>
+          <a class="related-link-card" href="alternatives/chris-titus-winutil-vs-wsoc.html"><span>PowerShell Toolkits</span>Chris Titus WinUtil vs WSOC: Differences Explained &rarr;</a>
+        </div>
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn-primary" href="alternatives/index.html">Compare All 10 Alternative Tools &rarr;</a>
+          <a class="btn btn-secondary" href="alternatives/best-free-pc-cleaners-windows-11-2026.html">Read 2026 PC Cleaner Ranking</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED 500+ WINDOWS KNOWLEDGE BASE GUIDES -->
+    <section id="knowledge-hub">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">500+ Troubleshooting &amp; Speed Guides</span>
+          <h2>Explore Daily Windows 11 &amp; 10 Optimization Tutorials</h2>
+          <p class="section-desc">
+            Every Windows slow-PC symptom, error code, and cache question answered with manual native PowerShell diagnostics and safe <code>/DRYRUN</code> WSOC workflows.
+          </p>
+        </div>
+
+        <div class="hub-grid">
+          <article class="hub-card" data-cat="Windows 11 24H2 / 26H2">
+            <div>
+              <span class="hub-cat-tag">Windows 11 24H2 / 26H2</span>
+              <h3><a href="guides/wmic-not-recognized-windows-11-24h2-fix.html">Why 'wmic' Fails on Windows 11 24H2 &amp; Modern Replacements</a></h3>
+              <p>Replace deprecated <code>wmic.exe</code> calls cleanly using PowerShell CIM and .NET Storage APIs.</p>
+            </div>
+            <div class="hub-card-foot"><span>Win 11 Ready</span><a href="guides/wmic-not-recognized-windows-11-24h2-fix.html">Read Guide &rarr;</a></div>
+          </article>
+
+          <article class="hub-card" data-cat="Storage &amp; Temp Cleanup">
+            <div>
+              <span class="hub-cat-tag">Storage &amp; Temp Cleanup</span>
+              <h3><a href="guides/c-drive-full-windows-11.html">C: Drive Full in Windows 11? Safe Ways to Reclaim Gigabytes</a></h3>
+              <p>Clear WinSxS, SoftwareDistribution, dumps, and 1h+ Temp safely without touching Downloads.</p>
+            </div>
+            <div class="hub-card-foot"><span>High Impact</span><a href="guides/c-drive-full-windows-11.html">Read Guide &rarr;</a></div>
+          </article>
+
+          <article class="hub-card" data-cat="Browser &amp; App Caches">
+            <div>
+              <span class="hub-cat-tag">Browser &amp; App Caches</span>
+              <h3><a href="guides/clear-chrome-cache-without-deleting-passwords.html">Clear Chrome, Edge &amp; Firefox Cache Without Losing Passwords</a></h3>
+              <p>Purge gigabytes of Code Cache, GPUCache, and DawnCache while keeping logins intact.</p>
+            </div>
+            <div class="hub-card-foot"><span>Logins Safe</span><a href="guides/clear-chrome-cache-without-deleting-passwords.html">Read Guide &rarr;</a></div>
+          </article>
+
+          <article class="hub-card" data-cat="SSD, NTFS &amp; Boot Speed">
+            <div>
+              <span class="hub-cat-tag">SSD, NTFS &amp; Boot Speed</span>
+              <h3><a href="guides/how-to-run-ssd-trim-windows-11.html">Optimize NVMe &amp; SATA SSDs With Safe TRIM (Never Defrag SSDs)</a></h3>
+              <p>Understand <code>defrag /C /O /H</code> media detection, TRIM health, and NAND endurance.</p>
+            </div>
+            <div class="hub-card-foot"><span>NVMe Safe</span><a href="guides/how-to-run-ssd-trim-windows-11.html">Read Guide &rarr;</a></div>
+          </article>
+
+          <article class="hub-card" data-cat="System Repair &amp; Safety">
+            <div>
+              <span class="hub-cat-tag">System Repair &amp; Safety</span>
+              <h3><a href="guides/dism-checkhealth-scanhealth-restorehealth-guide.html">DISM CheckHealth vs RestoreHealth vs SFC /scannow Order</a></h3>
+              <p>Learn Microsoft's exact dependency order using WSOC <code>/REPAIR</code> automation.</p>
+            </div>
+            <div class="hub-card-foot"><span>OS Integrity</span><a href="guides/dism-checkhealth-scanhealth-restorehealth-guide.html">Read Guide &rarr;</a></div>
+          </article>
+
+          <article class="hub-card" data-cat="Gaming FPS &amp; Network">
+            <div>
+              <span class="hub-cat-tag">Gaming FPS &amp; Network</span>
+              <h3><a href="guides/fix-fps-drops-stuttering-windows-11.html">Fix Gaming Stuttering &amp; FPS Drops Without Deleting Active Shaders</a></h3>
+              <p>Enable Game Mode, disable GameDVR capture, preserve &lt;30d shaders, and keep TCP fast.</p>
+            </div>
+            <div class="hub-card-foot"><span>Smooth 1% Lows</span><a href="guides/fix-fps-drops-stuttering-windows-11.html">Read Guide &rarr;</a></div>
+          </article>
+        </div>
+
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+          <a class="btn btn-primary" href="guides/index.html">Search All 508 Windows Guides &rarr;</a>
+          <a class="btn btn-secondary" href="guides/wsoc-complete-guide-a-to-z-modules.html">Read Full 26 A–Z Manual</a>
         </div>
       </div>
     </section>
@@ -2602,23 +1304,80 @@
       </div>
     </section>
   </main>
-
-  <footer id="siteFooter">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong style="color:var(--text-0);">WSOC — Windows Speed Optimizer &amp; Junk Cleaner (v2.0.0)</strong><br/>
-        <span>Built for Windows 10 &amp; Windows 11 &bull; Open-Source Batch + PowerShell</span>
-      </div>
-
-      <nav class="footer-menu-bar" aria-label="Footer navigation">
-        <div class="footer-links">
-          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download .BAT</a>
-          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">Releases (v2.0.0)</a>
-          <a href="#contact">Contact</a>
-          <a href="sitemap.xml">Sitemap</a>
+  <footer id="siteFooter" class="site-footer-pro">
+    <div class="container">
+      <div class="footer-grid-4">
+        <div class="footer-col footer-col-brand">
+          <a href="./" class="brand" style="margin-bottom:12px;display:inline-flex;">
+            <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1426" stroke="#38bdf8" stroke-width="2.2"/>
+              <rect x="13" y="13" width="17" height="17" rx="3" fill="#00b4ff"/>
+              <rect x="34" y="13" width="17" height="17" rx="3" fill="#0ea5e9"/>
+              <rect x="13" y="34" width="17" height="17" rx="3" fill="#0284c7"/>
+              <rect x="34" y="34" width="17" height="17" rx="3" fill="#10b981"/>
+            </svg>
+            <span>WSOC <span style="color:var(--mint);font-weight:600;">v2.0</span></span>
+          </a>
+          <p class="footer-tagline">
+            Free, open-source Windows 11 (24H2/26H2) &amp; Windows 10 speed optimizer and 26-module A–Z junk cleaner built with native Batch &amp; PowerShell. Zero telemetry, <code>/DRYRUN</code> preview, and 1-click <code>/RESTORE</code> rollback.
+          </p>
+          <div class="footer-cta-row">
+            <a class="footer-donate-pill" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Support / Donate via PayPal
+            </a>
+          </div>
+          <div class="footer-trust-chip">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>SHA-256 Verified &bull; Open Source</span>
+          </div>
         </div>
 
+        <nav class="footer-col" aria-label="Software and Comparisons">
+          <h3>Software &amp; Compare</h3>
+          <ul>
+            <li><a href="./">Home &amp; CLI Builder</a></li>
+            <li><a href="index.html#az-strategies">26 A–Z Maintenance Modules</a></li>
+            <li><a href="alternatives/index.html">All Alternative Comparisons</a></li>
+            <li><a href="alternatives/ccleaner-alternative.html">Best CCleaner Alternative</a></li>
+            <li><a href="alternatives/bleachbit-vs-wsoc.html">BleachBit vs WSOC</a></li>
+            <li><a href="alternatives/microsoft-pc-manager-vs-wsoc.html">PC Manager vs WSOC</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC (.bat)</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases (v2.0.0)</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Windows Optimization Guides">
+          <h3>Popular Windows Guides</h3>
+          <ul>
+            <li><a href="guides/index.html">Browse All 500+ Guides</a></li>
+            <li><a href="guides/wmic-not-recognized-windows-11-24h2-fix.html">Fix WMIC Removed in Win 11 24H2</a></li>
+            <li><a href="guides/how-to-run-ssd-trim-windows-11.html">SSD TRIM Optimization Guide</a></li>
+            <li><a href="guides/clear-chrome-cache-without-deleting-passwords.html">Clear Browser Cache Keep Logins</a></li>
+            <li><a href="guides/clean-winsxs-folder-safely-dism.html">DISM WinSxS Safe Cleanup</a></li>
+            <li><a href="guides/c-drive-full-windows-11.html">Fix C: Drive Full in Windows 11</a></li>
+            <li><a href="guides/wsoc-dryrun-cli-automation-guide.html">WSOC /DRYRUN &amp; CLI Automation</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company and Legal Policies">
+          <h3>Trust, Policies &amp; Support</h3>
+          <ul>
+            <li><a href="about.html">About Xpert4Cyber &amp; Editorial</a></li>
+            <li><a href="contact.html">Contact Support Form</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="disclaimer.html">Software Disclaimer</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/issues" target="_blank" rel="noopener noreferrer">Report Bug on GitHub</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+            <li><a href="llms.txt">LLMs Index</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-top-center">
         <button class="go-top-rocket" id="goTopFooter" type="button" aria-label="Go to top of page" title="Launch back to top">
           <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <circle cx="20" cy="20" r="18" fill="#070e1d" stroke="#1e3a5f" stroke-width="1.2"/>
@@ -2633,10 +1392,10 @@
           </svg>
           <span>Go to Top</span>
         </button>
-      </nav>
+      </div>
 
       <div class="footer-copy">
-        <span>&copy; 2026 WSOC &mdash; All Rights Reserved &bull; Developed by</span>
+        <span>&copy; 2026 WSOC &mdash; Windows Speed Optimizer &amp; Junk Cleaner &bull; All Rights Reserved &bull; Developed by</span>
         <a class="dev-badge" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer" aria-label="Developed by Xpert4Cyber on GitHub">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="5" fill="#10b981" class="dev-badge-dot"/>
@@ -2665,491 +1424,35 @@
           <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
         </linearGradient>
       </defs>
-
-      <!-- Subtle target halo when hovering clickable links/buttons -->
-      <circle cx="5" cy="5" r="4.5" stroke="#34d399" stroke-width="1.4" class="rc-tip-halo"/>
-
-      <!-- Animated Fire Exhaust Trail -->
+      <circle cx="4" cy="4" r="6.5" fill="rgba(52,211,153,0.28)" stroke="#34d399" stroke-width="1.2" class="rc-tip-halo"/>
       <g class="rc-fire-outer">
-        <path d="M23 19 L39 36 L19 23 Z" fill="url(#rcFire)"/>
-        <path d="M21 21 L42 42 L25 23 Z" fill="#f97316" opacity="0.72"/>
+        <path d="M23 27 L41 36 L34 39 L37 44 L27 23 Z" fill="url(#rcFire)"/>
       </g>
       <g class="rc-fire-core">
-        <path d="M21.5 20 L31.5 31.5 L20 21.5 Z" fill="#fef08a"/>
-        <circle cx="29" cy="29" r="1.4" fill="#fde047">
-          <animate attributeName="cx" values="25;38;25" dur="0.45s" repeatCount="indefinite"/>
-          <animate attributeName="cy" values="25;38;25" dur="0.45s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="1;0;1" dur="0.45s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="33" cy="26" r="1.1" fill="#fb923c">
-          <animate attributeName="cx" values="24;36;24" dur="0.58s" repeatCount="indefinite"/>
-          <animate attributeName="cy" values="23;33;23" dur="0.58s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.9;0;0.9" dur="0.58s" repeatCount="indefinite"/>
-        </circle>
+        <path d="M23.5 25.5 L34.5 34.5 L29.5 34.5 L25.5 23.5 Z" fill="#fef08a"/>
       </g>
-
-      <!-- Rocket Fins -->
-      <path d="M12 20 L6 27 L17 23 Z" fill="#0284c7"/>
-      <path d="M20 12 L27 6 L23 17 Z" fill="#10b981"/>
-
-      <!-- Angled Rocket Body (Hotspot Tip at 4,4) -->
-      <path d="M4 4 C11 5.5 18.5 10 24.5 18.5 L18.5 24.5 C10 18.5 5.5 11 4 4 Z" fill="url(#rcBody)"/>
-      <path d="M4 4 C7.5 4.8 11 6.5 13.5 8.5 L8.5 13.5 C6.5 11 4.8 7.5 4 4 Z" fill="#38bdf8"/>
-
-      <!-- Thruster Nozzle -->
-      <path d="M23.5 17.5 L25.5 19.5 L19.5 25.5 L17.5 23.5 Z" fill="#334155"/>
-
-      <!-- Porthole -->
-      <circle cx="13.5" cy="13.5" r="2.7" fill="#070e1d" stroke="#7dd3fc" stroke-width="1.1"/>
-      <circle cx="13.5" cy="13.5" r="1.1" fill="#34d399"/>
+      <path d="M12 20 L6 27 L16 24 Z" fill="#0284c7" stroke="#070d1a" stroke-width="0.9"/>
+      <path d="M20 12 L27 6 L24 16 Z" fill="#10b981" stroke="#070d1a" stroke-width="0.9"/>
+      <path d="M4 4 C11.5 6 20.5 13 26.5 21.5 L21.5 26.5 C13 20.5 6 11.5 4 4 Z" fill="url(#rcBody)" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M4 4 C7.8 5.2 11.8 7.6 15.2 10.6 L10.6 15.2 C7.6 11.8 5.2 7.8 4 4 Z" fill="#f8fafc"/>
+      <circle cx="15.8" cy="15.8" r="2.7" fill="#070d1a" stroke="#34d399" stroke-width="1.3"/>
     </svg>
   </div>
 
-  <!-- Floating Rocket Go-To-Top Button (shows while scrolling; hides at footer so corner stays clean) -->
-  <button class="go-top-rocket go-top-float" id="goTopFloat" type="button" aria-label="Go to top of page" title="Launch back to top">
-    <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <!-- Floating Quick Return Rocket Button -->
+  <button class="go-top-rocket go-top-float" id="goTopFloat" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
       <g class="top-rocket-ship">
         <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
         <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
         <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
         <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
-        <circle cx="20" cy="17.5" r="2.6" fill="#070e1d" stroke="#7dd3fc" stroke-width="1.2"/>
+        <circle cx="20" cy="17.5" r="2.6" fill="#070d1d" stroke="#7dd3fc" stroke-width="1.2"/>
         <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
       </g>
     </svg>
   </button>
 
-  <script>
-    (function () {
-      var menuBtn = document.getElementById('menuToggle');
-      var nav = document.getElementById('primaryNav');
-      if (menuBtn && nav) {
-        menuBtn.addEventListener('click', function () {
-          var isOpen = nav.classList.toggle('open');
-          menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-        nav.querySelectorAll('a').forEach(function (link) {
-          link.addEventListener('click', function () {
-            if (nav.classList.contains('open')) {
-              nav.classList.remove('open');
-              menuBtn.setAttribute('aria-expanded', 'false');
-            }
-          });
-        });
-      }
-
-      var filterBtns = document.querySelectorAll('.filter-btn');
-      var azItems = document.querySelectorAll('.az-item');
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cat = btn.getAttribute('data-filter');
-          filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-          azItems.forEach(function (item) {
-            if (cat === 'all' || item.getAttribute('data-cat') === cat) {
-              item.classList.remove('is-hidden');
-            } else {
-              item.classList.add('is-hidden');
-            }
-          });
-        });
-      });
-
-      var actionBtns = document.querySelectorAll('[data-action]');
-      var modBtns = document.querySelectorAll('[data-mod]');
-      var cliPreview = document.getElementById('cliPreview');
-      var selectedAction = '/ALL';
-
-      function updateCli() {
-        var mods = [];
-        modBtns.forEach(function (m) {
-          if (m.classList.contains('active')) mods.push(m.getAttribute('data-mod'));
-        });
-        cliPreview.textContent = '"WSOC - Windows Speed Optimizer & Junk Cleaner.bat" ' + selectedAction + (mods.length ? ' ' + mods.join(' ') : '');
-      }
-
-      actionBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          actionBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          selectedAction = btn.getAttribute('data-action');
-          updateCli();
-        });
-      });
-
-      modBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          btn.classList.toggle('active');
-          updateCli();
-        });
-      });
-
-      function wireCopy(btnId, getText, defaultLabel) {
-        var b = document.getElementById(btnId);
-        if (!b) return;
-        b.addEventListener('click', function () {
-          var txt = getText();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () {
-              b.textContent = 'Copied!';
-              setTimeout(function () { b.textContent = defaultLabel; }, 1600);
-            });
-          }
-        });
-      }
-
-      wireCopy('copyCliBtn', function () { return cliPreview.textContent; }, 'Copy Command');
-      wireCopy('copyShaBtn', function () { return document.getElementById('shaHash').textContent; }, 'Copy .BAT SHA-256');
-      wireCopy('copyZipShaBtn', function () { return document.getElementById('shaZipHash').textContent; }, 'Copy .ZIP SHA-256');
-
-      /* FormSubmit.co Direct Contact Form Handler */
-      var contactForm = document.getElementById('contactForm');
-      if (contactForm) {
-        var cName = document.getElementById('contactName');
-        var cNumber = document.getElementById('contactNumber');
-        var cEmail = document.getElementById('contactEmail');
-        var cSubject = document.getElementById('contactSubject');
-        var cMessage = document.getElementById('contactMessage');
-        var cHiddenSubject = document.getElementById('contactHiddenSubject');
-        var cSubmitBtn = document.getElementById('contactSubmitBtn');
-        var cSubmitLabel = document.getElementById('contactSubmitLabel');
-        var cStatus = document.getElementById('contactStatus');
-        var cHoney = contactForm.querySelector('input[name="_honey"]');
-
-        function setContactStatus(kind, msg, mailtoHref) {
-          if (!cStatus) return;
-          cStatus.className = 'contact-status is-' + kind;
-          cStatus.textContent = msg + ' ';
-          if (mailtoHref) {
-            var a = document.createElement('a');
-            a.href = mailtoHref;
-            a.textContent = 'Open Email App Instead';
-            a.style.fontWeight = '700';
-            a.style.textDecoration = 'underline';
-            a.style.color = '#7dd3fc';
-            cStatus.appendChild(a);
-          }
-          cStatus.hidden = false;
-        }
-
-        function setSendingState(isSending) {
-          if (cSubmitBtn) cSubmitBtn.disabled = isSending;
-          if (cSubmitLabel) cSubmitLabel.textContent = isSending ? 'Sending Message...' : 'Send Message';
-        }
-
-        contactForm.addEventListener('submit', function (e) {
-          if (cHoney && cHoney.value) {
-            e.preventDefault();
-            contactForm.reset();
-            return;
-          }
-
-          var nameVal = cName ? cName.value.trim() : '';
-          var numberVal = cNumber ? cNumber.value.trim() : '';
-          var emailVal = cEmail ? cEmail.value.trim() : '';
-          var subjectVal = cSubject ? cSubject.value.trim() : '';
-          var messageVal = cMessage ? cMessage.value.trim() : '';
-
-          if (cHiddenSubject && subjectVal) {
-            cHiddenSubject.value = '[WSOC Contact] ' + subjectVal;
-          }
-
-          if (!nameVal || numberVal.length < 6 || !emailVal || !subjectVal || messageVal.length < 5) {
-            e.preventDefault();
-            setContactStatus('error', 'Please complete Name, Number (6+ digits/characters), Email, Subject, and Message (5+ characters).', null);
-            return;
-          }
-
-          if (!window.fetch) {
-            return; // Graceful native POST fallback
-          }
-
-          e.preventDefault();
-          var mailtoSubject = encodeURIComponent('[WSOC Contact] ' + subjectVal);
-          var mailtoBody = encodeURIComponent(
-            'Name: ' + nameVal + '\n' +
-            'Number: ' + numberVal + '\n' +
-            'Email: ' + emailVal + '\n\n' +
-            messageVal
-          );
-          var mailtoUrl = 'mailto:xpert4cyber@gmail.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
-
-          if (window.location.protocol === 'file:') {
-            setContactStatus('info', 'FormSubmit requires an http(s) web server (such as GitHub Pages) to send online.', mailtoUrl);
-            return;
-          }
-
-          setSendingState(true);
-          if (cStatus) cStatus.hidden = true;
-
-          fetch('https://formsubmit.co/ajax/xpert4cyber@gmail.com', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              Name: nameVal,
-              Number: numberVal,
-              email: emailVal,
-              Subject: subjectVal,
-              Message: messageVal,
-              _subject: '[WSOC Contact] ' + subjectVal,
-              _template: 'table',
-              _captcha: 'false',
-              _honey: ''
-            })
-          })
-          .then(function (res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
-              return { ok: res.ok, data: data };
-            });
-          })
-          .then(function (result) {
-            var d = result.data || {};
-            var isOk = result.ok && (d.success === true || d.success === 'true');
-            if (isOk) {
-              setContactStatus('success', 'Thank you, ' + (nameVal || 'friend') + '! Your message has been sent to xpert4cyber@gmail.com.', null);
-              contactForm.reset();
-            } else {
-              var serverMsg = typeof d.message === 'string' && d.message ? d.message : 'Unable to send via FormSubmit right now.';
-              var needsActivation = serverMsg.toLowerCase().indexOf('activat') !== -1 || serverMsg.toLowerCase().indexOf('confirm') !== -1;
-              if (needsActivation) {
-                setContactStatus('info', 'First-time FormSubmit activation pending for xpert4cyber@gmail.com (' + serverMsg + '). Please verify via the FormSubmit confirmation email.', mailtoUrl);
-              } else {
-                setContactStatus('error', serverMsg, mailtoUrl);
-              }
-            }
-          })
-          .catch(function () {
-            setContactStatus('error', 'Network error while connecting to FormSubmit. Please try again or email directly.', mailtoUrl);
-          })
-          .finally(function () {
-            setSendingState(false);
-          });
-        });
-      }
-
-      var goTopFooter = document.getElementById('goTopFooter');
-      var goTopFloat = document.getElementById('goTopFloat');
-      var siteFooter = document.getElementById('siteFooter');
-      var footerVisible = false;
-
-      function scrollToTop() {
-        if (nav && nav.classList.contains('open')) {
-          nav.classList.remove('open');
-          if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      if (goTopFooter) goTopFooter.addEventListener('click', scrollToTop);
-      if (goTopFloat) goTopFloat.addEventListener('click', scrollToTop);
-
-      function syncFloatBtn() {
-        if (!goTopFloat) return;
-        if (window.scrollY > 360 && !footerVisible) {
-          goTopFloat.classList.add('is-visible');
-        } else {
-          goTopFloat.classList.remove('is-visible');
-        }
-      }
-
-      if (siteFooter && 'IntersectionObserver' in window) {
-        var obs = new IntersectionObserver(function (entries) {
-          footerVisible = entries.some(function (e) { return e.isIntersecting; });
-          syncFloatBtn();
-        }, { threshold: 0.1 });
-        obs.observe(siteFooter);
-      }
-      window.addEventListener('scroll', syncFloatBtn, { passive: true });
-      syncFloatBtn();
-
-      var rocketCursor = document.getElementById('rocketCursor');
-      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (rocketCursor && finePointer && !reducedMotion) {
-        var cx = -100, cy = -100, rafId = 0;
-        function renderCursor() {
-          rafId = 0;
-          rocketCursor.style.transform = 'translate3d(' + (cx - 4) + 'px,' + (cy - 4) + 'px,0)';
-        }
-        document.body.classList.add('has-rocket-cursor');
-        document.addEventListener('mousemove', function (e) {
-          cx = e.clientX;
-          cy = e.clientY;
-          rocketCursor.classList.add('is-active');
-          var interactive = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], input, textarea, select') : null;
-          if (interactive) {
-            rocketCursor.classList.add('is-hover');
-          } else {
-            rocketCursor.classList.remove('is-hover');
-          }
-          if (!rafId) rafId = window.requestAnimationFrame(renderCursor);
-        }, { passive: true });
-        document.addEventListener('mousedown', function () {
-          rocketCursor.classList.add('is-boost');
-        });
-        document.addEventListener('mouseup', function () {
-          rocketCursor.classList.remove('is-boost');
-        });
-        document.addEventListener('mouseleave', function () {
-          rocketCursor.classList.remove('is-active');
-        });
-      }
-
-      /* Hero Storage Sectors Scanning Background Animation */
-      var sectorCanvas = document.getElementById('heroSectorCanvas');
-      var heroEl = document.getElementById('top');
-      if (sectorCanvas && heroEl && sectorCanvas.getContext) {
-        var ctx = sectorCanvas.getContext('2d');
-        var cell = 13;
-        var block = 10;
-        var cols = 0;
-        var rows = 0;
-        var totalCells = 0;
-        var states = [];
-        var scanIdx = 0;
-        var heroVisible = true;
-        var lastTick = 0;
-        var sectorRaf = 0;
-
-        function seedSectorState(isScanned) {
-          if (!isScanned) return 0; // unscanned slate
-          var r = Math.random();
-          if (r < 0.016) return 3; // junk/bad sector (red)
-          if (r < 0.095) return 2; // fragmented/cache sector (amber)
-          return 1; // healthy sector (green)
-        }
-
-        function buildGrid() {
-          var rect = heroEl.getBoundingClientRect();
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          var w = Math.max(300, Math.floor(rect.width));
-          var h = Math.max(320, Math.floor(rect.height));
-          sectorCanvas.width = Math.floor(w * dpr);
-          sectorCanvas.height = Math.floor(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          cols = Math.ceil(w / cell);
-          rows = Math.ceil(h / cell);
-          totalCells = cols * rows;
-          scanIdx = Math.floor(totalCells * 0.42);
-          states = new Uint8Array(totalCells);
-          for (var i = 0; i < totalCells; i++) {
-            states[i] = seedSectorState(i < scanIdx);
-          }
-          drawGrid();
-        }
-
-        function drawGrid() {
-          var w = sectorCanvas.width;
-          var h = sectorCanvas.height;
-          ctx.clearRect(0, 0, w, h);
-
-          for (var i = 0; i < totalCells; i++) {
-            var c = i % cols;
-            var r = Math.floor(i / cols);
-            var x = c * cell + 1.5;
-            var y = r * cell + 1.5;
-            var st = states[i];
-
-            if (i === scanIdx || i === scanIdx - 1) {
-              ctx.fillStyle = '#00b4ff';
-              ctx.fillRect(x, y, block, block);
-              ctx.fillStyle = 'rgba(125, 211, 252, 0.7)';
-              ctx.fillRect(x + 1, y + 1, block - 2, 2);
-            } else if (i < scanIdx && i >= scanIdx - 4) {
-              ctx.fillStyle = '#38bdf8';
-              ctx.fillRect(x, y, block, block);
-            } else if (st === 1) {
-              ctx.fillStyle = '#22c55e';
-              ctx.fillRect(x, y, block, block);
-              ctx.fillStyle = 'rgba(134, 239, 172, 0.35)';
-              ctx.fillRect(x + 1, y + 1, block - 2, 2);
-            } else if (st === 2) {
-              ctx.fillStyle = '#eab308';
-              ctx.fillRect(x, y, block, block);
-              ctx.fillStyle = 'rgba(254, 240, 138, 0.4)';
-              ctx.fillRect(x + 1, y + 1, block - 2, 2);
-            } else if (st === 3) {
-              ctx.fillStyle = '#ef4444';
-              ctx.fillRect(x, y, block, block);
-            } else {
-              ctx.fillStyle = '#283548';
-              ctx.fillRect(x, y, block, block);
-              ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
-              ctx.fillRect(x + 1, y + 1, block - 2, 2);
-            }
-          }
-        }
-
-        function tickScan(ts) {
-          sectorRaf = 0;
-          if (!heroVisible || reducedMotion) return;
-          if (ts - lastTick >= 42) {
-            lastTick = ts;
-            var step = Math.max(2, Math.floor(cols / 16));
-            for (var s = 0; s < step; s++) {
-              if (scanIdx < totalCells) {
-                var prev = states[scanIdx];
-                states[scanIdx] = (prev === 2 || prev === 3) ? 1 : seedSectorState(true);
-                scanIdx++;
-              } else {
-                scanIdx = 0;
-                for (var k = 0; k < totalCells; k++) {
-                  var r2 = Math.random();
-                  states[k] = r2 < 0.015 ? 3 : (r2 < 0.08 ? 2 : 0);
-                }
-              }
-            }
-            drawGrid();
-          }
-          sectorRaf = window.requestAnimationFrame(tickScan);
-        }
-
-        buildGrid();
-        window.addEventListener('resize', buildGrid, { passive: true });
-        if ('IntersectionObserver' in window) {
-          var heroObs = new IntersectionObserver(function (entries) {
-            heroVisible = entries.some(function (e) { return e.isIntersecting; });
-            if (heroVisible && !reducedMotion && !sectorRaf) {
-              sectorRaf = window.requestAnimationFrame(tickScan);
-            }
-          }, { threshold: 0.05 });
-          heroObs.observe(heroEl);
-        }
-        if (!reducedMotion) {
-          sectorRaf = window.requestAnimationFrame(tickScan);
-        }
-      }
-
-      /* Pause Off-Screen Section SVG Animations to Keep Fast Scrolling Silky Smooth */
-      var bgSvgs = document.querySelectorAll('.sec-bg svg');
-      if (reducedMotion) {
-        bgSvgs.forEach(function (svgEl) {
-          if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-        });
-      } else if ('IntersectionObserver' in window && bgSvgs.length) {
-        var bgObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            var svgEl = entry.target.querySelector('.sec-bg svg');
-            if (!svgEl) return;
-            if (entry.isIntersecting) {
-              if (svgEl.unpauseAnimations) svgEl.unpauseAnimations();
-            } else {
-              if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-            }
-          });
-        }, { rootMargin: '220px 0px', threshold: 0.01 });
-
-        document.querySelectorAll('main > section').forEach(function (sec) {
-          var svgEl = sec.querySelector('.sec-bg svg');
-          if (!svgEl) return;
-          if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-          bgObs.observe(sec);
-        });
-      }
-    })();
-  </script>
+  <script src="assets/site.js" defer></script>
 </body>
 </html>
