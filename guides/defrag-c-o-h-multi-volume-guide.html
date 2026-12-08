@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows defrag /C /O /H Command Explained (Multi-Volume Guide) | WSOC</title>
+  <meta name="description" content="Why defrag /C /O /H beats hardcoded drive letters like defrag C: D:: learn every switch (/C all volumes, /O media-aware, /H normal priority) safely." />
+  <meta name="keywords" content="defrag /C /O /H explained, optimize all drives Windows CMD, Optimize-Volume all drives" />
+  <meta name="author" content="Xpert4Cyber" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#070d1a" />
+  <link rel="canonical" href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/defrag-c-o-h-multi-volume-guide.html" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="manifest" href="../site.webmanifest" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WSOC Windows Optimizer" />
+  <meta property="og:title" content="Windows defrag /C /O /H Command Explained (Multi-Volume Guide) | WSOC" />
+  <meta property="og:description" content="Why defrag /C /O /H beats hardcoded drive letters like defrag C: D:: learn every switch (/C all volumes, /O media-aware, /H normal priority) safely." />
+  <meta property="og:url" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/defrag-c-o-h-multi-volume-guide.html" />
+  <meta property="og:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="WSOC v2.0 Windows Speed Optimizer and A-Z Junk Cleaner" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Windows defrag /C /O /H Command Explained (Multi-Volume Guide) | WSOC" />
+  <meta name="twitter:description" content="Why defrag /C /O /H beats hardcoded drive letters like defrag C: D:: learn every switch (/C all volumes, /O media-aware, /H normal priority) safely." />
+  <meta name="twitter:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/defrag-c-o-h-multi-volume-guide.html#article",
+      "headline": "Windows defrag /C /O /H Command Explained (Multi-Volume Guide)",
+      "description": "Why defrag /C /O /H beats hardcoded drive letters like defrag C: D:: learn every switch (/C all volumes, /O media-aware, /H normal priority) safely.",
+      "articleSection": "SSD, NTFS & Boot Speed",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": {
+        "@type": "Person",
+        "name": "Xpert4Cyber",
+        "url": "https://github.com/xpert4cyber"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Xpert4Cyber",
+        "url": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner"
+      },
+      "image": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png",
+      "mainEntityOfPage": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/defrag-c-o-h-multi-volume-guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Windows defrag /C /O /H Command Explained (Multi-Volume Guide)",
+          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/defrag-c-o-h-multi-volume-guide.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand" aria-label="WSOC Home">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1426" stroke="#38bdf8" stroke-width="2.2"/>
+          <rect x="13" y="13" width="17" height="17" rx="3" fill="#00b4ff"/>
+          <rect x="34" y="13" width="17" height="17" rx="3" fill="#0ea5e9"/>
+          <rect x="13" y="34" width="17" height="17" rx="3" fill="#0284c7"/>
+          <rect x="34" y="34" width="17" height="17" rx="3" fill="#10b981"/>
+        </svg>
+        <span>WSOC <span style="color:var(--mint);font-weight:600;">v2.0</span></span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <ul class="nav-links" id="primaryNav">
+          <li>
+            <a class="nav-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Donate
+            </a>
+          </li>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../alternatives/index.html">Alternatives</a></li>
+          <li><a href="../guides/index.html" class="nav-active">500+ Guides</a></li>
+          <li><a href="../index.html#az-strategies">A–Z Modules</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li>
+            <a class="nav-cta" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.295 24 17.795 24 12.5 24 5.87 18.627 0.5 12 0.5z"/>
+              </svg>
+              Go to Repo
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true" class="crumb-sep">/</span> <a href="index.html">Guides</a> <span aria-hidden="true" class="crumb-sep">/</span> <span aria-current="page">SSD, NTFS &amp; Boot Speed</span></nav>
+        <span class="eyebrow">SSD, NTFS &amp; Boot Speed &bull; Windows Guide</span>
+        <h1>How defrag.exe /C /O /H Optimizes Every Drive Safely in Windows 11</h1>
+        <p class="section-desc">Why defrag /C /O /H beats hardcoded drive letters like defrag C: D:: learn every switch (/C all volumes, /O media-aware, /H normal priority) safely.</p>
+        <div class="meta-bar">
+          <span class="meta-pill">Author: Xpert4Cyber Engineering</span>
+          <span class="meta-pill">Updated: 2026-12-09</span>
+          <span class="meta-pill">OS: Windows 11 &amp; 10</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="article-section">
+      <div class="container article-layout">
+        <article class="article-main">
+          
+<div class="answer-box">
+  <strong>Primary Safe Remedy</strong>
+  <p>In Windows 10 and 11, defrag.exe /C /O /H runs media-aware optimization (/O = TRIM on SSDs, defrag on HDDs) at normal priority (/H) across all local fixed volumes (/C). Unlike hardcoding C: and D:, /C covers single-drive laptops as cleanly as 5-drive workstations without errors.</p>
+</div>
+
+<h2 id="root-cause">Diagnostic Mechanics Explained</h2>
+<p>Old batch tweakers literally hardcoded defrag C: /O &amp;&amp; defrag D: /O, causing errors on single-partition PCs or missing secondary NVMe E:/F: game drives completely.</p>
+
+<h2 id="targets">Safety Boundaries &amp; Targets</h2>
+<div class="table-wrap" style="margin:14px 0 22px;">
+  <table>
+    <thead>
+      <tr>
+        <th>System Element</th>
+        <th>Diagnosed Role</th>
+        <th class="wsoc-col">Verification Boundary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+          <td data-label="System Element"><code>/C</code></td>
+          <td data-label="Diagnosed Role">Applies across all fixed volumes</td>
+          <td class="wsoc-col" data-label="Verification Boundary">No missing or failing drive letters</td>
+        </tr>
+<tr>
+          <td data-label="System Element"><code>/O</code></td>
+          <td data-label="Diagnosed Role">Per-media type optimization</td>
+          <td class="wsoc-col" data-label="Verification Boundary">Safe TRIM on SSDs / Defrag on HDDs</td>
+        </tr>
+<tr>
+          <td data-label="System Element"><code>/H</code></td>
+          <td data-label="Diagnosed Role">Runs at normal thread priority</td>
+          <td class="wsoc-col" data-label="Verification Boundary">Faster completion when run interactively</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="manual-method">Manual Admin Inspection</h2>
+<p>Analyzes fragmentation and TRIM status safely across every fixed volume on your PC without modifying anything.</p>
+<div class="code-block-wrap">
+  <div class="code-block-head">
+    <span>Read-Only / Direct Terminal</span>
+    <button class="code-copy-btn" type="button">Copy</button>
+  </div>
+  <pre>defrag.exe /C /A</pre>
+</div>
+
+<div class="warning-box">
+  <strong>Operational Caution</strong>
+  <p style="margin:0;color:var(--text-1);">Do not add /X (free space consolidation) on SSDs—let /O handle optimization cleanly.</p>
+</div>
+
+<h2 id="wsoc-automation">WSOC Automation: Strategy [O] Multi-Volume Drive Optimizer</h2>
+<p>Streamline <code>Strategy [O] Multi-Volume Drive Optimizer</code> safely without resident bloat using <code>/BOOST /DRYRUN</code>—verifiable source, zero WMIC dependencies, and read-only <code>/DRYRUN</code> simulation.</p>
+<div class="code-block-wrap">
+  <div class="code-block-head">
+    <span>Recommended Flag Usage</span>
+    <button class="code-copy-btn" type="button">Copy</button>
+  </div>
+  <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /BOOST /DRYRUN</pre>
+</div>
+<ol>
+  <li>Verify drive status with defrag /C /A or WSOC /BOOST /DRYRUN.</li>
+<li>Let WSOC execute defrag /C /O /H cleanly across all drives.</li>
+</ol>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
+  <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
+  <a class="btn btn-secondary" href="../index.html#cli-builder">CLI Builder</a>
+  <a class="btn btn-ghost" href="../alternatives/index.html">Compare Cleaners</a>
+</div>
+
+<h2 id="faq">Practical Questions Answered</h2>
+<article class="faq-card" style="margin-bottom:14px;"><h3>What does /H mean in defrag.exe?</h3><p>/H runs the optimization pass at normal (higher than background low) priority so maintenance completes swiftly.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does /C try to defragment read-only recovery or EFI partitions accidentally?</h3><p>No—Windows defrag skips unmounted/ineligible recovery partitions cleanly.</p></article>
+
+<h2 id="related">Related in SSD, NTFS &amp; Boot Speed</h2>
+<div class="related-grid">
+  <a class="related-link-card" href="fix-slow-boot-time-windows-11.html"><span>SSD, NTFS &amp; Boot Speed</span>Windows 11 Taking Too Long to Boot? Safe Startup &amp; Timer Fixes</a>
+<a class="related-link-card" href="safe-prefetch-30-day-pruning.html"><span>SSD, NTFS &amp; Boot Speed</span>Why Pruning Only 30+ Day Stale Prefetch Files Is the Smart Way</a>
+<a class="related-link-card" href="font-cache-high-cpu-fix-windows.html"><span>SSD, NTFS &amp; Boot Speed</span>Reset Windows FontCache Safely to Fix High CPU &amp; Blurry App Delays</a>
+<a class="related-link-card" href="disable-8dot3-short-names-ntfs.html"><span>SSD, NTFS &amp; Boot Speed</span>What Is fsutil disable8dot3=1 and Does It Speed Up Windows 11?</a>
+</div>
+
+        </article>
+        <aside class="article-sidebar" aria-label="Guide sidebar">
+          
+<div class="side-card">
+  <h3>In This Guide</h3>
+  <ul class="toc-list">
+    <li><a href="#root-cause">Root Cause &amp; Context</a></li>
+    <li><a href="#targets">Diagnostic Matrix</a></li>
+    <li><a href="#manual-method">Native PowerShell Check</a></li>
+    <li><a href="#wsoc-automation">Safe WSOC Workflow</a></li>
+    <li><a href="#faq">Quick FAQ</a></li>
+    <li><a href="#related">Related Guides</a></li>
+  </ul>
+</div>
+<div class="side-card">
+  <h3>WSOC Mapping</h3>
+  <p style="font-size:0.86rem;color:var(--mint);font-family:var(--font-mono);margin:0 0 8px;">Strategy [O] Multi-Volume Drive Optimizer</p>
+  <p style="font-size:0.84rem;color:var(--text-1);margin:0 0 12px;">Flag: <code>/BOOST /DRYRUN</code></p>
+  <a class="btn btn-secondary" style="width:100%;" href="../index.html#az-strategies">Explore All 26 Modules</a>
+</div>
+<div class="side-card">
+  <h3>Compare Alternatives</h3>
+  <ul class="toc-list">
+    <li><a href="../alternatives/glary-utilities-alternative.html">Glary Utilities vs WSOC</a></li>
+<li><a href="../alternatives/privazer-alternative.html">PrivaZer vs WSOC</a></li>
+  </ul>
+</div>
+<div class="side-card">
+  <h3>Support Open Source</h3>
+  <p style="font-size:0.85rem;color:var(--text-1);margin:0 0 12px;">Support continued Windows 11 maintenance guides &amp; open-source tooling:</p>
+  <a class="btn btn-primary" style="width:100%;" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">Donate via PayPal</a>
+</div>
+
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter" class="site-footer-pro">
+    <div class="container">
+      <div class="footer-grid-4">
+        <div class="footer-col footer-col-brand">
+          <a href="../index.html" class="brand" style="margin-bottom:12px;display:inline-flex;">
+            <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1426" stroke="#38bdf8" stroke-width="2.2"/>
+              <rect x="13" y="13" width="17" height="17" rx="3" fill="#00b4ff"/>
+              <rect x="34" y="13" width="17" height="17" rx="3" fill="#0ea5e9"/>
+              <rect x="13" y="34" width="17" height="17" rx="3" fill="#0284c7"/>
+              <rect x="34" y="34" width="17" height="17" rx="3" fill="#10b981"/>
+            </svg>
+            <span>WSOC <span style="color:var(--mint);font-weight:600;">v2.0</span></span>
+          </a>
+          <p class="footer-tagline">
+            Free, open-source Windows 11 (24H2/26H2) &amp; Windows 10 speed optimizer and 26-module A–Z junk cleaner built with native Batch &amp; PowerShell. Zero telemetry, <code>/DRYRUN</code> preview, and 1-click <code>/RESTORE</code> rollback.
+          </p>
+          <div class="footer-cta-row">
+            <a class="footer-donate-pill" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Support / Donate via PayPal
+            </a>
+          </div>
+          <div class="footer-trust-chip">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span>SHA-256 Verified &bull; Open Source</span>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Software and Comparisons">
+          <h3>Software &amp; Compare</h3>
+          <ul>
+            <li><a href="../index.html">Home &amp; CLI Builder</a></li>
+            <li><a href="../index.html#az-strategies">26 A–Z Maintenance Modules</a></li>
+            <li><a href="../alternatives/index.html">All Alternative Comparisons</a></li>
+            <li><a href="../alternatives/ccleaner-alternative.html">Best CCleaner Alternative</a></li>
+            <li><a href="../alternatives/bleachbit-vs-wsoc.html">BleachBit vs WSOC</a></li>
+            <li><a href="../alternatives/microsoft-pc-manager-vs-wsoc.html">PC Manager vs WSOC</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC (.bat)</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases (v2.0.0)</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Windows Optimization Guides">
+          <h3>Popular Windows Guides</h3>
+          <ul>
+            <li><a href="../guides/index.html">Browse All 500+ Guides</a></li>
+            <li><a href="../guides/wmic-not-recognized-windows-11-24h2-fix.html">Fix WMIC Removed in Win 11 24H2</a></li>
+            <li><a href="../guides/how-to-run-ssd-trim-windows-11.html">SSD TRIM Optimization Guide</a></li>
+            <li><a href="../guides/clear-chrome-cache-without-deleting-passwords.html">Clear Browser Cache Keep Logins</a></li>
+            <li><a href="../guides/clean-winsxs-folder-safely-dism.html">DISM WinSxS Safe Cleanup</a></li>
+            <li><a href="../guides/c-drive-full-windows-11.html">Fix C: Drive Full in Windows 11</a></li>
+            <li><a href="../guides/wsoc-dryrun-cli-automation-guide.html">WSOC /DRYRUN &amp; CLI Automation</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company and Legal Policies">
+          <h3>Trust, Policies &amp; Support</h3>
+          <ul>
+            <li><a href="../about.html">About Xpert4Cyber &amp; Editorial</a></li>
+            <li><a href="../contact.html">Contact Support Form</a></li>
+            <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Use</a></li>
+            <li><a href="../disclaimer.html">Software Disclaimer</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/issues" target="_blank" rel="noopener noreferrer">Report Bug on GitHub</a></li>
+            <li><a href="../sitemap.xml">XML Sitemap</a></li>
+            <li><a href="../llms.txt">LLMs Index</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-top-center">
+        <button class="go-top-rocket" id="goTopFooter" type="button" aria-label="Go to top of page" title="Launch back to top">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#070e1d" stroke="#1e3a5f" stroke-width="1.2"/>
+            <g class="top-rocket-ship">
+              <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
+              <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
+              <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
+              <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
+              <circle cx="20" cy="17.5" r="2.6" fill="#070e1d" stroke="#7dd3fc" stroke-width="1.2"/>
+              <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
+            </g>
+          </svg>
+          <span>Go to Top</span>
+        </button>
+      </div>
+
+      <div class="footer-copy">
+        <span>&copy; 2026 WSOC &mdash; Windows Speed Optimizer &amp; Junk Cleaner &bull; All Rights Reserved &bull; Developed by</span>
+        <a class="dev-badge" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer" aria-label="Developed by Xpert4Cyber on GitHub">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="#10b981" class="dev-badge-dot"/>
+            <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="16 8">
+              <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="5s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          <span class="dev-badge-text">Xpert4Cyber</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Animated SVG Rocket Mouse Cursor -->
+  <div class="rocket-cursor" id="rocketCursor" aria-hidden="true">
+    <svg viewBox="0 0 46 46" width="46" height="46" fill="none">
+      <defs>
+        <linearGradient id="rcBody" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f8fafc"/>
+          <stop offset="52%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+        <linearGradient id="rcFire" x1="23" y1="23" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="48%" stop-color="#f97316"/>
+          <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="4" cy="4" r="6.5" fill="rgba(52,211,153,0.28)" stroke="#34d399" stroke-width="1.2" class="rc-tip-halo"/>
+      <g class="rc-fire-outer">
+        <path d="M23 27 L41 36 L34 39 L37 44 L27 23 Z" fill="url(#rcFire)"/>
+      </g>
+      <g class="rc-fire-core">
+        <path d="M23.5 25.5 L34.5 34.5 L29.5 34.5 L25.5 23.5 Z" fill="#fef08a"/>
+      </g>
+      <path d="M12 20 L6 27 L16 24 Z" fill="#0284c7" stroke="#070d1a" stroke-width="0.9"/>
+      <path d="M20 12 L27 6 L24 16 Z" fill="#10b981" stroke="#070d1a" stroke-width="0.9"/>
+      <path d="M4 4 C11.5 6 20.5 13 26.5 21.5 L21.5 26.5 C13 20.5 6 11.5 4 4 Z" fill="url(#rcBody)" stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M4 4 C7.8 5.2 11.8 7.6 15.2 10.6 L10.6 15.2 C7.6 11.8 5.2 7.8 4 4 Z" fill="#f8fafc"/>
+      <circle cx="15.8" cy="15.8" r="2.7" fill="#070d1a" stroke="#34d399" stroke-width="1.3"/>
+    </svg>
+  </div>
+
+  <!-- Floating Quick Return Rocket Button -->
+  <button class="go-top-rocket go-top-float" id="goTopFloat" type="button" aria-label="Scroll back to top" title="Back to top">
+    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <g class="top-rocket-ship">
+        <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
+        <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
+        <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
+        <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
+        <circle cx="20" cy="17.5" r="2.6" fill="#070d1d" stroke="#7dd3fc" stroke-width="1.2"/>
+        <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
+      </g>
+    </svg>
+  </button>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
