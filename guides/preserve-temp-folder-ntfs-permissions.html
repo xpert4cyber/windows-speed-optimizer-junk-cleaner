@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup | WSOC</title>
+  <title>How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup</title>
   <meta name="description" content="Discover why rd /s /q C:\Windows\Temp causes installer &amp; IIS errors and how deleting contents inside Temp keeps default Windows ACLs intact." />
   <meta name="keywords" content="preserve Windows Temp permissions, rd s q Temp bug, fix C Windows Temp ACL" />
   <meta name="author" content="Xpert4Cyber" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#070d1a" />
-  <link rel="canonical" href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/preserve-temp-folder-ntfs-permissions.html" />
+  <link rel="canonical" href="https://www.wsoctool.com/guides/preserve-temp-folder-ntfs-permissions.html" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WSOC Windows Optimizer" />
-  <meta property="og:title" content="How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup | WSOC" />
+  <meta property="og:title" content="How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup" />
   <meta property="og:description" content="Discover why rd /s /q C:\Windows\Temp causes installer &amp; IIS errors and how deleting contents inside Temp keeps default Windows ACLs intact." />
-  <meta property="og:url" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/preserve-temp-folder-ntfs-permissions.html" />
-  <meta property="og:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta property="og:url" content="https://www.wsoctool.com/guides/preserve-temp-folder-ntfs-permissions.html" />
+  <meta property="og:image" content="https://www.wsoctool.com/assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="WSOC v2.0 Windows Speed Optimizer and A-Z Junk Cleaner" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup | WSOC" />
+  <meta name="twitter:title" content="How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup" />
   <meta name="twitter:description" content="Discover why rd /s /q C:\Windows\Temp causes installer &amp; IIS errors and how deleting contents inside Temp keeps default Windows ACLs intact." />
-  <meta name="twitter:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta name="twitter:image" content="https://www.wsoctool.com/assets/og-preview.png" />
 
   <link rel="stylesheet" href="../assets/site.css" />
   <script type="application/ld+json">
@@ -36,12 +38,12 @@
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/preserve-temp-folder-ntfs-permissions.html#article",
-      "headline": "How to Keep C:\\Windows\\Temp ACL Permissions Intact During Cleanup",
+      "@id": "https://www.wsoctool.com/guides/preserve-temp-folder-ntfs-permissions.html#article",
+      "headline": "Preserve C:\\Windows\\Temp NTFS ACL Permissions When Cleaning Windows",
       "description": "Discover why rd /s /q C:\\Windows\\Temp causes installer & IIS errors and how deleting contents inside Temp keeps default Windows ACLs intact.",
       "articleSection": "Storage & Temp Cleanup",
-      "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "datePublished": "2026-10-03",
+      "dateModified": "2026-12-07",
       "author": {
         "@type": "Person",
         "name": "Xpert4Cyber",
@@ -50,10 +52,10 @@
       "publisher": {
         "@type": "Person",
         "name": "Xpert4Cyber",
-        "url": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner"
+        "url": "https://www.wsoctool.com"
       },
-      "image": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png",
-      "mainEntityOfPage": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/preserve-temp-folder-ntfs-permissions.html"
+      "image": "https://www.wsoctool.com/assets/og-preview.png",
+      "mainEntityOfPage": "https://www.wsoctool.com/guides/preserve-temp-folder-ntfs-permissions.html"
     },
     {
       "@type": "BreadcrumbList",
@@ -62,19 +64,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/"
+          "item": "https://www.wsoctool.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/index.html"
+          "item": "https://www.wsoctool.com/guides/index.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "How to Keep C:\\Windows\\Temp ACL Permissions Intact During Cleanup",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/preserve-temp-folder-ntfs-permissions.html"
+          "item": "https://www.wsoctool.com/guides/preserve-temp-folder-ntfs-permissions.html"
         }
       ]
     }
@@ -143,7 +145,8 @@
         <p class="section-desc">Discover why rd /s /q C:\Windows\Temp causes installer &amp; IIS errors and how deleting contents inside Temp keeps default Windows ACLs intact.</p>
         <div class="meta-bar">
           <span class="meta-pill">Author: Xpert4Cyber Engineering</span>
-          <span class="meta-pill">Updated: 2026-12-09</span>
+          <span class="meta-pill">Published: 2026-10-03</span>
+          <span class="meta-pill">Updated: 2026-12-07</span>
           <span class="meta-pill">OS: Windows 11 &amp; 10</span>
         </div>
       </div>
@@ -160,6 +163,9 @@
 
 <h2 id="root-cause">Diagnostic Mechanics Explained</h2>
 <p>Countless outdated optimization guides share two lines: rd /s /q C:\Windows\Temp followed by md C:\Windows\Temp. Creating a brand-new folder strips special non-inherited permissions, causing subsequent .NET, MSI, or third-party setup programs to throw Access Denied errors.</p>
+<p>Standardizing maintenance around <code>Strategy [A] ACL-Preserving Temp Purge</code> protects Downloads, Desktop shortcuts, saved browser passwords, and Quick Access pins automatically during <code>/CLEAN /DRYRUN</code> sweeps. Keeping core OS components, AppData configs, and Defender shields strictly intact around <code>C:\Windows\Temp (Root Directory)</code> lets <code>Storage &amp; Temp Cleanup</code> repairs stay predictable across reboots.</p>
+<p>When evaluating Windows 11 and 10 responsiveness around <code>C:\Windows\Temp (Root Directory)</code>, checking <code>C:\Windows\Temp\* (Files &gt; 1h)</code> and <code>WSOC (/CLEAN /DRYRUN)</code> together clarifies where temporary cache growth actually impacts stability versus normal OS headroom during heavy workloads.</p>
+<p>Long-term <code>Storage &amp; Temp Cleanup</code> reliability stems from consistent monthly hygiene rather than harsh tweaks: letting <code>/CLEAN /DRYRUN</code> inspect <code>C:\Windows\Temp (Root Directory)</code> conservatively prevents recurring clutter while protecting user workspaces.</p>
 
 <h2 id="targets">Impact Breakdown &amp; Protections</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -182,6 +188,11 @@
           <td data-label="Runtime Behavior">Old installer leftovers</td>
           <td class="wsoc-col" data-label="Preservation Note">Delete children cleanly</td>
         </tr>
+<tr>
+          <td data-label="Analyzed Scope"><code>WSOC (/CLEAN /DRYRUN)</code></td>
+          <td data-label="Runtime Behavior">Automated verification &amp; safe cleanup for Storage &amp; Temp Cleanup</td>
+          <td class="wsoc-col" data-label="Preservation Note">Supports read-only <code>/DRYRUN</code> previews around <code>C:\Windows\Temp (Root Directory)</code> before writing</td>
+        </tr>
     </tbody>
   </table>
 </div>
@@ -195,6 +206,7 @@
   </div>
   <pre>(Get-Acl C:\Windows\Temp).Access | Select IdentityReference, FileSystemRights, AccessControlType | Format-Table -Auto</pre>
 </div>
+<p>Reviewing returned PowerShell objects on <code>C:\Windows\Temp (Root Directory)</code> verifies digital paths, permissions, and <code>RebootPending</code> flags cleanly before <code>/CLEAN /DRYRUN</code> commits changes.</p>
 
 <div class="warning-box">
   <strong>Critical Caveat</strong>
@@ -213,6 +225,8 @@
 <ol>
   <li>WSOC removes only child files/folders inside Temp directories (1h+ old) and leaves parent directory handles intact.</li>
 <li>Audit first using /CLEAN /DRYRUN.</li>
+<li>Let WSOC complete built-in safety checks across <code>C:\Windows\Temp (Root Directory)</code> cleanly—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
+<li>Compare pre- vs post-cleanup metrics cleanly (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DRYRUN</code> on <code>Strategy [A] ACL-Preserving Temp Purge</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -223,6 +237,8 @@
 <h2 id="faq">Common Troubleshooting Q&amp;A</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How do I know if my C:\Windows\Temp ACLs were broken by an old script?</h3><p>Check Get-Acl C:\Windows\Temp—if normal local Users or IIS_IUSRS lack proper create-file access, setups often fail unexpectedly.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC touch C:\Windows\System32 permissions?</h3><p>Never.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [A] ACL-Preserving Temp Purge</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>C:\Windows\Temp (Root Directory)</code>, WSOC skips unsafe mutations cleanly, logs exact paths, and recommends one normal Windows Restart first.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [A] ACL-Preserving Temp Purge</code> support Windows 11 24H2/26H2 with backups?</h3><p>Downloads, browser logins, Quick Access pins, and Defender remain untouched during <code>Storage &amp; Temp Cleanup</code> maintenance while <code>/CLEAN /DRYRUN</code> focuses strictly on verified bloat around <code>C:\Windows\Temp (Root Directory)</code>.</p></article>
 
 <h2 id="related">Related in Storage &amp; Temp Cleanup</h2>
 <div class="related-grid">

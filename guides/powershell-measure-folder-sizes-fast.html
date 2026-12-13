@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Measure-Object Folder Profiler in Windows 11/10: Complete Admin Guide &amp; Examples | WSOC</title>
-  <meta name="description" content="How Measure-Object Folder Profiler works in Windows 11/10: Calculates directory byte totals natively inside PowerShell pipelines. Includes copy-ready PowerShell/CMD syntax, 24H2 notes, and WSOC automation tips." />
+  <title>Measure-Object Folder Profiler Guide (Win 11/10) | WSOC</title>
+  <meta name="description" content="How Measure-Object Folder Profiler works in Windows 11 24H2 &amp; 10: Calculates directory byte totals natively inside PowerShell pipelines." />
   <meta name="keywords" content="Measure-Object Folder Profiler Windows 11, Measure-Object Folder Profiler PowerShell example, Windows admin command" />
   <meta name="author" content="Xpert4Cyber" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#070d1a" />
-  <link rel="canonical" href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/powershell-measure-folder-sizes-fast.html" />
+  <link rel="canonical" href="https://www.wsoctool.com/guides/powershell-measure-folder-sizes-fast.html" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WSOC Windows Optimizer" />
-  <meta property="og:title" content="Measure-Object Folder Profiler in Windows 11/10: Complete Admin Guide &amp; Examples | WSOC" />
-  <meta property="og:description" content="How Measure-Object Folder Profiler works in Windows 11/10: Calculates directory byte totals natively inside PowerShell pipelines. Includes copy-ready PowerShell/CMD syntax, 24H2 notes, and WSOC automation tips." />
-  <meta property="og:url" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/powershell-measure-folder-sizes-fast.html" />
-  <meta property="og:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta property="og:title" content="Measure-Object Folder Profiler Guide (Win 11/10) | WSOC" />
+  <meta property="og:description" content="How Measure-Object Folder Profiler works in Windows 11 24H2 &amp; 10: Calculates directory byte totals natively inside PowerShell pipelines." />
+  <meta property="og:url" content="https://www.wsoctool.com/guides/powershell-measure-folder-sizes-fast.html" />
+  <meta property="og:image" content="https://www.wsoctool.com/assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="WSOC v2.0 Windows Speed Optimizer and A-Z Junk Cleaner" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Measure-Object Folder Profiler in Windows 11/10: Complete Admin Guide &amp; Examples | WSOC" />
-  <meta name="twitter:description" content="How Measure-Object Folder Profiler works in Windows 11/10: Calculates directory byte totals natively inside PowerShell pipelines. Includes copy-ready PowerShell/CMD syntax, 24H2 notes, and WSOC automation tips." />
-  <meta name="twitter:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta name="twitter:title" content="Measure-Object Folder Profiler Guide (Win 11/10) | WSOC" />
+  <meta name="twitter:description" content="How Measure-Object Folder Profiler works in Windows 11 24H2 &amp; 10: Calculates directory byte totals natively inside PowerShell pipelines." />
+  <meta name="twitter:image" content="https://www.wsoctool.com/assets/og-preview.png" />
 
   <link rel="stylesheet" href="../assets/site.css" />
   <script type="application/ld+json">
@@ -36,12 +38,12 @@
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/powershell-measure-folder-sizes-fast.html#article",
-      "headline": "Measure-Object Folder Profiler in Windows 11/10: Complete Admin Guide & Examples",
-      "description": "How Measure-Object Folder Profiler works in Windows 11/10: Calculates directory byte totals natively inside PowerShell pipelines. Includes copy-ready PowerShell/CMD syntax, 24H2 notes, and WSOC automation tips.",
+      "@id": "https://www.wsoctool.com/guides/powershell-measure-folder-sizes-fast.html#article",
+      "headline": "Using Measure-Object Folder Profiler Safely on Windows 11 (24H2/26H2) & Windows 10",
+      "description": "How Measure-Object Folder Profiler works in Windows 11 24H2 & 10: Calculates directory byte totals natively inside PowerShell pipelines.",
       "articleSection": "PowerShell & CMD Reference",
-      "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-06",
       "author": {
         "@type": "Person",
         "name": "Xpert4Cyber",
@@ -50,10 +52,10 @@
       "publisher": {
         "@type": "Person",
         "name": "Xpert4Cyber",
-        "url": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner"
+        "url": "https://www.wsoctool.com"
       },
-      "image": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png",
-      "mainEntityOfPage": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/powershell-measure-folder-sizes-fast.html"
+      "image": "https://www.wsoctool.com/assets/og-preview.png",
+      "mainEntityOfPage": "https://www.wsoctool.com/guides/powershell-measure-folder-sizes-fast.html"
     },
     {
       "@type": "BreadcrumbList",
@@ -62,19 +64,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/"
+          "item": "https://www.wsoctool.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/index.html"
+          "item": "https://www.wsoctool.com/guides/index.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Measure-Object Folder Profiler in Windows 11/10: Complete Admin Guide & Examples",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/powershell-measure-folder-sizes-fast.html"
+          "name": "Measure-Object Folder Profiler Guide (Win 11/10)",
+          "item": "https://www.wsoctool.com/guides/powershell-measure-folder-sizes-fast.html"
         }
       ]
     }
@@ -140,10 +142,11 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true" class="crumb-sep">/</span> <a href="index.html">Guides</a> <span aria-hidden="true" class="crumb-sep">/</span> <span aria-current="page">PowerShell &amp; CMD Reference</span></nav>
         <span class="eyebrow">PowerShell &amp; CMD Reference &bull; Windows Guide</span>
         <h1>Using Measure-Object Folder Profiler Safely on Windows 11 (24H2/26H2) &amp; Windows 10</h1>
-        <p class="section-desc">How Measure-Object Folder Profiler works in Windows 11/10: Calculates directory byte totals natively inside PowerShell pipelines. Includes copy-ready PowerShell/CMD syntax, 24H2 notes, and WSOC automation tips.</p>
+        <p class="section-desc">How Measure-Object Folder Profiler works in Windows 11 24H2 &amp; 10: Calculates directory byte totals natively inside PowerShell pipelines. Safe Admin syntax and WSOC tips.</p>
         <div class="meta-bar">
           <span class="meta-pill">Author: Xpert4Cyber Engineering</span>
-          <span class="meta-pill">Updated: 2026-12-09</span>
+          <span class="meta-pill">Published: 2026-12-05</span>
+          <span class="meta-pill">Updated: 2026-12-06</span>
           <span class="meta-pill">OS: Windows 11 &amp; 10</span>
         </div>
       </div>
@@ -161,6 +164,9 @@
 <h2 id="root-cause">Architecture &amp; Failure Analysis</h2>
 <p>Relying on readable native commands like <code>Measure-Object Folder Profiler</code> avoids closed-source black-box cleaners completely—at its core, Calculates directory byte totals natively inside PowerShell pipelines.</p>
 <p>Replacing deprecated <code>wmic.exe</code> calls with <code>Measure-Object Folder Profiler</code> keeps scripts 100% functional cleanly on Windows 11 24H2 and 26H2. In production automation, remember <code>Powers dry-run MB/GB estimates transparently</code> alongside one strict rule: Use -Force carefully while skipping NTFS junctions.</p>
+<p>Scheduling <code>/CLEAN /DRYRUN</code> safely post-update cleans <code>PowerShell &amp; CMD Reference</code> staging bloat once <code>RebootPending</code> flags clear cleanly across Windows 11/10 restarts. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
+<p>Practically speaking across <code>PowerShell &amp; CMD Reference</code>, isolating <code>Measure-Object Folder Profiler</code> carefully from sibling protected areas (<code>Guardrail / 24H2 Rule</code>) eliminates accidental breakage during Patch Tuesday commits or app updates while keeping <code>Using Measure-Object Folder Profiler Safely on Windows 11 (24H2/26H2) &amp; Windows 10</code> stable across Windows 11 and 10 builds.</p>
+<p>Before closing maintenance on <code>Measure-Object Folder Profiler</code>, check Event Viewer timestamps or Task Manager idles cleanly to confirm <code>CLI &amp; PowerShell (Measure-Object Folder Profiler)</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
 
 <h2 id="targets">System Targets &amp; Guardrails</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -201,6 +207,7 @@
   </div>
   <pre>(Get-ChildItem $env:LOCALAPPDATA\Temp -Recurse -File -EA 0 | Measure Length -Sum).Sum / 1MB</pre>
 </div>
+<p>Transparent MB estimates from <code>Measure-Object Folder Profiler</code> prevent guesswork when planning safe monthly storage recovery on tight OS partitions.</p>
 
 <div class="warning-box">
   <strong>Essential Precaution</strong>
@@ -220,6 +227,7 @@
   <li>Inspect your current baseline values cleanly with <code>Measure-Object Folder Profiler</code> first.</li>
 <li>Let WSOC <code>/CLEAN /DRYRUN</code> chain safe storage, networking, or servicing routines together.</li>
 <li>Keep plain-text <code>.bat</code> logs and <code>/RESTORE</code> backups handy when auditing repeated maintenance.</li>
+<li>Close active tray helpers or verify idle CPU/disk stabilization in Task Manager right after running <code>/CLEAN /DRYRUN</code> for <code>CLI &amp; PowerShell (Measure-Object Folder Profiler)</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -231,6 +239,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can <code>Measure-Object Folder Profiler</code> run on stock Windows 10 and 11 without extra installs?</h3><p>Stock Windows 10 and 11 24H2/26H2 run <code>Measure-Object Folder Profiler</code> out of the box cleanly without downloading external packages.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What safety checks surround <code>Measure-Object Folder Profiler</code> in automation?</h3><p>Preview <code>(Get-ChildItem $env:LOCALAPPDATA\Temp -Recurse -File -EA 0 | Measure Length -Sum).Sum / 1MB</code> output directly and validate edge rules first: Use -Force carefully while skipping NTFS junctions.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can changes related to <code>Measure-Object Folder Profiler</code> workflows be rolled back?</h3><p>Yes—combining Checkpoint-Computer restore points with registry/power backups allows reversible tuning alongside native checks.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>/CLEAN /DRYRUN</code> safe for SSDs and laptops near <code>Measure-Object Folder Profiler</code>?</h3><p>Zero <code>wmic.exe</code> calls remain in WSOC: <code>/CLEAN /DRYRUN</code> handles Win 11 24H2/26H2 cleanly, logs actions for <code>Measure-Object Folder Profiler</code>, detects laptops vs desktops, and lets <code>/RESTORE</code> revert system tweaks.</p></article>
 
 <h2 id="related">Continue Exploring PowerShell &amp; CMD Reference</h2>
 <div class="related-grid">
