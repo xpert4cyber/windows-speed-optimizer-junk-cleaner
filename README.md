@@ -11,7 +11,7 @@
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Third--Party%20Tools-0F172A?style=for-the-badge)](#why-wsoc-vs-generic-batch-cleaners)
 
 <p>
-  <a href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/"><strong>Live Website</strong></a> &bull;
+  <a href="https://www.wsoctool.com/"><strong>Live Website</strong></a> &bull;
   <a href="#why-wsoc-vs-generic-batch-cleaners">Why WSOC</a> &bull;
   <a href="#live-terminal-preview">Preview</a> &bull;
   <a href="#complete-a-z-strategy-map">A-Z Strategies</a> &bull;
@@ -25,7 +25,7 @@
 <br/>
 
 <div align="center">
-  <a href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/" target="_blank" rel="noopener noreferrer">
+  <a href="https://www.wsoctool.com/" target="_blank" rel="noopener noreferrer">
     <img src="assets/wsoc-download-cta.svg" alt="Download WSOC v2.0 and Visit Official Website" width="560" />
   </a>
 </div>
@@ -215,7 +215,7 @@ Get-FileHash ".\WSOC - Windows Speed Optimizer & Junk Cleaner.bat" -Algorithm SH
   ```text
   B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36
   ```
-- **Release ZIP Archive (`WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip`):** Verify against `SHA256SUMS.txt` attached on the [v2.0.0 GitHub Release](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest) or on the [Official Website](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/#features).
+- **Release ZIP Archive (`WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip`):** Verify against `SHA256SUMS.txt` attached on the [v2.0.0 GitHub Release](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest) or on the [Official Website](https://www.wsoctool.com/#features).
 
 ---
 

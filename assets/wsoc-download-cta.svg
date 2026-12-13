@@ -59,7 +59,7 @@
     <circle cx="123" cy="76" r="4.5" fill="#6ee7b7">
       <animate attributeName="opacity" values="1;0.25;1" dur="1.5s" repeatCount="indefinite"/>
     </circle>
-    <text x="136" y="80" fill="#e0f2fe" font-size="13" class="cta-sub">xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner</text>
+    <text x="136" y="80" fill="#e0f2fe" font-size="13" class="cta-sub">www.wsoctool.com &bull; Open-Source Batch Optimizer</text>
 
     <!-- Right Launch Chevron -->
     <g transform="translate(612,42)">

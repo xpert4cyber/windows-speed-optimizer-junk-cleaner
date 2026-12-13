@@ -2,7 +2,8 @@
   "name": "WSOC - Windows Speed Optimizer & Junk Cleaner",
   "short_name": "WSOC Optimizer",
   "description": "Free, reversible Windows 11 & 10 speed optimizer and A-Z junk cleaner (.bat).",
-  "start_url": "/windows-speed-optimizer-junk-cleaner/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#050914",
   "theme_color": "#070d1a",
@@ -11,6 +12,11 @@
       "src": "assets/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     }
   ]
 }

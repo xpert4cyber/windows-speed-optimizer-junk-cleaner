@@ -3,26 +3,26 @@
 > Official GitHub Pages portal for WSOC v2.0.0 (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`), a free, open-source, reversible Windows 10 and Windows 11 speed optimizer and 26-module A-Z junk cleaner.
 
 ## Main Hubs & Essential Pages
-- [Homepage & Interactive CLI Builder](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/): Interactive 26 A-Z module explorer, Dry-Run CLI builder, SHA-256 verification, and FAQ.
-- [Alternative Comparisons Hub](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/index.html): 10 side-by-side comparisons vs CCleaner, BleachBit, Microsoft PC Manager, WinUtil, Glary, Wise, PrivaZer, IObit, and Storage Sense.
-- [Windows Speed & Cleanup Guides (508 Articles)](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/index.html): Step-by-step native PowerShell & WSOC solutions for Windows 11 24H2/26H2, C: full drives, browser caches, SSD TRIM, and DISM/SFC repairs.
-- [About Xpert4Cyber](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/about.html)
-- [Contact Support](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/contact.html)
-- [Privacy Policy](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/privacy-policy.html)
-- [Terms of Use](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/terms.html)
-- [Software Disclaimer](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/disclaimer.html)
+- [Homepage & Interactive CLI Builder](https://www.wsoctool.com/): Interactive 26 A-Z module explorer, Dry-Run CLI builder, SHA-256 verification, and FAQ.
+- [Alternative Comparisons Hub](https://www.wsoctool.com/alternatives/index.html): 10 side-by-side comparisons vs CCleaner, BleachBit, Microsoft PC Manager, WinUtil, Glary, Wise, PrivaZer, IObit, and Storage Sense.
+- [Windows Speed & Cleanup Guides (508 Articles)](https://www.wsoctool.com/guides/index.html): Step-by-step native PowerShell & WSOC solutions for Windows 11 24H2/26H2, C: full drives, browser caches, SSD TRIM, and DISM/SFC repairs.
+- [About Xpert4Cyber](https://www.wsoctool.com/about.html)
+- [Contact Support](https://www.wsoctool.com/contact.html)
+- [Privacy Policy](https://www.wsoctool.com/privacy-policy.html)
+- [Terms of Use](https://www.wsoctool.com/terms.html)
+- [Software Disclaimer](https://www.wsoctool.com/disclaimer.html)
 
 ## Alternative Tool Comparisons
-- [Best Free Open-Source CCleaner Alternative (WSOC vs CCleaner)](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/ccleaner-alternative.html)
-- [BleachBit vs WSOC: Open-Source Windows 11 & 10 Comparison](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/bleachbit-vs-wsoc.html)
-- [Microsoft PC Manager vs WSOC: Which Should You Use on Windows 11?](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/microsoft-pc-manager-vs-wsoc.html)
-- [Free Ad-Free Glary Utilities Alternative (WSOC vs Glary)](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/glary-utilities-alternative.html)
-- [Wise Disk Cleaner vs WSOC: Open-Source Cleanup Comparison](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/wise-disk-cleaner-alternative.html)
-- [Free Alternative to IObit Advanced SystemCare (WSOC vs ASC)](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/iobit-advanced-systemcare-alternative.html)
-- [Windows Disk Cleanup & Storage Sense vs WSOC: What's Different?](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/windows-disk-cleanup-storage-sense-vs-wsoc.html)
-- [Chris Titus Tech WinUtil vs WSOC: Debloater vs Safe A–Z Optimizer](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/chris-titus-winutil-vs-wsoc.html)
-- [PrivaZer vs WSOC: Deep Privacy Wiper vs Reversible Speed Optimizer](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/privazer-alternative.html)
-- [Best Free Windows 11 & 10 Speed Optimizers and Junk Cleaners Compared](https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/alternatives/best-free-pc-cleaners-windows-11-2026.html)
+- [Best Free Open-Source CCleaner Alternative (WSOC vs CCleaner)](https://www.wsoctool.com/alternatives/ccleaner-alternative.html)
+- [BleachBit vs WSOC: Open-Source Windows 11 & 10 Comparison](https://www.wsoctool.com/alternatives/bleachbit-vs-wsoc.html)
+- [Microsoft PC Manager vs WSOC: Which Should You Use on Windows 11?](https://www.wsoctool.com/alternatives/microsoft-pc-manager-vs-wsoc.html)
+- [Free Ad-Free Glary Utilities Alternative (WSOC vs Glary)](https://www.wsoctool.com/alternatives/glary-utilities-alternative.html)
+- [Wise Disk Cleaner vs WSOC: Open-Source Cleanup Comparison](https://www.wsoctool.com/alternatives/wise-disk-cleaner-alternative.html)
+- [Free Alternative to IObit Advanced SystemCare (WSOC vs ASC)](https://www.wsoctool.com/alternatives/iobit-advanced-systemcare-alternative.html)
+- [Windows Disk Cleanup & Storage Sense vs WSOC: What's Different?](https://www.wsoctool.com/alternatives/windows-disk-cleanup-storage-sense-vs-wsoc.html)
+- [Chris Titus Tech WinUtil vs WSOC: Debloater vs Safe A–Z Optimizer](https://www.wsoctool.com/alternatives/chris-titus-winutil-vs-wsoc.html)
+- [PrivaZer vs WSOC: Deep Privacy Wiper vs Reversible Speed Optimizer](https://www.wsoctool.com/alternatives/privazer-alternative.html)
+- [Best Free Windows 11 & 10 Speed Optimizers and Junk Cleaners Compared](https://www.wsoctool.com/alternatives/best-free-pc-cleaners-windows-11-2026.html)
 
 ## Code & Downloads
 - [Download WSOC (.bat)](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat): Standalone Windows Batch + PowerShell script.

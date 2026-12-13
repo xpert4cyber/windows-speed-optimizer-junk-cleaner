@@ -1768,7 +1768,15 @@ footer {
   transform: translateY(-2px);
   border-color: var(--border-strong);
 }
-.hub-card.is-hidden { display: none; }
+.hub-card.is-hidden, .hub-card.is-paged-hidden { display: none; }
+.hub-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+}
 .hub-cat-tag {
   display: inline-block;
   font-family: var(--font-mono);
@@ -1795,6 +1803,7 @@ footer {
   color: var(--text-1);
 }
 .hub-card-foot {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

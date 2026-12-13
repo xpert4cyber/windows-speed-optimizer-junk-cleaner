@@ -2,6 +2,12 @@
 User-agent: Googlebot
 Allow: /
 
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
 User-agent: Bingbot
 Allow: /
 
@@ -26,4 +32,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/sitemap.xml
+Sitemap: https://www.wsoctool.com/sitemap.xml

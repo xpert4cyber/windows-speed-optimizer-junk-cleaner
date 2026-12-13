@@ -35,43 +35,84 @@
     });
   }
 
-  /* Guides & Alternatives Hub Live Search + Category Filter */
+  /* Guides & Alternatives Hub Live Search, Category Filter & Lightweight Pagination */
   var hubSearch = document.getElementById('hubSearch');
   var hubFilterBtns = document.querySelectorAll('.filter-btn[data-hub-cat]');
   var hubCards = document.querySelectorAll('.hub-card[data-cat]');
   var hubCount = document.getElementById('hubCount');
+  var hubLoadMoreBtn = document.getElementById('hubLoadMore');
+  var hubShowAllBtn = document.getElementById('hubShowAll');
+  var hubPaginationWrap = document.getElementById('hubPagination');
   if (hubCards.length) {
     var activeHubCat = 'all';
-    function applyHubFilters() {
+    var PAGE_STEP = 24;
+    var visibleLimit = hubPaginationWrap ? PAGE_STEP : hubCards.length;
+
+    function applyHubFilters(resetLimit) {
+      if (resetLimit) {
+        visibleLimit = hubPaginationWrap ? PAGE_STEP : hubCards.length;
+      }
       var q = hubSearch ? hubSearch.value.trim().toLowerCase() : '';
-      var visible = 0;
+      var matched = 0;
+      var shown = 0;
       hubCards.forEach(function (card) {
         var cat = card.getAttribute('data-cat');
         var hay = (card.textContent || '').toLowerCase();
         var catOk = activeHubCat === 'all' || cat === activeHubCat;
         var qOk = !q || hay.indexOf(q) !== -1;
         if (catOk && qOk) {
-          card.classList.remove('is-hidden');
-          visible++;
+          matched++;
+          if (!hubPaginationWrap || shown < visibleLimit) {
+            card.classList.remove('is-hidden', 'is-paged-hidden');
+            shown++;
+          } else {
+            card.classList.remove('is-hidden');
+            card.classList.add('is-paged-hidden');
+          }
         } else {
           card.classList.add('is-hidden');
+          card.classList.remove('is-paged-hidden');
         }
       });
       if (hubCount) {
-        hubCount.textContent = 'Showing ' + visible + ' of ' + hubCards.length;
+        if (hubPaginationWrap && matched > shown) {
+          hubCount.textContent = 'Showing ' + shown + ' of ' + matched + ' guides';
+        } else {
+          hubCount.textContent = 'Showing ' + matched + ' of ' + hubCards.length;
+        }
+      }
+      if (hubPaginationWrap) {
+        var remaining = Math.max(0, matched - shown);
+        hubPaginationWrap.style.display = remaining > 0 ? 'flex' : 'none';
+        if (hubLoadMoreBtn) {
+          var nextBatch = Math.min(PAGE_STEP, remaining);
+          hubLoadMoreBtn.textContent = 'Load Next ' + nextBatch + ' Guides (' + remaining + ' remaining)';
+        }
       }
     }
     hubFilterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeHubCat = btn.getAttribute('data-hub-cat') || 'all';
         hubFilterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        applyHubFilters();
+        applyHubFilters(true);
       });
     });
     if (hubSearch) {
-      hubSearch.addEventListener('input', applyHubFilters);
+      hubSearch.addEventListener('input', function () { applyHubFilters(true); });
     }
-    applyHubFilters();
+    if (hubLoadMoreBtn) {
+      hubLoadMoreBtn.addEventListener('click', function () {
+        visibleLimit += PAGE_STEP;
+        applyHubFilters(false);
+      });
+    }
+    if (hubShowAllBtn) {
+      hubShowAllBtn.addEventListener('click', function () {
+        visibleLimit = hubCards.length;
+        applyHubFilters(false);
+      });
+    }
+    applyHubFilters(true);
   }
 
   /* Interactive Dry-Run CLI Builder */
@@ -188,9 +229,9 @@
         cHiddenSubject.value = '[WSOC Contact] ' + subjectVal;
       }
 
-      if (!nameVal || numberVal.length < 6 || !emailVal || !subjectVal || messageVal.length < 5) {
+      if (!nameVal || (numberVal && numberVal.length < 6) || !emailVal || !subjectVal || messageVal.length < 5) {
         e.preventDefault();
-        setContactStatus('error', 'Please complete Name, Number (6+ digits/characters), Email, Subject, and Message (5+ characters).', null);
+        setContactStatus('error', 'Please complete Name, Email, Subject, and Message (5+ characters). If providing a phone number, use 6+ characters.', null);
         return;
       }
 
@@ -202,14 +243,14 @@
       var mailtoSubject = encodeURIComponent('[WSOC Contact] ' + subjectVal);
       var mailtoBody = encodeURIComponent(
         'Name: ' + nameVal + '\n' +
-        'Number: ' + numberVal + '\n' +
+        'Number: ' + (numberVal || 'Not provided') + '\n' +
         'Email: ' + emailVal + '\n\n' +
         messageVal
       );
       var mailtoUrl = 'mailto:xpert4cyber@gmail.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
 
       if (window.location.protocol === 'file:') {
-        setContactStatus('info', 'FormSubmit requires an http(s) web server (such as GitHub Pages) to send online.', mailtoUrl);
+        setContactStatus('info', 'FormSubmit requires a live http(s) web host (such as www.wsoctool.com) to send messages online.', mailtoUrl);
         return;
       }
 
@@ -224,7 +265,7 @@
         },
         body: JSON.stringify({
           Name: nameVal,
-          Number: numberVal,
+          Number: numberVal || 'Not provided',
           email: emailVal,
           Subject: subjectVal,
           Message: messageVal,
