@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash | WSOC</title>
+  <title>Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash</title>
   <meta name="description" content="Use PowerShell&#x27;s native Get-FileHash -Algorithm SHA256 command to prove downloaded Windows scripts match official release hashes byte-for-byte." />
   <meta name="keywords" content="verify SHA256 PowerShell Get-FileHash, check bat file hash Windows 11, WSOC SHA256 verification" />
   <meta name="author" content="Xpert4Cyber" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#070d1a" />
-  <link rel="canonical" href="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/verify-bat-script-sha256-powershell.html" />
+  <link rel="canonical" href="https://www.wsoctool.com/guides/verify-bat-script-sha256-powershell.html" />
 
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../site.webmanifest" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WSOC Windows Optimizer" />
-  <meta property="og:title" content="Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash | WSOC" />
+  <meta property="og:title" content="Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash" />
   <meta property="og:description" content="Use PowerShell&#x27;s native Get-FileHash -Algorithm SHA256 command to prove downloaded Windows scripts match official release hashes byte-for-byte." />
-  <meta property="og:url" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/verify-bat-script-sha256-powershell.html" />
-  <meta property="og:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta property="og:url" content="https://www.wsoctool.com/guides/verify-bat-script-sha256-powershell.html" />
+  <meta property="og:image" content="https://www.wsoctool.com/assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="WSOC v2.0 Windows Speed Optimizer and A-Z Junk Cleaner" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash | WSOC" />
+  <meta name="twitter:title" content="Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash" />
   <meta name="twitter:description" content="Use PowerShell&#x27;s native Get-FileHash -Algorithm SHA256 command to prove downloaded Windows scripts match official release hashes byte-for-byte." />
-  <meta name="twitter:image" content="https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png" />
+  <meta name="twitter:image" content="https://www.wsoctool.com/assets/og-preview.png" />
 
   <link rel="stylesheet" href="../assets/site.css" />
   <script type="application/ld+json">
@@ -36,12 +38,12 @@
   "@graph": [
     {
       "@type": "Article",
-      "@id": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/verify-bat-script-sha256-powershell.html#article",
-      "headline": "Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash",
+      "@id": "https://www.wsoctool.com/guides/verify-bat-script-sha256-powershell.html#article",
+      "headline": "How to Verify WSOC SHA-256 Checksums in PowerShell Before Running",
       "description": "Use PowerShell's native Get-FileHash -Algorithm SHA256 command to prove downloaded Windows scripts match official release hashes byte-for-byte.",
       "articleSection": "System Repair & Safety",
-      "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "datePublished": "2026-09-13",
+      "dateModified": "2026-11-29",
       "author": {
         "@type": "Person",
         "name": "Xpert4Cyber",
@@ -50,10 +52,10 @@
       "publisher": {
         "@type": "Person",
         "name": "Xpert4Cyber",
-        "url": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner"
+        "url": "https://www.wsoctool.com"
       },
-      "image": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/assets/og-preview.png",
-      "mainEntityOfPage": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/verify-bat-script-sha256-powershell.html"
+      "image": "https://www.wsoctool.com/assets/og-preview.png",
+      "mainEntityOfPage": "https://www.wsoctool.com/guides/verify-bat-script-sha256-powershell.html"
     },
     {
       "@type": "BreadcrumbList",
@@ -62,19 +64,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/"
+          "item": "https://www.wsoctool.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/index.html"
+          "item": "https://www.wsoctool.com/guides/index.html"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Verify Any .BAT or .ZIP Download Using PowerShell Get-FileHash",
-          "item": "https://xpert4cyber.github.io/windows-speed-optimizer-junk-cleaner/guides/verify-bat-script-sha256-powershell.html"
+          "item": "https://www.wsoctool.com/guides/verify-bat-script-sha256-powershell.html"
         }
       ]
     }
@@ -143,7 +145,8 @@
         <p class="section-desc">Use PowerShell&#x27;s native Get-FileHash -Algorithm SHA256 command to prove downloaded Windows scripts match official release hashes byte-for-byte.</p>
         <div class="meta-bar">
           <span class="meta-pill">Author: Xpert4Cyber Engineering</span>
-          <span class="meta-pill">Updated: 2026-12-09</span>
+          <span class="meta-pill">Published: 2026-09-13</span>
+          <span class="meta-pill">Updated: 2026-11-29</span>
           <span class="meta-pill">OS: Windows 11 &amp; 10</span>
         </div>
       </div>
@@ -160,6 +163,9 @@
 
 <h2 id="root-cause">Operational Background</h2>
 <p>Checking SHA-256 guarantees the script wasn&#x27;t corrupted in transit or altered by an unofficial mirror. Because WSOC is plain-text Batch + PowerShell, you can also open it in Notepad and inspect every command line personally.</p>
+<p>Executing <code>/ALL /DRYRUN</code> interactively or unattended exits memory completely afterward—avoiding persistent tray monitors or CPU drag while stabilizing <code>How to Verify WSOC SHA-256 Checksums in PowerShell Before Running</code>. Auditing <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>WSOC Release Integrity Protocol</code>.</p>
+<p>Auditing <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code> alongside <code>WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip</code> ahead of Patch Tuesday rollups keeps compact 128 GB and 256 GB NVMe boot drives reliably serviceable without surprise space errors.</p>
+<p>Keeping <code>System Repair &amp; Safety</code> healthy on compact Windows 11 drives pairs clean <code>/ALL /DRYRUN</code> sweeps around <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code> with smart monitoring—avoiding oversized log/dump buildup ahead of major Windows feature updates.</p>
 
 <h2 id="targets">Key Paths &amp; Controls</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -182,6 +188,11 @@
           <td data-label="Technical Context">Full release archive checksum</td>
           <td class="wsoc-col" data-label="Non-Destructive Policy">Verify against GitHub SHA256SUMS.txt</td>
         </tr>
+<tr>
+          <td data-label="Resource / Code"><code>WSOC (/ALL /DRYRUN)</code></td>
+          <td data-label="Technical Context">Automated verification &amp; safe cleanup for System Repair &amp; Safety</td>
+          <td class="wsoc-col" data-label="Non-Destructive Policy">Supports read-only <code>/DRYRUN</code> previews around <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code> before writing</td>
+        </tr>
     </tbody>
   </table>
 </div>
@@ -195,6 +206,7 @@
   </div>
   <pre>Get-FileHash &#x27;.\WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&#x27; -Algorithm SHA256 | Format-List</pre>
 </div>
+<p>Baseline diagnostic checks on <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code> clarify active locks or folder metrics prior to running <code>/ALL /DRYRUN</code> previews.</p>
 
 <div class="warning-box">
   <strong>Critical Caveat</strong>
@@ -213,6 +225,8 @@
 <ol>
   <li>Run Get-FileHash on your downloaded .bat or .zip.</li>
 <li>Compare against the official Copy .BAT SHA-256 / Copy .ZIP SHA-256 boxes on our homepage.</li>
+<li>Run <code>/ALL /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
+<li>Use Windows Restart once cleanly if <code>WSOC Release Integrity Protocol</code> reported locked driver handles or queued Servicing operations around <code>System Repair &amp; Safety</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -223,6 +237,8 @@
 <h2 id="faq">Additional FAQ</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I compare two strings quickly in PowerShell?</h3><p>Yes: (Get-FileHash .\file.bat -Algorithm SHA256).Hash -eq &#x27;EXPECTED_HASH&#x27; returns True or False immediately.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Where are official WSOC checksums published?</h3><p>In the SHA-256 Verification Banner on the homepage, README.md, and SHA256SUMS.txt on GitHub Releases.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Why choose native automation over legacy registry tricks on <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code>?</h3><p>User apps, Downloads, Documents, Desktop shortcuts, and browser passwords stay strictly protected while <code>/ALL /DRYRUN</code> concentrates purely on verified <code>System Repair &amp; Safety</code> health.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Can I inspect and revert adjustments tied to <code>WSOC Release Integrity Protocol</code>?</h3><p>Microsoft advises against blanket registry scraping around <code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code>; <code>WSOC Release Integrity Protocol</code> uses native <code>DISM</code>, <code>cleanmgr</code>, PowerShell CIM, and age-safe Temp rules safely instead.</p></article>
 
 <h2 id="related">Related in System Repair &amp; Safety</h2>
 <div class="related-grid">
