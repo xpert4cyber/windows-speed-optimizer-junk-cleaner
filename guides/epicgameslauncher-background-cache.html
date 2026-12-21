@@ -176,7 +176,7 @@
           
 <div class="answer-box">
   <strong>Practical Key Takeaway</strong>
-  <p>Seeing elevated disk or RAM under EpicGamesLauncher.exe / EpicWebHelper? Recall that Unreal/Chromium desktop storefront hoarding cached trailers, screenshots, and logs at startup. Stabilize smoothly via diagnostics plus disable &#x27;Run When My Computer Starts&#x27; inside Epic settings and clear stale webcache/Temp.</p>
+  <p>Seeing elevated disk or RAM under EpicGamesLauncher.exe / EpicWebHelper? Recall that this Unreal/Chromium desktop storefront hoards cached trailers, screenshots, and logs at startup. Stabilize it with diagnostics, disable &#x27;Run When My Computer Starts&#x27; inside Epic settings and clear stale webcache/Temp.</p>
 </div>
 
 <h2 id="root-cause">Diagnostic Mechanics Explained</h2>
@@ -254,7 +254,7 @@
 </div>
 
 <h2 id="faq">Additional FAQ</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Why does Task Manager show EpicGamesLauncher.exe / EpicWebHelper running right now?</h3><p>EpicGamesLauncher.exe / EpicWebHelper belongs to standard operation where Unreal/Chromium desktop storefront hoarding cached trailers, screenshots, and logs at startup; verify executable paths with PowerShell to rule out lookalike paths.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Why does Task Manager show EpicGamesLauncher.exe / EpicWebHelper running right now?</h3><p>EpicGamesLauncher.exe / EpicWebHelper belongs to standard operation where this Unreal/Chromium desktop storefront hoards cached trailers, screenshots, and logs at startup; verify executable paths with PowerShell to rule out lookalike paths.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What happens if I terminate EpicGamesLauncher.exe / EpicWebHelper forcefully?</h3><p>Never wipe installed Epic game folders when freeing AppData webcache.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How does WSOC <code>/CLEAN /DRYRUN</code> stabilize EpicGamesLauncher.exe / EpicWebHelper without running in background?</h3><p>Removing stalled queues and startup clutter via <code>/CLEAN /DRYRUN</code> prevents EpicGamesLauncher.exe / EpicWebHelper retry storms while keeping zero background bloat active.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Process Hygiene &amp; EpicGamesLauncher.exe / EpicWebHelper</code> support Windows 11 24H2/26H2 with backups?</h3><p>Combining Checkpoint-Computer prompts with local JSON/CSV snapshots lets admins verify <code>Process Hygiene &amp; EpicGamesLauncher.exe / EpicWebHelper</code> safely via <code>/DRYRUN</code> before committing <code>EpicGamesLauncher.exe / EpicWebHelper</code> maintenance.</p></article>

@@ -180,7 +180,7 @@
 </div>
 
 <h2 id="root-cause">Engineering Root Cause</h2>
-<p>Across Windows 10 and 11 upgrades, ArmouryCrate.UserSessionHelper / ASUS Services interacts closely with storage queues and service managers because ASUS laptop/motherboard fan curve &amp; Aura RGB suite spanning numerous background tasks. Keeping underlying temp caches healthy prevents recurring stalls.</p>
+<p>Across Windows 10 and 11 upgrades, ArmouryCrate.UserSessionHelper / ASUS Services interacts closely with storage queues and service managers because this ASUS laptop/motherboard fan-curve and Aura RGB suite spans numerous background tasks. Keeping underlying temp caches healthy prevents recurring stalls.</p>
 <p>Separating genuine desktop functionality from silent telemetry/updater hooks keeps ArmouryCrate.UserSessionHelper / ASUS Services lean. Pairing PowerShell inspection with WSOC <code>/ALL /DRYRUN</code> eliminates stale queues safely across desktops and laptops.</p>
 <p>Scheduling <code>/ALL /DRYRUN</code> safely post-update cleans <code>Windows Processes &amp; High CPU</code> staging bloat once <code>RebootPending</code> flags clear across Windows 11/10 restarts. Comparing drive free capacity before and after <code>/ALL /DRYRUN</code> quantifies reclaimed MB clearly without introducing background tray daemons.</p>
 <p>Auditing <code>ArmouryCrate.UserSessionHelper / ASUS Services</code> alongside <code>Cache / Service Load</code> ahead of Patch Tuesday rollups keeps compact 128 GB and 256 GB NVMe boot drives reliably serviceable without surprise space errors.</p>

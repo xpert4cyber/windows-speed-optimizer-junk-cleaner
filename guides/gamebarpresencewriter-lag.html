@@ -176,7 +176,7 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p>Seeing elevated disk or RAM under GameBarPresenceWriter.exe? Recall that Xbox Game Bar telemetry helper checking game launch status; occasionally creates micro-hitches on misconfigured overlays. Stabilize smoothly via diagnostics plus Set GameDVR_Enabled=0 and AppCaptureEnabled=0 while keeping Windows Game Mode ON (Strategy [V]).</p>
+  <p>Seeing elevated disk or RAM under GameBarPresenceWriter.exe? Recall that this Xbox Game Bar helper checks game launch status and occasionally creates micro-hitches on misconfigured overlays. Stabilize it with diagnostics, then set GameDVR_Enabled=0 and AppCaptureEnabled=0 while keeping Windows Game Mode ON (Strategy [V]).</p>
 </div>
 
 <h2 id="root-cause">Operational Background</h2>
@@ -254,7 +254,7 @@
 </div>
 
 <h2 id="faq">Practical Questions Answered</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Why does Task Manager show GameBarPresenceWriter.exe running right now?</h3><p>GameBarPresenceWriter.exe belongs to standard operation where Xbox Game Bar telemetry helper checking game launch status; occasionally creates micro-hitches on misconfigured overlays; verify executable paths with PowerShell to rule out lookalike paths.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Why does Task Manager show GameBarPresenceWriter.exe running right now?</h3><p>GameBarPresenceWriter.exe belongs to standard operation where this Xbox Game Bar helper checks game launch status and occasionally creates micro-hitches on misconfigured overlays; verify executable paths with PowerShell to rule out lookalike paths.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What happens if I terminate GameBarPresenceWriter.exe forcefully?</h3><p>Use /RESTORE snapshot if you later choose to re-enable built-in Xbox DVR recording.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How does WSOC <code>/BOOST /DRYRUN</code> stabilize GameBarPresenceWriter.exe without running in background?</h3><p>WSOC runs on demand—cleaning Temp/Font/Search bottlenecks around GameBarPresenceWriter.exe fixes loops naturally rather than throttling CPU artificially.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Process Hygiene &amp; GameBarPresenceWriter.exe</code> support Windows 11 24H2/26H2 with backups?</h3><p>Running <code>/BOOST /DRYRUN</code> leaves active <code>&lt;30-day</code> shaders and recent Prefetch safe around <code>GameBarPresenceWriter.exe</code>, sends SSD TRIM instead of sector defrag, and previews targets under <code>/DRYRUN</code>.</p></article>

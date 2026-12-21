@@ -180,7 +180,7 @@
 </div>
 
 <h2 id="root-cause">Deep Technical Diagnosis</h2>
-<p>Across Windows 10 and 11 upgrades, RiotClientServices.exe / vgc interacts closely with storage queues and service managers because Riot Launcher overlay + Vanguard kernel driver needed for Valorant/League matches. Keeping underlying temp caches healthy prevents recurring stalls.</p>
+<p>Across Windows 10 and 11 upgrades, RiotClientServices.exe / vgc interacts closely with storage queues and service managers because the Riot Launcher overlay and Vanguard kernel driver are required for Valorant/League matches. Keeping underlying temp caches healthy prevents recurring stalls.</p>
 <p>Separating genuine desktop functionality from silent telemetry/updater hooks keeps RiotClientServices.exe / vgc lean. Pairing PowerShell inspection with WSOC <code>/CLEAN /DRYRUN</code> eliminates stale queues safely across desktops and laptops.</p>
 <p>Scheduling <code>/CLEAN /DRYRUN</code> safely post-update cleans <code>Windows Processes &amp; High CPU</code> staging bloat once <code>RebootPending</code> flags clear across Windows 11/10 restarts. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/CLEAN /DRYRUN</code> keeps <code>Windows Processes &amp; High CPU</code> storage balanced while guarding pins and passwords.</p>
 <p>Routine health checks around <code>RiotClientServices.exe / vgc</code> confirm whether <code>Cache / Service Load</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/CLEAN /DRYRUN</code> on desktops and laptops alike.</p>

@@ -176,7 +176,7 @@
           
 <div class="answer-box">
   <strong>Immediate Action Answer</strong>
-  <p>Seeing elevated disk or RAM under SearchIndexer.exe (WSearch)? Recall that Windows Search indexing engine scanning folders into Windows.db / Windows.edb. Stabilize smoothly via diagnostics plus Strategy [I] inspects WSearch status and flags databases bloated over 4 GB.</p>
+  <p>Seeing elevated disk or RAM under SearchIndexer.exe (WSearch)? Recall that the Windows Search indexing engine scans folders into Windows.db / Windows.edb. Stabilize it with diagnostics; Strategy [I] inspects WSearch status and flags databases bloated over 4 GB.</p>
 </div>
 
 <h2 id="root-cause">Underlying Windows Mechanism</h2>
@@ -254,7 +254,7 @@
 </div>
 
 <h2 id="faq">Reader Questions</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Why does Task Manager show SearchIndexer.exe (WSearch) running right now?</h3><p>SearchIndexer.exe (WSearch) belongs to standard operation where Windows Search indexing engine scanning folders into Windows.db / Windows.edb; verify executable paths with PowerShell to rule out lookalike paths.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Why does Task Manager show SearchIndexer.exe (WSearch) running right now?</h3><p>SearchIndexer.exe (WSearch) belongs to standard operation where the Windows Search indexing engine scans folders into Windows.db / Windows.edb; verify executable paths with PowerShell to rule out lookalike paths.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I safely kill SearchIndexer.exe (WSearch) to free RAM quickly?</h3><p>Exclude massive multi-million small-file node_modules/build trees inside Indexing Options.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How does WSOC <code>/CLEAN /DRYRUN</code> stabilize SearchIndexer.exe (WSearch) without running in background?</h3><p>WSOC runs on demand—cleaning Temp/Font/Search bottlenecks around SearchIndexer.exe (WSearch) fixes loops naturally rather than throttling CPU artificially.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Is WSOC compatible with Windows 11 24H2 and 26H2 without wmic?</h3><p>Zero <code>wmic.exe</code> calls remain in WSOC: <code>/CLEAN /DRYRUN</code> handles Win 11 24H2/26H2, logs actions for <code>SearchIndexer.exe (WSearch)</code>, detects laptops vs desktops, and lets <code>/RESTORE</code> revert system tweaks.</p></article>
