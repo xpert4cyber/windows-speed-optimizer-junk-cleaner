@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Empty Recycle Bin Across All Drives &amp; Fix Corrupted $Recycle.Bin</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -186,12 +204,12 @@
 <tr>
           <td data-label="Key Artifact"><code>Corrupted $Recycle.Bin repair</code></td>
           <td data-label="Observed Effect">Fixes &#x27;Recycle Bin on X: is corrupted&#x27;</td>
-          <td class="wsoc-col" data-label="Safety Guarantee">Reset cleanly with elevated PowerShell</td>
+          <td class="wsoc-col" data-label="Safety Guarantee">Reset with elevated PowerShell</td>
         </tr>
 <tr>
           <td data-label="Key Artifact"><code>WSOC (/CLEAN /DRYRUN)</code></td>
           <td data-label="Observed Effect">Automated verification &amp; safe cleanup for Storage &amp; Temp Cleanup</td>
-          <td class="wsoc-col" data-label="Safety Guarantee">Generates rollback snapshots cleanly inside <code>%ProgramData%\WSOC\Backups\</code></td>
+          <td class="wsoc-col" data-label="Safety Guarantee">Generates rollback snapshots inside <code>%ProgramData%\WSOC\Backups\</code></td>
         </tr>
     </tbody>
   </table>
@@ -238,7 +256,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does Clear-RecycleBin clear external USB drives too?</h3><p>Only drives with active Windows Recycle Bin metadata when mounted; disconnected drives are safely skipped.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can deleted files in Recycle Bin be restored afterward?</h3><p>No—emptying the Recycle Bin permanently removes trashed items, so verify you don&#x27;t need them before emptying.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC modify unrelated Windows apps when tuning <code>All Fixed Drives ($Recycle.Bin)</code>?</h3><p>Built-in PowerShell/System32 commands respect NTFS ACLs and System Restore compatibility around <code>All Fixed Drives ($Recycle.Bin)</code>, avoiding broken permissions triggered by legacy batch hacks.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>/CLEAN /DRYRUN</code> safe for SSDs and laptops near <code>All Fixed Drives ($Recycle.Bin)</code>?</h3><p>Zero <code>wmic.exe</code> calls remain in WSOC: <code>/CLEAN /DRYRUN</code> handles Win 11 24H2/26H2 cleanly, logs actions for <code>All Fixed Drives ($Recycle.Bin)</code>, detects laptops vs desktops, and lets <code>/RESTORE</code> revert system tweaks.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Is WSOC compatible with Windows 11 24H2 and 26H2 without wmic?</h3><p>Zero <code>wmic.exe</code> calls remain in WSOC: <code>/CLEAN /DRYRUN</code> handles Win 11 24H2/26H2, logs actions for <code>All Fixed Drives ($Recycle.Bin)</code>, detects laptops vs desktops, and lets <code>/RESTORE</code> revert system tweaks.</p></article>
 
 <h2 id="related">Recommended Next Guides</h2>
 <div class="related-grid">

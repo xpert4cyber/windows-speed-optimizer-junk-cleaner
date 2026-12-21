@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix Broken Icons &amp; Rebuild Thumbnail Cache in Windows 11 Safely</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p>Stale or corrupted shell icon caches cause blank white shortcut icons on the Desktop and Taskbar. Clean stale Windows\Caches\*.db and Explorer\*.tmp files cleanly and refresh icons using Windows&#x27; native ie4uinit.exe -show command instead of aggressively taskkilling explorer.exe mid-session.</p>
+  <p>Stale or corrupted shell icon caches cause blank white shortcut icons on the Desktop and Taskbar. Clean stale Windows\Caches\*.db and Explorer\*.tmp files and refresh icons using Windows&#x27; native ie4uinit.exe -show command instead of aggressively taskkilling explorer.exe mid-session.</p>
 </div>
 
 <h2 id="root-cause">Root Cause &amp; Subsystem Breakdown</h2>
 <p>Many batch guides run taskkill /f /im explorer.exe &amp;&amp; del iconcache*.db, which closes open File Explorer windows, crashes taskbar tray icons, and occasionally fails to relaunch Explorer automatically.</p>
-<p>Scheduling <code>/CLEAN /DRYRUN</code> safely post-update cleans <code>SSD, NTFS &amp; Boot Speed</code> staging bloat once <code>RebootPending</code> flags clear cleanly across Windows 11/10 restarts. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/CLEAN /DRYRUN</code> cleanly keeps <code>SSD, NTFS &amp; Boot Speed</code> storage balanced while guarding pins and passwords.</p>
+<p>Scheduling <code>/CLEAN /DRYRUN</code> safely post-update cleans <code>SSD, NTFS &amp; Boot Speed</code> staging bloat once <code>RebootPending</code> flags clear across Windows 11/10 restarts. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/CLEAN /DRYRUN</code> keeps <code>SSD, NTFS &amp; Boot Speed</code> storage balanced while guarding pins and passwords.</p>
 <p>Auditing <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code> alongside <code>%LOCALAPPDATA%\Microsoft\Windows\Caches\*.db</code> ahead of Patch Tuesday rollups keeps compact 128 GB and 256 GB NVMe boot drives reliably serviceable without surprise space errors.</p>
 <p>Post-maintenance summary on <code>Rebuild Windows 11 &amp; 10 Icon and Thumbnail Cache Without Killing Explorer</code>: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
 
@@ -186,7 +204,7 @@
 <tr>
           <td data-label="Audit Target"><code>%LOCALAPPDATA%\Microsoft\Windows\Caches\*.db</code></td>
           <td data-label="Functional Purpose">Stale shell DB caches</td>
-          <td class="wsoc-col" data-label="Rollback / Guard Note">Pruned cleanly when unlocked</td>
+          <td class="wsoc-col" data-label="Rollback / Guard Note">Pruned when unlocked</td>
         </tr>
 <tr>
           <td data-label="Audit Target"><code>ie4uinit.exe -show</code></td>
@@ -198,7 +216,7 @@
 </div>
 
 <h2 id="manual-method">Native PowerShell Verification</h2>
-<p>Triggers Windows&#x27; native icon refresh utility cleanly and inspects temporary thumbnail file sizes.</p>
+<p>Triggers Windows&#x27; native icon refresh utility and inspects temporary thumbnail file sizes.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Stock System32 / CIM Query</span>
@@ -206,7 +224,7 @@
   </div>
   <pre>ie4uinit.exe -show; Get-ChildItem &quot;$env:LOCALAPPDATA\Microsoft\Windows\Explorer\*.tmp&quot; -EA 0 | Measure-Object Length -Sum</pre>
 </div>
-<p>Comparing folder totals on <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code> helps focus cleanup cleanly while leaving neighboring settings or active workspace folders untouched.</p>
+<p>Comparing folder totals on <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code> helps focus cleanup while leaving neighboring settings or active workspace folders untouched.</p>
 
 <div class="warning-box">
   <strong>What Not to Do</strong>
@@ -224,9 +242,9 @@
 </div>
 <ol>
   <li>Run WSOC /CLEAN /DRYRUN to review Explorer/INetCache targets.</li>
-<li>Strategy [E] cleans stale artifacts cleanly, triggers ie4uinit.exe -show, and preserves Quick Access pins.</li>
-<li>Confirm pending Windows Update reboots are settled cleanly before committing automated <code>Strategy [E] Icon &amp; Explorer Refresh</code> maintenance near <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code>.</li>
-<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched cleanly while verifying <code>Strategy [E] Icon &amp; Explorer Refresh</code> stability post-reboot.</li>
+<li>Strategy [E] cleans stale artifacts, triggers ie4uinit.exe -show, and preserves Quick Access pins.</li>
+<li>Confirm pending Windows Update reboots are settled before committing automated <code>Strategy [E] Icon &amp; Explorer Refresh</code> maintenance near <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code>.</li>
+<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched while verifying <code>Strategy [E] Icon &amp; Explorer Refresh</code> stability post-reboot.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -235,10 +253,10 @@
 </div>
 
 <h2 id="faq">Help &amp; Edge Cases</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>What if stubborn locked iconcache_*.db files still look broken?</h3><p>Sign out and back in cleanly or run Windows Disk Cleanup Thumbnails (already enabled in WSOC Strategy [K]).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>What if stubborn locked iconcache_*.db files still look broken?</h3><p>Sign out and back in or run Windows Disk Cleanup Thumbnails (already enabled in WSOC Strategy [K]).</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will Strategy [E] clear my Quick Access pinned folders?</h3><p>No—AutomaticDestinations is explicitly preserved.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What happens if <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code> fails or locks during <code>/CLEAN /DRYRUN</code>?</h3><p>Running <code>/DRYRUN</code> alongside <code>/CLEAN /DRYRUN</code> lets you audit affected directories, estimated reclaimed MB, and proposed settings read-only before touching <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code> on disk.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>/CLEAN /DRYRUN</code> safe for SSDs and laptops near <code>%LOCALAPPDATA%\Microsoft\Windows\Explorer\*.tmp</code>?</h3><p>Before <code>/CLEAN /DRYRUN</code> tunes power plans or NTFS defaults near <code>Strategy [E] Icon &amp; Explorer Refresh</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Are changes backed up before WSOC modifies system settings?</h3><p>Before <code>/CLEAN /DRYRUN</code> tunes power plans or NTFS defaults near <code>Strategy [E] Icon &amp; Explorer Refresh</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
 
 <h2 id="related">Continue Exploring SSD, NTFS &amp; Boot Speed</h2>
 <div class="related-grid">

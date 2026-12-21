@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix Windows Update Cleanup Stuck at &#x27;Scanning&#x27; or Reporting Ghost</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,7 +181,7 @@
 
 <h2 id="root-cause">Architecture &amp; Failure Analysis</h2>
 <p>Windows Update servicing locks WinSxS manifest operations whenever a partial update awaits restart or when Checkpoint updates change reporting metrics. Trying to force-kill servicing mid-write causes corruption.</p>
-<p>Testing <code>/CLEAN /DRYRUN</code> (with <code>/DRYRUN</code> first) checks every target path cleanly across <code>Pending Reboot Check</code> on Windows 11 24H2/26H2 (<code>wmic</code>-free) and Windows 10 without touching user libraries. Auditing <code>Pending Reboot Check</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>Strategy [D] + [K] + [M] Timeout Guarded</code>.</p>
+<p>Testing <code>/CLEAN /DRYRUN</code> (with <code>/DRYRUN</code> first) checks every target path across <code>Pending Reboot Check</code> on Windows 11 24H2/26H2 (<code>wmic</code>-free) and Windows 10 without touching user libraries. Auditing <code>Pending Reboot Check</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>Strategy [D] + [K] + [M] Timeout Guarded</code>.</p>
 <p>Checking both <code>Pending Reboot Check</code> metrics and <code>DISM /AnalyzeComponentStore</code> boundaries ahead of running <code>/CLEAN /DRYRUN</code> lets home users and IT admins troubleshoot <code>Windows 11 Disk Cleanup / Update Cleanup Stuck? Safe Ways to Fix It</code> systematically rather than resorting to destructive OS refreshes or resets.</p>
 <p>Keeping <code>Windows 11 24H2 / 26H2</code> healthy on compact Windows 11 drives pairs clean <code>/CLEAN /DRYRUN</code> sweeps around <code>Pending Reboot Check</code> with smart monitoring—avoiding oversized log/dump buildup ahead of major Windows feature updates.</p>
 
@@ -181,7 +199,7 @@
       <tr>
           <td data-label="Audit Target"><code>Pending Reboot Check</code></td>
           <td data-label="Functional Purpose">CBS &amp; WindowsUpdate keys</td>
-          <td class="wsoc-col" data-label="Rollback / Guard Note">Restart Windows cleanly before retrying</td>
+          <td class="wsoc-col" data-label="Rollback / Guard Note">Restart Windows before retrying</td>
         </tr>
 <tr>
           <td data-label="Audit Target"><code>DISM /AnalyzeComponentStore</code></td>
@@ -191,7 +209,7 @@
 <tr>
           <td data-label="Audit Target"><code>180s Watchdog on cleanmgr</code></td>
           <td data-label="Functional Purpose">Prevents endless UI hangs</td>
-          <td class="wsoc-col" data-label="Rollback / Guard Note">Built cleanly into WSOC Strategy [K]</td>
+          <td class="wsoc-col" data-label="Rollback / Guard Note">Built into WSOC Strategy [K]</td>
         </tr>
     </tbody>
   </table>
@@ -214,7 +232,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Strategy [D] + [K] + [M] Timeout Guarded</h2>
-<p>Standardize <code>Strategy [D] + [K] + [M] Timeout Guarded</code> cleanly across setups: WSOC runs interactively or scripted with <code>/DRYRUN</code> auditing and reversible configuration backups.</p>
+<p>Standardize <code>Strategy [D] + [K] + [M] Timeout Guarded</code> across setups: WSOC runs interactively or scripted with <code>/DRYRUN</code> auditing and reversible configuration backups.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Run Selected Workflow</span>
@@ -224,7 +242,7 @@
 </div>
 <ol>
   <li>Restart Windows first if a feature/monthly update recently finished.</li>
-<li>Run WSOC /CLEAN /DRYRUN to see RebootPending status and WinSxS recommendation cleanly.</li>
+<li>Run WSOC /CLEAN /DRYRUN to see RebootPending status and WinSxS recommendation.</li>
 <li>Verify pre-run system baselines via the read-only PowerShell diagnostic shown above ahead of invoking <code>/CLEAN /DRYRUN</code> for <code>Pending Reboot Check</code>.</li>
 <li>Confirm <code>Windows 11 24H2 / 26H2</code> stays responsive across normal apps, saving Task Scheduler <code>/SILENT</code> automation only once interactive <code>/CLEAN /DRYRUN</code> tests match expectations.</li>
 </ol>
@@ -238,7 +256,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why does Windows say 8 GB Windows Update Cleanup even right after running Storage Sense?</h3><p>In certain 24H2 Checkpoint update builds, Windows displayed checkpoint patch metadata even when nothing was safely removable yet; DISM AnalyzeComponentStore reports the authoritative status.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How long does DISM /StartComponentCleanup usually take?</h3><p>Typically 30 seconds to 3 minutes depending on NVMe speed and update count.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC modify unrelated Windows apps when tuning <code>Pending Reboot Check</code>?</h3><p>Built-in PowerShell/System32 commands respect NTFS ACLs and System Restore compatibility around <code>Pending Reboot Check</code>, avoiding broken permissions triggered by legacy batch hacks.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Will fixing <code>Pending Reboot Check</code> via <code>Windows 11 24H2 / 26H2</code> slow app startup later?</h3><p>Unlike cloud-fetched <code>iex</code> scripts or bloated GUIs, <code>/CLEAN /DRYRUN</code> runs 100% offline with verifiable SHA-256 checksums cleanly around <code>Pending Reboot Check</code> and <code>Windows 11 24H2 / 26H2</code>.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC run offline without downloading remote scripts?</h3><p>Unlike cloud-fetched <code>iex</code> scripts or bloated GUIs, <code>/CLEAN /DRYRUN</code> runs 100% offline with verifiable SHA-256 checksums around <code>Pending Reboot Check</code> and <code>Windows 11 24H2 / 26H2</code>.</p></article>
 
 <h2 id="related">More Windows 11 24H2 / 26H2 Guides</h2>
 <div class="related-grid">

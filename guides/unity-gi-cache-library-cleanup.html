@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean Unity Global Illumination (GI) Cache Cache Safely | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>Practical Key Takeaway</strong>
-  <p>Safe maintenance for Unity Global Illumination (GI) Cache: measure <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code> (often 2 GB – 25 GB baked lighting cache) and clean disposable buffers cleanly so Adjust max GiCache GB cleanly inside Unity Preferences -&gt; GI Cache.</p>
+  <p>Safe maintenance for Unity Global Illumination (GI) Cache: measure <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code> (often 2 GB – 25 GB baked lighting cache) and clean disposable buffers so Adjust max GiCache GB inside Unity Preferences -&gt; GI Cache.</p>
 </div>
 
 <h2 id="root-cause">How Windows Handles This Behavior</h2>
 <p>While cached speed assets help initial loads, unbounded growth inside Unity Global Illumination (GI) Cache (<code>%LOCALAPPDATA%\Unity\Caches\GiCache</code>) eventually eats 2 GB – 25 GB baked lighting cache of fast SSD margin.</p>
-<p>Leaving active &lt;30-day GPU shaders untouched stops severe mid-match compilation stutters after tidying Unity Global Illumination (GI) Cache. Before reclaiming that 2 GB – 25 GB baked lighting cache, verify Adjust max GiCache GB cleanly inside Unity Preferences -&gt; GI Cache.</p>
+<p>Leaving active &lt;30-day GPU shaders untouched stops severe mid-match compilation stutters after tidying Unity Global Illumination (GI) Cache. Before reclaiming that 2 GB – 25 GB baked lighting cache, verify Adjust max GiCache GB inside Unity Preferences -&gt; GI Cache.</p>
 <p>Separating <code>/DEVCACHE</code> switches keeps offline developer toolchains safe during standard cleanup while freeing gigabytes across global <code>pip</code>, <code>NuGet</code>, and <code>npm</code> tarballs when disk margin tightens around <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code>. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
 <p>When evaluating Windows 11 and 10 responsiveness around <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code>, checking <code>Unity Global Illumination (GI) Cache User Data</code> and <code>WSOC (/CLEAN /DEVCACHE)</code> together clarifies where temporary cache growth actually impacts stability versus normal OS headroom during heavy workloads.</p>
 <p>Post-maintenance summary on <code>How to Clean Unity Global Illumination (GI) Cache Without Losing Data or Logins</code>: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
@@ -182,7 +200,7 @@
       <tr>
           <td data-label="Tracked Item"><code>%LOCALAPPDATA%\Unity\Caches\GiCache</code></td>
           <td data-label="Observed Impact">Consumes ~2 GB – 25 GB baked lighting cache</td>
-          <td class="wsoc-col" data-label="Protection Standard">Adjust max GiCache GB cleanly inside Unity Preferences -&gt; GI Cache</td>
+          <td class="wsoc-col" data-label="Protection Standard">Adjust max GiCache GB inside Unity Preferences -&gt; GI Cache</td>
         </tr>
 <tr>
           <td data-label="Tracked Item"><code>Unity Global Illumination (GI) Cache User Data</code></td>
@@ -192,7 +210,7 @@
 <tr>
           <td data-label="Tracked Item"><code>WSOC (/CLEAN /DEVCACHE)</code></td>
           <td data-label="Observed Impact">System-wide cache &amp; Temp companion</td>
-          <td class="wsoc-col" data-label="Protection Standard">Supports <code>/DRYRUN</code> preview output cleanly beforehand</td>
+          <td class="wsoc-col" data-label="Protection Standard">Supports <code>/DRYRUN</code> preview output beforehand</td>
         </tr>
     </tbody>
   </table>
@@ -207,11 +225,11 @@
   </div>
   <pre>Get-ChildItem &quot;$env:LOCALAPPDATA\Unity\Caches\GiCache&quot; -Recurse -File -Force -EA 0 | Measure-Object Length -Sum | Select Count,@{N=&quot;MB&quot;;E={[math]::Round($_.Sum/1MB,1)}}</pre>
 </div>
-<p>Comparing folder totals on <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code> helps focus cleanup cleanly while leaving neighboring settings or active workspace folders untouched.</p>
+<p>Comparing folder totals on <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code> helps focus cleanup while leaving neighboring settings or active workspace folders untouched.</p>
 
 <div class="warning-box">
   <strong>Important Boundary</strong>
-  <p style="margin:0;color:var(--text-1);">Adjust max GiCache GB cleanly inside Unity Preferences -&gt; GI Cache.</p>
+  <p style="margin:0;color:var(--text-1);">Adjust max GiCache GB inside Unity Preferences -&gt; GI Cache.</p>
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: App &amp; Cache Hygiene (Unity Global Illumination (GI) Cache)</h2>
@@ -225,9 +243,9 @@
 </div>
 <ol>
   <li>Ensure zero background Unity Global Illumination (GI) Cache tasks hold locked cache handles in Task Manager.</li>
-<li>Trim disposable target caches for Unity Global Illumination (GI) Cache and preview Windows bloat cleanly via <code>/CLEAN /DEVCACHE</code>.</li>
+<li>Trim disposable target caches for Unity Global Illumination (GI) Cache and preview Windows bloat via <code>/CLEAN /DEVCACHE</code>.</li>
 <li>Reopen Unity Global Illumination (GI) Cache once to regenerate lightweight startup caches on fast storage.</li>
-<li>Record reclaimed space or latency gains from <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code> cleanly and re-check <code>App &amp; Developer Caches</code> health monthly following Patch Tuesday.</li>
+<li>Record reclaimed space or latency gains from <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code> and re-check <code>App &amp; Developer Caches</code> health monthly following Patch Tuesday.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -236,8 +254,8 @@
 </div>
 
 <h2 id="faq">Frequently Raised Concerns</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>How much disk space does clearing Unity Global Illumination (GI) Cache usually save?</h3><p>Expect roughly 2 GB – 25 GB baked lighting cache recovered cleanly once locked background Unity Global Illumination (GI) Cache processes close.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Does deleting Unity Global Illumination (GI) Cache cache wipe important user files?</h3><p>Adjust max GiCache GB cleanly inside Unity Preferences -&gt; GI Cache.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>How much disk space does clearing Unity Global Illumination (GI) Cache usually save?</h3><p>Expect roughly 2 GB – 25 GB baked lighting cache recovered once locked background Unity Global Illumination (GI) Cache processes close.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does deleting Unity Global Illumination (GI) Cache cache wipe important user files?</h3><p>Adjust max GiCache GB inside Unity Preferences -&gt; GI Cache.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can WSOC clean surrounding system bloat safely alongside Unity Global Illumination (GI) Cache?</h3><p>Deleting entire <code>%APPDATA%</code> folders destroys tokens and themes—targeted scoping (<code>/CLEAN /DEVCACHE</code>) keeps Unity Global Illumination (GI) Cache profiles safe.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I inspect and revert adjustments tied to <code>App &amp; Cache Hygiene (Unity Global Illumination (GI) Cache)</code>?</h3><p>Running <code>/CLEAN /DEVCACHE</code> leaves active <code>&lt;30-day</code> shaders and recent Prefetch safe around <code>%LOCALAPPDATA%\Unity\Caches\GiCache</code>, sends SSD TRIM instead of sector defrag, and previews targets under <code>/DRYRUN</code>.</p></article>
 

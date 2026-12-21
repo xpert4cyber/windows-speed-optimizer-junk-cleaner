@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix High CPU / Disk from Windows Search (Windows.db &gt; 4 GB)</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -162,10 +180,10 @@
 </div>
 
 <h2 id="root-cause">Operational Background</h2>
-<p>Outdated scripts forcibly delete C:\ProgramData\Microsoft\Search\Data blindly or disable WSearch permanently, which breaks Outlook search and instant Start-menu app launching. Auditing database size cleanly avoids breakage.</p>
-<p>Running targeted sweeps cleanly under <code>Strategy [I] Windows Search Health Check</code> reclaims stagnant cache clutter while keeping recent <code>&lt;1h</code> Temp locks and <code>&lt;30d</code> active shaders safely intact. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
+<p>Outdated scripts forcibly delete C:\ProgramData\Microsoft\Search\Data blindly or disable WSearch permanently, which breaks Outlook search and instant Start-menu app launching. Auditing database size avoids breakage.</p>
+<p>Running targeted sweeps under <code>Strategy [I] Windows Search Health Check</code> reclaims stagnant cache clutter while keeping recent <code>&lt;1h</code> Temp locks and <code>&lt;30d</code> active shaders safely intact. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
 <p>Balancing cleanup savings near <code>SearchApp / SearchHost LocalCache</code> against preserving <code>ProgramData\Microsoft\Search\Data\Applications\Windows\Windows.db</code> ensures recurring <code>SSD, NTFS &amp; Boot Speed</code> hygiene stays fast without causing cold-cache rebuild slowdowns when launching everyday apps or dev workspaces under <code>Strategy [I] Windows Search Health Check</code>.</p>
-<p>Post-maintenance summary on <code>Windows Search Indexing Bloated (&gt;4 GB Windows.db)? How to Audit &amp; Fix</code>: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
+<p>Post-maintenance checklist: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
 
 <h2 id="targets">Verification Scope Table</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -214,7 +232,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Strategy [I] Windows Search Health Check</h2>
-<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches cleanly inside an open-source script.</p>
+<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches inside an open-source script.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>WSOC Execution Switch</span>
@@ -225,8 +243,8 @@
 <ol>
   <li>Run WSOC /CLEAN /DRYRUN—Strategy [I] audits WSearch health and checks for &gt;4 GB Search DB bloat automatically.</li>
 <li>If WSOC warns Windows.db &gt; 4 GB, open Indexing Options -&gt; Advanced -&gt; Rebuild once.</li>
-<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
-<li>Record reclaimed space or latency gains from <code>SearchApp / SearchHost LocalCache</code> cleanly and re-check <code>SSD, NTFS &amp; Boot Speed</code> health monthly following Patch Tuesday.</li>
+<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved.</li>
+<li>Record reclaimed space or latency gains from <code>SearchApp / SearchHost LocalCache</code> and re-check <code>SSD, NTFS &amp; Boot Speed</code> health monthly following Patch Tuesday.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -236,7 +254,7 @@
 
 <h2 id="faq">Additional FAQ</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How long does rebuilding the Windows Search index take?</h3><p>On SSDs indexing standard user folders, 5–20 minutes while idle.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Does Strategy [I] delete my Windows Search index automatically?</h3><p>No—it cleans Search LocalCache safely and flags oversized &gt;4 GB DBs cleanly so you never lose Outlook/Start index unexpectedly.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does Strategy [I] delete my Windows Search index automatically?</h3><p>No—it cleans Search LocalCache safely and flags oversized &gt;4 GB DBs so you never lose Outlook/Start index unexpectedly.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why choose native automation over legacy registry tricks on <code>SearchApp / SearchHost LocalCache</code>?</h3><p>User apps, Downloads, Documents, Desktop shortcuts, and browser passwords stay strictly protected while <code>/CLEAN /DRYRUN</code> concentrates purely on verified <code>SSD, NTFS &amp; Boot Speed</code> health.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I inspect and revert adjustments tied to <code>Strategy [I] Windows Search Health Check</code>?</h3><p>Running <code>/CLEAN /DRYRUN</code> leaves active <code>&lt;30-day</code> shaders and recent Prefetch safe around <code>SearchApp / SearchHost LocalCache</code>, sends SSD TRIM instead of sector defrag, and previews targets under <code>/DRYRUN</code>.</p></article>
 

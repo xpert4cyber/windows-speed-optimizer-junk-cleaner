@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean Valorant &amp; Riot Client Logs / Crash Dumps Cache Safely</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -166,7 +184,7 @@
 <p>Separating diagnostic CrashDumps from game saves protects sensitive configs and cloud sync integrity inside Valorant &amp; Riot Client Logs / Crash Dumps. Safeguarding <code>Valorant &amp; Riot Client Logs / Crash Dumps</code> data comes down to one rule: Keeps Saved\Config sensitivity &amp; keybinds intact.</p>
 <p>Pairing PowerShell inspection ahead of <code>/CLEAN /DRYRUN</code> keeps changes strictly reversible inside <code>%ProgramData%\WSOC\Backups\</code> when addressing <code>How to Clean Valorant &amp; Riot Client Logs / Crash Dumps Without Losing Data or Logins</code>. Separate legitimate OS working caches from stagnant multi-gigabyte bloat on <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>—avoid free-space wipers, registry snake oil, or disabling Defender protections for <code>App &amp; Cache Hygiene (Valorant &amp; Riot Client Logs / Crash Dumps)</code>.</p>
 <p>Checking both <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code> metrics and <code>Valorant &amp; Riot Client Logs / Crash Dumps User Data</code> boundaries ahead of running <code>/CLEAN /DRYRUN</code> lets home users and IT admins troubleshoot <code>How to Clean Valorant &amp; Riot Client Logs / Crash Dumps Without Losing Data or Logins</code> systematically rather than resorting to destructive OS refreshes or resets.</p>
-<p>Before closing maintenance on <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>, check Event Viewer timestamps or Task Manager idles cleanly to confirm <code>App &amp; Cache Hygiene (Valorant &amp; Riot Client Logs / Crash Dumps)</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
+<p>Before closing maintenance on <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>, check Event Viewer timestamps or Task Manager idles to confirm <code>App &amp; Cache Hygiene (Valorant &amp; Riot Client Logs / Crash Dumps)</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
 
 <h2 id="targets">Subsystem Audit Matrix</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -192,14 +210,14 @@
 <tr>
           <td data-label="Primary Object"><code>WSOC (/CLEAN /DRYRUN)</code></td>
           <td data-label="Windows Behavior">System-wide cache &amp; Temp companion</td>
-          <td class="wsoc-col" data-label="Recommended Action">Supports <code>/DRYRUN</code> preview output cleanly beforehand</td>
+          <td class="wsoc-col" data-label="Recommended Action">Supports <code>/DRYRUN</code> preview output beforehand</td>
         </tr>
     </tbody>
   </table>
 </div>
 
 <h2 id="manual-method">Manual Admin Inspection</h2>
-<p>Audits disk footprint cleanly for <code>$env:LOCALAPPDATA\VALORANT\Saved\Logs</code> in read-only Windows PowerShell.</p>
+<p>Audits disk footprint for <code>$env:LOCALAPPDATA\VALORANT\Saved\Logs</code> in read-only Windows PowerShell.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Local Diagnostic Command</span>
@@ -207,7 +225,7 @@
   </div>
   <pre>Get-ChildItem &quot;$env:LOCALAPPDATA\VALORANT\Saved\Logs&quot; -Recurse -File -Force -EA 0 | Measure-Object Length -Sum | Select Count,@{N=&quot;MB&quot;;E={[math]::Round($_.Sum/1MB,1)}}</pre>
 </div>
-<p>Comparing folder totals on <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code> helps focus cleanup cleanly while leaving neighboring settings or active workspace folders untouched.</p>
+<p>Comparing folder totals on <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code> helps focus cleanup while leaving neighboring settings or active workspace folders untouched.</p>
 
 <div class="warning-box">
   <strong>Risk &amp; Mistake to Avoid</strong>
@@ -225,7 +243,7 @@
 </div>
 <ol>
   <li>Ensure zero background Valorant &amp; Riot Client Logs / Crash Dumps tasks hold locked cache handles in Task Manager.</li>
-<li>Trim disposable target caches for Valorant &amp; Riot Client Logs / Crash Dumps and preview Windows bloat cleanly via <code>/CLEAN /DRYRUN</code>.</li>
+<li>Trim disposable target caches for Valorant &amp; Riot Client Logs / Crash Dumps and preview Windows bloat via <code>/CLEAN /DRYRUN</code>.</li>
 <li>Confirm total free capacity across SSD volumes via <code>Get-PSDrive</code> afterward.</li>
 <li>Wait ~2 minutes after <code>/CLEAN /DRYRUN</code> finishes, re-verify <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code> via the PowerShell check above, and keep backups safe for <code>/RESTORE</code>.</li>
 </ol>
@@ -239,7 +257,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>How big does Valorant &amp; Riot Client Logs / Crash Dumps cache grow on Windows 11?</h3><p>Depending on media/project history inside <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>, freeing 300 MB – 5 GB Unreal crash dumps is typical.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What should NOT be deleted inside Valorant &amp; Riot Client Logs / Crash Dumps AppData?</h3><p>Keeps Saved\Config sensitivity &amp; keybinds intact.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can WSOC clean surrounding system bloat safely alongside Valorant &amp; Riot Client Logs / Crash Dumps?</h3><p>Deleting entire <code>%APPDATA%</code> folders destroys tokens and themes—targeted scoping (<code>/CLEAN /DRYRUN</code>) keeps Valorant &amp; Riot Client Logs / Crash Dumps profiles safe.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Can <code>/CLEAN /DRYRUN</code> run offline once downloaded for <code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>?</h3><p>App launches stay fast because <code>/CLEAN /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>App &amp; Developer Caches</code> (<code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Will this workflow slow down app launches or wipe active caches?</h3><p>App launches stay fast because <code>/CLEAN /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>App &amp; Developer Caches</code> (<code>%LOCALAPPDATA%\VALORANT\Saved\Logs &amp; Crashes</code>).</p></article>
 
 <h2 id="related">Recommended Next Guides</h2>
 <div class="related-grid">

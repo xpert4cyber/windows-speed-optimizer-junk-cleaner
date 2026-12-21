@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix Error 0x800f081f (CBS_E_SOURCE_MISSING) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,7 +176,7 @@
           
 <div class="answer-box">
   <strong>Practical Key Takeaway</strong>
-  <p>Encountering CBS_E_SOURCE_MISSING (0x800f081f) means Missing .NET Framework 3.5 or corrupted WinSxS payload source files during DISM /RestoreHealth or feature toggle. Audit C:\Windows\Logs\DISM\dism.log first, run <code>Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore</code> inside an elevated PowerShell console, then preview targeted cleanup through WSOC <code>/ALL /REPAIR</code>.</p>
+  <p>Encountering CBS_E_SOURCE_MISSING (0x800f081f) means missing .NET Framework 3.5 or corrupted WinSxS payload source files during DISM /RestoreHealth or feature toggle. Audit C:\Windows\Logs\DISM\dism.log first, run <code>Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore</code> inside an elevated PowerShell console, then preview targeted cleanup through WSOC <code>/ALL /REPAIR</code>.</p>
 </div>
 
 <h2 id="root-cause">Architecture &amp; Failure Analysis</h2>
@@ -236,10 +254,10 @@
 </div>
 
 <h2 id="faq">Questions &amp; Safety Notes</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Where does CBS_E_SOURCE_MISSING (0x800f081f) come from during updates?</h3><p>CBS_E_SOURCE_MISSING surfaces specifically when Missing .NET Framework 3.5 or corrupted WinSxS payload source files during DISM /RestoreHealth or feature toggle, especially around C:\Windows\Logs\DISM\dism.log.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Where does CBS_E_SOURCE_MISSING (0x800f081f) come from during updates?</h3><p>CBS_E_SOURCE_MISSING surfaces specifically when missing .NET Framework 3.5 or corrupted WinSxS payload source files occur during DISM /RestoreHealth or feature toggle, especially around C:\Windows\Logs\DISM\dism.log.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can 0x800f081f be repaired without a clean Windows reinstall?</h3><p>Personal files remain safe while resolving CBS_E_SOURCE_MISSING; keeping DataStore/Downloads untouched avoids collateral cleanup damage.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What if 0x800f081f still persists after clearing Download cache?</h3><p>Keep Microsoft Defender active cleanly—fixing 0x800f081f via <code>Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore</code> and <code>/ALL /REPAIR</code> works properly without disabling antivirus protection.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>/ALL /REPAIR</code> safe for SSDs and laptops near <code>Error 0x800f081f (CBS_E_SOURCE_MISSING)</code>?</h3><p>Zero <code>wmic.exe</code> calls remain in WSOC: <code>/ALL /REPAIR</code> handles Win 11 24H2/26H2 cleanly, logs actions for <code>Error 0x800f081f (CBS_E_SOURCE_MISSING)</code>, detects laptops vs desktops, and lets <code>/RESTORE</code> revert system tweaks.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Is WSOC compatible with Windows 11 24H2 and 26H2 without wmic?</h3><p>Zero <code>wmic.exe</code> calls remain in WSOC: <code>/ALL /REPAIR</code> handles Win 11 24H2/26H2, logs actions for <code>Error 0x800f081f (CBS_E_SOURCE_MISSING)</code>, detects laptops vs desktops, and lets <code>/RESTORE</code> revert backed-up system tweaks.</p></article>
 
 <h2 id="related">Recommended Next Guides</h2>
 <div class="related-grid">

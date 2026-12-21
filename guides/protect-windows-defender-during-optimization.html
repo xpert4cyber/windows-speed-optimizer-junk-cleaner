@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Keep Windows Defender Safe When Running Windows Optimizers | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -198,7 +216,7 @@
 </div>
 
 <h2 id="manual-method">Verify Safely Using Native Commands</h2>
-<p>Verifies cleanly in PowerShell that Microsoft Defender Antivirus, Real-Time Protection, and Behavior Monitoring remain active.</p>
+<p>Verifies in PowerShell that Microsoft Defender Antivirus, Real-Time Protection, and Behavior Monitoring remain active.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Administrator Console Snippet</span>
@@ -206,7 +224,7 @@
   </div>
   <pre>Get-MpComputerStatus | Select AntivirusEnabled, RealTimeProtectionEnabled, BehaviorMonitorEnabled</pre>
 </div>
-<p>Reviewing returned PowerShell objects on <code>Microsoft Defender &amp; Real-Time AV</code> verifies digital paths, permissions, and <code>RebootPending</code> flags cleanly before <code>/ALL /DRYRUN</code> commits changes.</p>
+<p>Reviewing returned PowerShell objects on <code>Microsoft Defender &amp; Real-Time AV</code> verifies digital paths, permissions, and <code>RebootPending</code> flags before <code>/ALL /DRYRUN</code> commits changes.</p>
 
 <div class="warning-box">
   <strong>Risk &amp; Mistake to Avoid</strong>
@@ -214,7 +232,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: WSOC Security Preservation Policy</h2>
-<p>Standardize <code>WSOC Security Preservation Policy</code> cleanly across setups: WSOC runs interactively or scripted with <code>/DRYRUN</code> auditing and reversible configuration backups.</p>
+<p>Standardize <code>WSOC Security Preservation Policy</code> across setups: WSOC runs interactively or scripted with <code>/DRYRUN</code> auditing and reversible configuration backups.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>WSOC Terminal Command</span>
@@ -225,8 +243,8 @@
 <ol>
   <li>Verify downloaded WSOC .bat SHA-256 hash using Get-FileHash.</li>
 <li>Read the plain-text source or simulate with /ALL /DRYRUN—Defender stays 100% protected.</li>
-<li>Confirm pending Windows Update reboots are settled cleanly before committing automated <code>WSOC Security Preservation Policy</code> maintenance near <code>Microsoft Defender &amp; Real-Time AV</code>.</li>
-<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched cleanly while verifying <code>WSOC Security Preservation Policy</code> stability post-reboot.</li>
+<li>Confirm pending Windows Update reboots are settled before committing automated <code>WSOC Security Preservation Policy</code> maintenance near <code>Microsoft Defender &amp; Real-Time AV</code>.</li>
+<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched while verifying <code>WSOC Security Preservation Policy</code> stability post-reboot.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -238,7 +256,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC clean Windows Defender scan history files?</h3><p>WSOC leaves Defender signatures, protection services, and Security event logs untouched.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why do some SmartScreen alerts appear on freshly downloaded unsigned .bat scripts?</h3><p>Microsoft Defender SmartScreen warns on any newly downloaded unsigned batch/executable file lacking an EV code-signing certificate; checking the official SHA-256 hash and reviewing the plain-text source confirms integrity.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What happens if <code>Microsoft Defender &amp; Real-Time AV</code> fails or locks during <code>/ALL /DRYRUN</code>?</h3><p>Running <code>/DRYRUN</code> alongside <code>/ALL /DRYRUN</code> lets you audit affected directories, estimated reclaimed MB, and proposed settings read-only before touching <code>Microsoft Defender &amp; Real-Time AV</code> on disk.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>/ALL /DRYRUN</code> safe for SSDs and laptops near <code>Microsoft Defender &amp; Real-Time AV</code>?</h3><p>Before <code>/ALL /DRYRUN</code> tunes power plans or NTFS defaults near <code>WSOC Security Preservation Policy</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Are changes backed up before WSOC modifies system settings?</h3><p>Before <code>/ALL /DRYRUN</code> tunes power plans or NTFS defaults near <code>WSOC Security Preservation Policy</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
 
 <h2 id="related">Continue Exploring System Repair &amp; Safety</h2>
 <div class="related-grid">

@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can You Delete EFI System Partition (ESP)? (DO NOT DELETE) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,10 +181,10 @@
 
 <h2 id="root-cause">Deep Technical Diagnosis</h2>
 <p>Panic-deleting unfamiliar directories on C:\ to cure low disk space causes more unbootable PCs than malware. Examining EFI System Partition (ESP) (<code>EFI Partition (~100-260 MB FAT32)</code>) clarifies its exact role: Contains bootmgfw.efi, BCD store, and UEFI firmware boot loaders. Deleting or formatting the EFI partition renders Windows completely unbootable immediately.</p>
-<p>Operating-system structures at <code>EFI Partition (~100-260 MB FAT32)</code> appear deceptively large in Explorer because NTFS hardlinks count shared blocks twice. Guardrail for <code>EFI Partition (~100-260 MB FAT32)</code>: Never mount and wipe EFI partition files manually.</p>
-<p>Because <code>/ALL /REPAIR</code> orchestrates deeper Windows image verification alongside cache sweeps for <code>Filesystem Audit (DO NOT DELETE)</code>, keeping active AC power connected and finishing pending updates first stops mid-transaction servicing stalls. Comparing drive free capacity before and after <code>/ALL /REPAIR</code> quantifies reclaimed MB clearly without introducing background tray daemons onto <code>Can You Safely Delete EFI System Partition (ESP)? Verdict: CRITICAL BOOT PARTITION — NEVER DELETE!</code>.</p>
+<p>Unlike regular NTFS data folders, the <code>EFI System Partition (~100-260 MB FAT32)</code> is intentionally hidden without a drive letter in File Explorer so standard users cannot browse or delete bootloaders. Guardrail: never assign a letter to format or wipe EFI partition files manually.</p>
+<p>Because <code>/ALL /REPAIR</code> orchestrates deeper Windows image verification alongside cache sweeps for <code>Filesystem Audit (DO NOT DELETE)</code>, keeping active AC power connected and finishing pending updates first stops mid-transaction servicing stalls. Comparing drive free capacity before and after <code>/ALL /REPAIR</code> quantifies reclaimed MB clearly without introducing background tray daemons.</p>
 <p>Unlike aggressive one-click tweak utilities that overwrite ACLs near <code>EFI Partition (~100-260 MB FAT32)</code>, honoring Windows service boundaries (<code>Safety Boundary</code>) keeps <code>Filesystem Audit (DO NOT DELETE)</code> clean across future cumulative feature updates with full audit visibility via <code>%ProgramData%\WSOC\Logs\</code>.</p>
-<p>Post-maintenance summary on <code>Can You Safely Delete EFI System Partition (ESP)? Verdict: CRITICAL BOOT PARTITION — NEVER DELETE!</code>: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
+<p>Post-maintenance checklist: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
 
 <h2 id="targets">Verification Scope Table</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -207,7 +225,7 @@
   </div>
   <pre>bcdedit /enum &#x27;{bootmgr}&#x27;</pre>
 </div>
-<p>Check printed parameters on <code>EFI Partition (~100-260 MB FAT32)</code>: healthy setups show <code>Receive Window Auto-Tuning Level = normal</code>, live <code>443</code> reachability, or zero rogue wake triggers around <code>/ALL /REPAIR</code>.</p>
+<p>When reviewing <code>bcdedit /enum '{bootmgr}'</code> output, confirm <code>device</code> points to your EFI partition and <code>path</code> points to <code>\EFI\Microsoft\Boot\bootmgfw.efi</code> without modifying boot entries unless repairing a boot failure.</p>
 
 <div class="warning-box">
   <strong>Operational Caution</strong>
@@ -226,7 +244,7 @@
 <ol>
   <li>Verify <code>EFI Partition (~100-260 MB FAT32)</code> real storage footprint using the PowerShell read-only snippet above.</li>
 <li>Use WSOC <code>/ALL /REPAIR</code> to reclaim validated junk while leaving protected paths around <code>EFI Partition (~100-260 MB FAT32)</code> safe.</li>
-<li>Recheck free volume capacity cleanly after finishing servicing cleanup.</li>
+<li>Recheck free volume capacity after finishing servicing cleanup.</li>
 <li>Wait ~2 minutes after <code>/ALL /REPAIR</code> finishes, re-verify <code>EFI Partition (~100-260 MB FAT32)</code> via the PowerShell check above, and keep backups safe for <code>/RESTORE</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -238,8 +256,8 @@
 <h2 id="faq">Reader Questions</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will removing EFI Partition (~100-260 MB FAT32) improve PC performance?</h3><p>Follow the <code>DO NOT DELETE</code> rule strictly: clearing valid bloat helps storage margin, whereas stripping protected OS folders slows or damages Windows.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC honor the DO NOT DELETE safety rule for EFI System Partition (ESP)?</h3><p>WSOC enforces <code>CRITICAL BOOT PARTITION — NEVER DELETE!</code> strictly across all 26 A–Z strategies—avoiding protected OS trees, checking pending reboots, and pruning only verified temporary bloat.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>What repairs broken permissions if EFI System Partition (ESP) got Shift+Deleted?</h3><p>Restore from backup/VSS snapshots if user data was lost; for protected Windows files, run DISM and SFC via <code>/ALL /REPAIR</code> right away.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Will fixing <code>EFI Partition (~100-260 MB FAT32)</code> via <code>Safe vs Unsafe Windows Folders</code> slow app startup later?</h3><p>App launches stay fast because <code>/ALL /REPAIR</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Safe vs Unsafe Windows Folders</code> (<code>EFI Partition (~100-260 MB FAT32)</code>).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>What repairs broken permissions if EFI System Partition (ESP) got Shift+Deleted?</h3><p>Deleting the EFI System Partition renders Windows unbootable immediately, so in-OS tools like WSOC cannot run. Boot from Windows installation media (WinRE Command Prompt) and rebuild the boot files with <code>bcdboot C:\Windows /s &lt;ESP-letter&gt;: /f UEFI</code>.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Will this workflow slow down app launches or wipe active caches?</h3><p>App launches stay fast because <code>/ALL /REPAIR</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Safe vs Unsafe Windows Folders</code> (<code>EFI Partition (~100-260 MB FAT32)</code>).</p></article>
 
 <h2 id="related">Continue Exploring Safe vs Unsafe Windows Folders</h2>
 <div class="related-grid">

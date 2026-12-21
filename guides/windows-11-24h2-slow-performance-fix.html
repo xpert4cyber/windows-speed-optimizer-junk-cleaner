@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix Slow Performance After Windows 11 24H2 Update | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>Quick Resolution Overview</strong>
-  <p>Post-upgrade lag on Windows 11 24H2 commonly stems from incomplete Search indexing, leftover feature-update caches in SoftwareDistribution and WinSxS, stale GPU driver shaders, un-TRIMmed SSD blocks, and Windows Startup delay. Running DISM cleanup, SSD TRIM, StartupDelayInMSec=0, and 30-day shader pruning restores snap cleanly.</p>
+  <p>Post-upgrade lag on Windows 11 24H2 commonly stems from incomplete Search indexing, leftover feature-update caches in SoftwareDistribution and WinSxS, stale GPU driver shaders, un-TRIMmed SSD blocks, and Windows Startup delay. Running DISM cleanup, SSD TRIM, StartupDelayInMSec=0, and 30-day shader pruning restores snap.</p>
 </div>
 
 <h2 id="root-cause">Engineering Root Cause</h2>
 <p>Major Windows 11 version jumps re-index Start/Search files and leave gigabytes of staged installation packages behind while Explorer waits for background tasks.</p>
-<p>Testing <code>/ALL /DRYRUN</code> (with <code>/DRYRUN</code> first) checks every target path cleanly across <code>DISM /StartComponentCleanup + /CheckHealth</code> on Windows 11 24H2/26H2 (<code>wmic</code>-free) and Windows 10 without touching user libraries. Auditing <code>DISM /StartComponentCleanup + /CheckHealth</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>[A-Z] Post-24H2 Cleanup &amp; Optimization</code>.</p>
+<p>Testing <code>/ALL /DRYRUN</code> (with <code>/DRYRUN</code> first) checks every target path across <code>DISM /StartComponentCleanup + /CheckHealth</code> on Windows 11 24H2/26H2 (<code>wmic</code>-free) and Windows 10 without touching user libraries. Auditing <code>DISM /StartComponentCleanup + /CheckHealth</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>[A-Z] Post-24H2 Cleanup &amp; Optimization</code>.</p>
 <p>Inspecting how <code>DISM /StartComponentCleanup + /CheckHealth</code>, <code>defrag /C /O /H</code>, and <code>StartupDelayInMSec = 0 + Game Mode</code> interact inside live Task Manager and storage graphs turns guesswork into clean repeatable <code>Windows 11 24H2 / 26H2</code> maintenance with reversible snapshots kept intact.</p>
 <p>Long-term <code>Windows 11 24H2 / 26H2</code> reliability stems from consistent monthly hygiene rather than harsh tweaks: letting <code>/ALL /DRYRUN</code> inspect <code>DISM /StartComponentCleanup + /CheckHealth</code> conservatively prevents recurring clutter while protecting user workspaces.</p>
 
@@ -224,8 +242,8 @@
 </div>
 <ol>
   <li>Preview all cleanup and performance wins with WSOC /ALL /DRYRUN.</li>
-<li>Prompt for a Restore Point, run the full A–Z optimization pass, and reboot once cleanly.</li>
-<li>Confirm pending Windows Update reboots are settled cleanly before committing automated <code>[A-Z] Post-24H2 Cleanup &amp; Optimization</code> maintenance near <code>DISM /StartComponentCleanup + /CheckHealth</code>.</li>
+<li>Prompt for a Restore Point, run the full A–Z optimization pass, and reboot once.</li>
+<li>Confirm pending Windows Update reboots are settled before committing automated <code>[A-Z] Post-24H2 Cleanup &amp; Optimization</code> maintenance near <code>DISM /StartComponentCleanup + /CheckHealth</code>.</li>
 <li>Wait ~2 minutes after <code>/ALL /DRYRUN</code> finishes, re-verify <code>DISM /StartComponentCleanup + /CheckHealth</code> via the PowerShell check above, and keep backups safe for <code>/RESTORE</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -235,10 +253,10 @@
 </div>
 
 <h2 id="faq">Help &amp; Edge Cases</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is 8.63 GB &#x27;Windows Update Cleanup&#x27; un-deletable bug in 24H2 related?</h3><p>Some early 24H2 builds misreported Checkpoint update cache sizes in Storage Sense; Dism.exe /AnalyzeComponentStore shows true reclaimable status cleanly.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Is 8.63 GB &#x27;Windows Update Cleanup&#x27; un-deletable bug in 24H2 related?</h3><p>Some early 24H2 builds misreported Checkpoint update cache sizes in Storage Sense; Dism.exe /AnalyzeComponentStore shows true reclaimable status.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will WSOC break 24H2 Recall or Copilot security?</h3><p>No. WSOC makes zero invasive security deletions.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What happens if <code>DISM /StartComponentCleanup + /CheckHealth</code> fails or locks during <code>/ALL /DRYRUN</code>?</h3><p>Running <code>/DRYRUN</code> alongside <code>/ALL /DRYRUN</code> lets you audit affected directories, estimated reclaimed MB, and proposed settings read-only before touching <code>DISM /StartComponentCleanup + /CheckHealth</code> on disk.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Will fixing <code>DISM /StartComponentCleanup + /CheckHealth</code> via <code>Windows 11 24H2 / 26H2</code> slow app startup later?</h3><p>App launches stay fast because <code>/ALL /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Windows 11 24H2 / 26H2</code> (<code>DISM /StartComponentCleanup + /CheckHealth</code>).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Will this workflow slow down app launches or wipe active caches?</h3><p>App launches stay fast because <code>/ALL /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Windows 11 24H2 / 26H2</code> (<code>DISM /StartComponentCleanup + /CheckHealth</code>).</p></article>
 
 <h2 id="related">Recommended Next Guides</h2>
 <div class="related-grid">
