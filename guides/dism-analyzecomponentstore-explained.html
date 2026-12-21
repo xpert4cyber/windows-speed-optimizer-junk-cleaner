@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DISM AnalyzeComponentStore Explained: Read WinSxS Output</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -164,7 +182,7 @@
 <h2 id="root-cause">How Windows Handles This Behavior</h2>
 <p>Understanding these five lines stops users from panicking over Explorer&#x27;s inflated C:\Windows\WinSxS properties dialog and shows the exact gigabytes available to reclaim.</p>
 <p>Using plain-text auditable Batch + PowerShell under <code>/CLEAN /DRYRUN</code> gives technicians line-by-line control over <code>Shared with Windows</code> across both single PCs and fleets. Keeping core OS components, AppData configs, and Defender shields strictly intact around <code>Shared with Windows</code> lets <code>Windows 11 24H2 / 26H2</code> repairs stay predictable across reboots.</p>
-<p>Routine telemetry audits around <code>Shared with Windows</code> confirm whether <code>Backups and Disabled Features</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/CLEAN /DRYRUN</code> on desktops and laptops alike.</p>
+<p>Routine health checks around <code>Shared with Windows</code> confirm whether <code>Backups and Disabled Features</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/CLEAN /DRYRUN</code> on desktops and laptops alike.</p>
 <p>Verification wrap-up for <code>Strategy [M] Dry-Run Analysis</code>: after applying <code>/CLEAN /DRYRUN</code> and completing any queued Windows Restart, re-checking <code>Shared with Windows</code> confirms durable <code>Windows 11 24H2 / 26H2</code> performance without background services remaining loaded.</p>
 
 <h2 id="targets">Component Scope Matrix</h2>
@@ -198,7 +216,7 @@
 </div>
 
 <h2 id="manual-method">Zero-Install CLI Diagnostics</h2>
-<p>Extracts the key sizing and recommendation lines from DISM&#x27;s WinSxS store report cleanly.</p>
+<p>Extracts the key sizing and recommendation lines from DISM&#x27;s WinSxS store report.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Direct Terminal Execution</span>
@@ -225,8 +243,8 @@
 <ol>
   <li>Run WSOC /CLEAN /DRYRUN—Strategy [M] outputs DISM&#x27;s live AnalyzeComponentStore recommendation right in your console.</li>
 <li>Execute /CLEAN when Reclaimable Packages &gt; 0.</li>
-<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
-<li>Record reclaimed space or latency gains from <code>Shared with Windows</code> cleanly and re-check <code>Windows 11 24H2 / 26H2</code> health monthly following Patch Tuesday.</li>
+<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved.</li>
+<li>Record reclaimed space or latency gains from <code>Shared with Windows</code> and re-check <code>Windows 11 24H2 / 26H2</code> health monthly following Patch Tuesday.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>

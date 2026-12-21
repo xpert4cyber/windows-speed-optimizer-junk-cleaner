@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean Android Studio &amp; Gradle Global Caches Cache Safely | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -162,7 +180,7 @@
 </div>
 
 <h2 id="root-cause">Engineering Root Cause</h2>
-<p>Built-in Windows cleanmgr skips desktop tools like Android Studio &amp; Gradle Global Caches, allowing <code>%USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio*</code> to snowball toward 5 GB – 35 GB old Gradle artifacts cleanly unnoticed.</p>
+<p>Built-in Windows cleanmgr skips desktop tools like Android Studio &amp; Gradle Global Caches, allowing <code>%USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio*</code> to snowball toward 5 GB – 35 GB old Gradle artifacts unnoticed.</p>
 <p>Target global package tarballs or IDE version history around Android Studio &amp; Gradle Global Caches rather than deleting active local project checkouts. Safeguarding <code>Android Studio &amp; Gradle Global Caches</code> data comes down to one rule: Clears old SDK/Gradle wrapper versions while preserving current active dependencies.</p>
 <p>Developers working offline should verify current dependency mirrors before purging package stores under <code>/CLEAN /DEVCACHE</code>, since subsequent builds re-fetch cleared upstream archives automatically. Auditing <code>%USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio*</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>App &amp; Cache Hygiene (Android Studio &amp; Gradle Global Caches)</code>.</p>
 <p>Pairing clean <code>App &amp; Cache Hygiene (Android Studio &amp; Gradle Global Caches)</code> execution with periodic hardware checks around <code>%USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio*</code> and <code>Android Studio &amp; Gradle Global Caches User Data</code> safeguards NTFS durability, preserves ClearType and battery profiles, and verifies every reclaim target transparently.</p>
@@ -199,7 +217,7 @@
 </div>
 
 <h2 id="manual-method">Native PowerShell Verification</h2>
-<p>Audits disk footprint cleanly for <code>$env:USERPROFILE\.gradle\caches</code> in read-only Windows PowerShell.</p>
+<p>Audits disk footprint for <code>$env:USERPROFILE\.gradle\caches</code> in read-only Windows PowerShell.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Stock System32 / CIM Query</span>
@@ -225,9 +243,9 @@
 </div>
 <ol>
   <li>Quit Android Studio &amp; Gradle Global Caches completely, including hidden notification tray processes.</li>
-<li>Trim disposable target caches for Android Studio &amp; Gradle Global Caches and preview Windows bloat cleanly via <code>/CLEAN /DEVCACHE</code>.</li>
+<li>Trim disposable target caches for Android Studio &amp; Gradle Global Caches and preview Windows bloat via <code>/CLEAN /DEVCACHE</code>.</li>
 <li>Reopen Android Studio &amp; Gradle Global Caches once to regenerate lightweight startup caches on fast storage.</li>
-<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched cleanly while verifying <code>App &amp; Cache Hygiene (Android Studio &amp; Gradle Global Caches)</code> stability post-reboot.</li>
+<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched while verifying <code>App &amp; Cache Hygiene (Android Studio &amp; Gradle Global Caches)</code> stability post-reboot.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -239,7 +257,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>What capacity recovers after purging Android Studio &amp; Gradle Global Caches?</h3><p>Depending on media/project history inside <code>%USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio*</code>, freeing 5 GB – 35 GB old Gradle artifacts is typical.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will cleaning %USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio* erase my Android Studio &amp; Gradle Global Caches logins or saved projects?</h3><p>Clears old SDK/Gradle wrapper versions while preserving current active dependencies.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>When should I pair /DEVCACHE with Android Studio &amp; Gradle Global Caches maintenance?</h3><p>Deleting entire <code>%APPDATA%</code> folders destroys tokens and themes—targeted scoping (<code>/CLEAN /DEVCACHE</code>) keeps Android Studio &amp; Gradle Global Caches profiles safe.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Can <code>/CLEAN /DEVCACHE</code> run offline once downloaded for <code>%USERPROFILE%\.gradle\caches &amp; %LOCALAPPDATA%\Google\AndroidStudio*</code>?</h3><p>Before <code>/CLEAN /DEVCACHE</code> tunes power plans or NTFS defaults near <code>App &amp; Cache Hygiene (Android Studio &amp; Gradle Global Caches)</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Are changes backed up before WSOC modifies system settings?</h3><p>Before <code>/CLEAN /DEVCACHE</code> tunes power plans or NTFS defaults near <code>App &amp; Cache Hygiene (Android Studio &amp; Gradle Global Caches)</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
 
 <h2 id="related">Continue Exploring App &amp; Developer Caches</h2>
 <div class="related-grid">

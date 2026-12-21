@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix 100% Disk Usage in Windows 10 &amp; 11 | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,9 +181,9 @@
 
 <h2 id="root-cause">Operational Background</h2>
 <p>Many guides tell everyone to disable SysMain, Windows Search, and Defender blindly—often breaking Search or security while ignoring actual disk errors (<code>chkdsk /scan</code>) or near-full SSD bottlenecks.</p>
-<p>Running targeted sweeps cleanly under <code>Strategy [D][I][O][Q][U] Disk Relief</code> reclaims stagnant cache clutter while keeping recent <code>&lt;1h</code> Temp locks and <code>&lt;30d</code> active shaders safely intact. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
+<p>Running targeted sweeps under <code>Strategy [D][I][O][Q][Y] Disk Relief</code> reclaims stagnant cache clutter while keeping recent <code>&lt;1h</code> Temp locks and <code>&lt;30d</code> active shaders safely intact. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
 <p>Checking both <code>Free Space &lt; 15% &amp; Un-TRIMmed SSD</code> metrics and <code>Windows.db &gt; 4 GB (Search Index)</code> boundaries ahead of running <code>/ALL /DRYRUN</code> lets home users and IT admins troubleshoot <code>100% Disk Usage in Windows Task Manager? Root Causes &amp; Safe Fixes</code> systematically rather than resorting to destructive OS refreshes or resets.</p>
-<p>Before closing maintenance on <code>Free Space &lt; 15% &amp; Un-TRIMmed SSD</code>, check Event Viewer timestamps or Task Manager idles cleanly to confirm <code>Strategy [D][I][O][Q][U] Disk Relief</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
+<p>Before closing maintenance on <code>Free Space &lt; 15% &amp; Un-TRIMmed SSD</code>, check Event Viewer timestamps or Task Manager idles to confirm <code>Strategy [D][I][O][Q][Y] Disk Relief</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
 
 <h2 id="targets">Scope &amp; Safety Boundaries</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -191,7 +209,7 @@
 <tr>
           <td data-label="Key Artifact"><code>Physical Disk Errors / Bad Sectors</code></td>
           <td data-label="Observed Effect">Retries spike Active Time to 100%</td>
-          <td class="wsoc-col" data-label="Safety Guarantee">Check cleanly via chkdsk /scan (/REPAIR)</td>
+          <td class="wsoc-col" data-label="Safety Guarantee">Check via chkdsk /scan (/REPAIR)</td>
         </tr>
     </tbody>
   </table>
@@ -213,11 +231,11 @@
   <p style="margin:0;color:var(--text-1);">If a spinning HDD stays stuck at 100% with clicks or Warning/Unhealthy PhysicalDisk status, back up your files immediately—hardware wear may be starting.</p>
 </div>
 
-<h2 id="wsoc-automation">WSOC Automation: Strategy [D][I][O][Q][U] Disk Relief</h2>
+<h2 id="wsoc-automation">WSOC Automation: Strategy [D][I][O][Q][Y] Disk Relief</h2>
 <p>Pair manual diagnostics above with guarded WSOC automation (<code>/ALL /DRYRUN</code>) built specifically for clean Windows 11/10 storage, cache, and OS health maintenance.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
-    <span>Batch + PowerShell Invocation</span>
+    <span>Windows CMD (use &amp; in PowerShell)</span>
     <button class="code-copy-btn" type="button">Copy</button>
   </div>
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /ALL /DRYRUN</pre>
@@ -225,8 +243,8 @@
 <ol>
   <li>Inspect free space, Search DB size, and startup load via WSOC /ALL /DRYRUN.</li>
 <li>Run /ALL /REPAIR when suspecting filesystem errors to trigger online chkdsk /scan + DISM + SFC.</li>
-<li>Run <code>/ALL /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
-<li>Use Windows Restart once cleanly if <code>Strategy [D][I][O][Q][U] Disk Relief</code> reported locked driver handles or queued Servicing operations around <code>SSD, NTFS &amp; Boot Speed</code>.</li>
+<li>Run <code>/ALL /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved.</li>
+<li>Use Windows Restart once if <code>Strategy [D][I][O][Q][Y] Disk Relief</code> reported locked driver handles or queued Servicing operations around <code>SSD, NTFS &amp; Boot Speed</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -235,10 +253,10 @@
 </div>
 
 <h2 id="faq">Frequently Raised Concerns</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I permanently disable Windows Search (WSearch) for 100% disk usage?</h3><p>Only temporarily while troubleshooting; letting a corrupted &gt;4 GB Windows.db rebuild cleanly fixes thrashing without losing Start menu search.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I permanently disable Windows Search (WSearch) for 100% disk usage?</h3><p>Only temporarily while troubleshooting; letting a corrupted &gt;4 GB Windows.db rebuild fixes thrashing without losing Start menu search.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Is 100% disk usage normal for 60 seconds right after boot on an HDD?</h3><p>Brief startup activity on mechanical HDDs is normal, which startup pruning helps cut down.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why choose native automation over legacy registry tricks on <code>Free Space &lt; 15% &amp; Un-TRIMmed SSD</code>?</h3><p>User apps, Downloads, Documents, Desktop shortcuts, and browser passwords stay strictly protected while <code>/ALL /DRYRUN</code> concentrates purely on verified <code>SSD, NTFS &amp; Boot Speed</code> health.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [D][I][O][Q][U] Disk Relief</code> support Windows 11 24H2/26H2 with backups?</h3><p>Microsoft advises against blanket registry scraping around <code>Free Space &lt; 15% &amp; Un-TRIMmed SSD</code>; <code>Strategy [D][I][O][Q][U] Disk Relief</code> uses native <code>DISM</code>, <code>cleanmgr</code>, PowerShell CIM, and age-safe Temp rules safely instead.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [D][I][O][Q][Y] Disk Relief</code> support Windows 11 24H2/26H2 with backups?</h3><p>Microsoft advises against blanket registry scraping around <code>Free Space &lt; 15% &amp; Un-TRIMmed SSD</code>; <code>Strategy [D][I][O][Q][Y] Disk Relief</code> uses native <code>DISM</code>, <code>cleanmgr</code>, PowerShell CIM, and age-safe Temp rules safely instead.</p></article>
 
 <h2 id="related">Browse Matching Tutorials</h2>
 <div class="related-grid">
@@ -264,7 +282,7 @@
 </div>
 <div class="side-card">
   <h3>WSOC Mapping</h3>
-  <p style="font-size:0.86rem;color:var(--mint);font-family:var(--font-mono);margin:0 0 8px;">Strategy [D][I][O][Q][U] Disk Relief</p>
+  <p style="font-size:0.86rem;color:var(--mint);font-family:var(--font-mono);margin:0 0 8px;">Strategy [D][I][O][Q][Y] Disk Relief</p>
   <p style="font-size:0.84rem;color:var(--text-1);margin:0 0 12px;">Flag: <code>/ALL /DRYRUN</code></p>
   <a class="btn btn-secondary" style="width:100%;" href="../index.html#az-strategies">Explore All 26 Modules</a>
 </div>

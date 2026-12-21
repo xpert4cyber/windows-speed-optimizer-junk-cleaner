@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DISM /CheckHealth vs /ScanHealth vs /RestoreHealth Explained</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -164,7 +182,7 @@
 <h2 id="root-cause">Operational Background</h2>
 <p>Running sfc /scannow while the underlying WinSxS Component Store itself is damaged often reports &#x27;Windows Resource Protection found corrupt files but was unable to fix some of them.&#x27; Running DISM /RestoreHealth FIRST fixes the source WinSxS store so SFC succeeds.</p>
 <p>Before executing <code>/BOOST /REPAIR</code> around <code>Dism /CheckHealth</code>, verify internet access is available if DISM needs clean payload replacements from Windows Update endpoints. Confirm elevated Administrator permissions before scanning protected system paths around <code>Dism /CheckHealth</code>, and review <code>%ProgramData%\WSOC\Logs\</code> telemetry across recurring System Repair &amp; Safety maintenance.</p>
-<p>Balancing cleanup savings near <code>Dism /CheckHealth</code> against preserving <code>Dism /RestoreHealth + sfc /scannow</code> ensures recurring <code>System Repair &amp; Safety</code> hygiene stays fast without causing cold-cache rebuild slowdowns when launching everyday apps or dev workspaces under <code>Strategy [U] + /REPAIR Flag</code>.</p>
+<p>Balancing cleanup savings near <code>Dism /CheckHealth</code> against preserving <code>Dism /RestoreHealth + sfc /scannow</code> ensures recurring <code>System Repair &amp; Safety</code> hygiene stays fast without causing cold-cache rebuild slowdowns when launching everyday apps or dev workspaces under <code>Strategy [W] + /REPAIR Flag</code>.</p>
 <p>Long-term <code>System Repair &amp; Safety</code> reliability stems from consistent monthly hygiene rather than harsh tweaks: letting <code>/BOOST /REPAIR</code> inspect <code>Dism /CheckHealth</code> conservatively prevents recurring clutter while protecting user workspaces.</p>
 
 <h2 id="targets">Safety Boundaries &amp; Targets</h2>
@@ -186,7 +204,7 @@
 <tr>
           <td data-label="System Element"><code>Dism /RestoreHealth + sfc /scannow</code></td>
           <td data-label="Diagnosed Role">Fixes WinSxS then repairs System32</td>
-          <td class="wsoc-col" data-label="Verification Boundary">Runs cleanly with WSOC /REPAIR</td>
+          <td class="wsoc-col" data-label="Verification Boundary">Runs with WSOC /REPAIR</td>
         </tr>
 <tr>
           <td data-label="System Element"><code>chkdsk /scan</code></td>
@@ -206,18 +224,18 @@
   </div>
   <pre>Dism.exe /Online /Cleanup-Image /CheckHealth</pre>
 </div>
-<p>Compare pre-cleanup <code>Backups and Disabled Features</code> metrics on <code>Dism /CheckHealth</code> cleanly against post-<code>/BOOST /REPAIR</code> reports so servicing gains remain verifiable.</p>
+<p>Compare pre-cleanup <code>Backups and Disabled Features</code> metrics on <code>Dism /CheckHealth</code> against post-<code>/BOOST /REPAIR</code> reports so servicing gains remain verifiable.</p>
 
 <div class="warning-box">
   <strong>Risk &amp; Mistake to Avoid</strong>
   <p style="margin:0;color:var(--text-1);">Always fix component store health with DISM /RestoreHealth before running sfc /scannow so SFC pulls uncorrupted source files.</p>
 </div>
 
-<h2 id="wsoc-automation">WSOC Automation: Strategy [U] + /REPAIR Flag</h2>
-<p>Streamline <code>Strategy [U] + /REPAIR Flag</code> safely without resident bloat using <code>/BOOST /REPAIR</code>—verifiable source, zero WMIC dependencies, and read-only <code>/DRYRUN</code> simulation.</p>
+<h2 id="wsoc-automation">WSOC Automation: Strategy [W] + /REPAIR Flag</h2>
+<p>Streamline <code>Strategy [W] + /REPAIR Flag</code> safely without resident bloat using <code>/BOOST /REPAIR</code>—verifiable source, zero WMIC dependencies, and read-only <code>/DRYRUN</code> simulation.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
-    <span>Batch + PowerShell Invocation</span>
+    <span>Windows CMD (use &amp; in PowerShell)</span>
     <button class="code-copy-btn" type="button">Copy</button>
   </div>
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /BOOST /REPAIR</pre>
@@ -225,8 +243,8 @@
 <ol>
   <li>Normal WSOC runs perform fast read-only DISM /CheckHealth (taking ~2 seconds).</li>
 <li>When corruption appears or deep maintenance is needed, run WSOC /ALL /REPAIR.</li>
-<li>Run <code>/BOOST /REPAIR</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
-<li>Use Windows Restart once cleanly if <code>Strategy [U] + /REPAIR Flag</code> reported locked driver handles or queued Servicing operations around <code>System Repair &amp; Safety</code>.</li>
+<li>Run <code>/BOOST /REPAIR</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved.</li>
+<li>Use Windows Restart once if <code>Strategy [W] + /REPAIR Flag</code> reported locked driver handles or queued Servicing operations around <code>System Repair &amp; Safety</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -238,7 +256,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does /CheckHealth require internet access?</h3><p>No—/CheckHealth inspects local component flags; only /RestoreHealth downloads repair files if local store packages are damaged.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I run chkdsk /scan without rebooting?</h3><p>Yes—/scan runs online in Windows 10 and 11 without forcing a boot-time lock screen check.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why choose native automation over legacy registry tricks on <code>Dism /CheckHealth</code>?</h3><p>User apps, Downloads, Documents, Desktop shortcuts, and browser passwords stay strictly protected while <code>/BOOST /REPAIR</code> concentrates purely on verified <code>System Repair &amp; Safety</code> health.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [U] + /REPAIR Flag</code> support Windows 11 24H2/26H2 with backups?</h3><p>Microsoft advises against blanket registry scraping around <code>Dism /CheckHealth</code>; <code>Strategy [U] + /REPAIR Flag</code> uses native <code>DISM</code>, <code>cleanmgr</code>, PowerShell CIM, and age-safe Temp rules safely instead.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [W] + /REPAIR Flag</code> support Windows 11 24H2/26H2 with backups?</h3><p>Microsoft advises against blanket registry scraping around <code>Dism /CheckHealth</code>; <code>Strategy [W] + /REPAIR Flag</code> uses native <code>DISM</code>, <code>cleanmgr</code>, PowerShell CIM, and age-safe Temp rules safely instead.</p></article>
 
 <h2 id="related">Related in System Repair &amp; Safety</h2>
 <div class="related-grid">
@@ -264,7 +282,7 @@
 </div>
 <div class="side-card">
   <h3>WSOC Mapping</h3>
-  <p style="font-size:0.86rem;color:var(--mint);font-family:var(--font-mono);margin:0 0 8px;">Strategy [U] + /REPAIR Flag</p>
+  <p style="font-size:0.86rem;color:var(--mint);font-family:var(--font-mono);margin:0 0 8px;">Strategy [W] + /REPAIR Flag</p>
   <p style="font-size:0.84rem;color:var(--text-1);margin:0 0 12px;">Flag: <code>/BOOST /REPAIR</code></p>
   <a class="btn btn-secondary" style="width:100%;" href="../index.html#az-strategies">Explore All 26 Modules</a>
 </div>

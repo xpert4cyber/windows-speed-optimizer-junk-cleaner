@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean Docker Desktop Disk Image (docker_data.vhdx) Cache Safely</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p>Safe maintenance for Docker Desktop Disk Image (docker_data.vhdx): measure <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code> (often 10 GB – 120 GB virtual disk bloat) and clean disposable buffers cleanly so Run docker system prune then Optimize-VHD or diskpart compact vdisk cleanly—never delete .vhdx directly.</p>
+  <p>Safe maintenance for Docker Desktop Disk Image (docker_data.vhdx): measure <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code> (often 10 GB – 120 GB virtual disk bloat) and clean disposable buffers so Run docker system prune then Optimize-VHD or diskpart compact vdisk—never delete .vhdx directly.</p>
 </div>
 
 <h2 id="root-cause">How Windows Handles This Behavior</h2>
 <p>Users hunting sudden C: capacity losses frequently discover Docker Desktop Disk Image (docker_data.vhdx) holding 10 GB – 120 GB virtual disk bloat inside <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code> long after sessions finish.</p>
-<p>Target global package tarballs or IDE version history around Docker Desktop Disk Image (docker_data.vhdx) rather than deleting active local project checkouts. Before reclaiming that 10 GB – 120 GB virtual disk bloat, verify Run docker system prune then Optimize-VHD or diskpart compact vdisk cleanly—never delete .vhdx directly.</p>
+<p>Target global package tarballs or IDE version history around Docker Desktop Disk Image (docker_data.vhdx) rather than deleting active local project checkouts. Before reclaiming that 10 GB – 120 GB virtual disk bloat, verify Run docker system prune then Optimize-VHD or diskpart compact vdisk—never delete .vhdx directly.</p>
 <p>Developers working offline should verify current dependency mirrors before purging package stores under <code>/CLEAN /DEVCACHE</code>, since subsequent builds re-fetch cleared upstream archives automatically. Confirm elevated Administrator permissions before scanning protected system paths around <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code>, and review <code>%ProgramData%\WSOC\Logs\</code> telemetry across recurring App &amp; Developer Caches maintenance.</p>
 <p>Auditing <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code> alongside <code>Docker Desktop Disk Image (docker_data.vhdx) User Data</code> ahead of Patch Tuesday rollups keeps compact 128 GB and 256 GB NVMe boot drives reliably serviceable without surprise space errors.</p>
 <p>Verification wrap-up for <code>App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</code>: after applying <code>/CLEAN /DEVCACHE</code> and completing any queued Windows Restart, re-checking <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code> confirms durable <code>App &amp; Developer Caches</code> performance without background services remaining loaded.</p>
@@ -182,7 +200,7 @@
       <tr>
           <td data-label="Subsystem Key"><code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code></td>
           <td data-label="Normal vs Stuck State">Consumes ~10 GB – 120 GB virtual disk bloat</td>
-          <td class="wsoc-col" data-label="Safety Requirement">Run docker system prune then Optimize-VHD or diskpart compact vdisk cleanly—never delete .vhdx directly</td>
+          <td class="wsoc-col" data-label="Safety Requirement">Run docker system prune then Optimize-VHD or diskpart compact vdisk—never delete .vhdx directly</td>
         </tr>
 <tr>
           <td data-label="Subsystem Key"><code>Docker Desktop Disk Image (docker_data.vhdx) User Data</code></td>
@@ -192,14 +210,14 @@
 <tr>
           <td data-label="Subsystem Key"><code>WSOC (/CLEAN /DEVCACHE)</code></td>
           <td data-label="Normal vs Stuck State">System-wide cache &amp; Temp companion</td>
-          <td class="wsoc-col" data-label="Safety Requirement">Supports <code>/DRYRUN</code> preview output cleanly beforehand</td>
+          <td class="wsoc-col" data-label="Safety Requirement">Supports <code>/DRYRUN</code> preview output beforehand</td>
         </tr>
     </tbody>
   </table>
 </div>
 
 <h2 id="manual-method">Native PowerShell Verification</h2>
-<p>Audits disk footprint cleanly for <code>$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx</code> in read-only Windows PowerShell.</p>
+<p>Audits disk footprint for <code>$env:LOCALAPPDATA\Docker\wsl\disk\docker_data.vhdx</code> in read-only Windows PowerShell.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Copy-Ready PowerShell Query</span>
@@ -211,23 +229,23 @@
 
 <div class="warning-box">
   <strong>Key Safeguard Note</strong>
-  <p style="margin:0;color:var(--text-1);">Run docker system prune then Optimize-VHD or diskpart compact vdisk cleanly—never delete .vhdx directly.</p>
+  <p style="margin:0;color:var(--text-1);">Run docker system prune then Optimize-VHD or diskpart compact vdisk—never delete .vhdx directly.</p>
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</h2>
 <p>Instead of manual trial and error around <code>App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</code>, launch <code>/CLEAN /DEVCACHE</code> to preview real byte gains under <code>/DRYRUN</code> while keeping user profiles intact.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
-    <span>Batch + PowerShell Invocation</span>
+    <span>Windows CMD (use &amp; in PowerShell)</span>
     <button class="code-copy-btn" type="button">Copy</button>
   </div>
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /CLEAN /DEVCACHE</pre>
 </div>
 <ol>
   <li>Quit Docker Desktop Disk Image (docker_data.vhdx) completely, including hidden notification tray processes.</li>
-<li>Trim disposable target caches for Docker Desktop Disk Image (docker_data.vhdx) and preview Windows bloat cleanly via <code>/CLEAN /DEVCACHE</code>.</li>
+<li>Trim disposable target caches for Docker Desktop Disk Image (docker_data.vhdx) and preview Windows bloat via <code>/CLEAN /DEVCACHE</code>.</li>
 <li>Reopen Docker Desktop Disk Image (docker_data.vhdx) once to regenerate lightweight startup caches on fast storage.</li>
-<li>Use Windows Restart once cleanly if <code>App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</code> reported locked driver handles or queued Servicing operations around <code>App &amp; Developer Caches</code>.</li>
+<li>Use Windows Restart once if <code>App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</code> reported locked driver handles or queued Servicing operations around <code>App &amp; Developer Caches</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -236,8 +254,8 @@
 </div>
 
 <h2 id="faq">Frequently Raised Concerns</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>How much disk space does clearing Docker Desktop Disk Image (docker_data.vhdx) usually save?</h3><p>Expect roughly 10 GB – 120 GB virtual disk bloat recovered cleanly once locked background Docker Desktop Disk Image (docker_data.vhdx) processes close.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>What should NOT be deleted inside Docker Desktop Disk Image (docker_data.vhdx) AppData?</h3><p>Run docker system prune then Optimize-VHD or diskpart compact vdisk cleanly—never delete .vhdx directly.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>How much disk space does clearing Docker Desktop Disk Image (docker_data.vhdx) usually save?</h3><p>Expect roughly 10 GB – 120 GB virtual disk bloat recovered once locked background Docker Desktop Disk Image (docker_data.vhdx) processes close.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>What should NOT be deleted inside Docker Desktop Disk Image (docker_data.vhdx) AppData?</h3><p>Run docker system prune then Optimize-VHD or diskpart compact vdisk—never delete .vhdx directly.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why avoid brute-force wiping root folders for Docker Desktop Disk Image (docker_data.vhdx)?</h3><p>Reserve <code>/DEVCACHE</code> strictly for global pip/npm/NuGet stores; routine browser, Temp, and shader hygiene runs safely under <code>/CLEAN /DRYRUN</code>.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I inspect and revert adjustments tied to <code>App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</code>?</h3><p>Microsoft advises against blanket registry scraping around <code>%LOCALAPPDATA%\Docker\wsl\disk\docker_data.vhdx</code>; <code>App &amp; Cache Hygiene (Docker Desktop Disk Image (docker_data.vhdx))</code> uses native <code>DISM</code>, <code>cleanmgr</code>, PowerShell CIM, and age-safe Temp rules safely instead.</p></article>
 
