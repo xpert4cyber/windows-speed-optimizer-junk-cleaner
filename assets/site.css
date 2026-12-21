@@ -1115,19 +1115,21 @@ footer {
   100% { background-position: 220% center; }
 }
 
-/* Animated Rocket Companion Cursor (Desktop Fine-Pointer Only; keeps native cursor visible) */
+/* Improved Animated Rocket Cursor (Desktop Fine-Pointer Only; hides OS cursor only when active) */
 .rocket-cursor {
   display: none;
   position: fixed;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 2147483647;
   opacity: 0;
   will-change: transform, opacity;
-  transition: opacity 0.16s ease;
+  transform-origin: 2px 2px;
+  transition: opacity 0.14s ease;
+  --rc-thrust: 1;
 }
 .rocket-cursor.is-active { opacity: 1; }
 .rocket-cursor svg {
@@ -1135,38 +1137,112 @@ footer {
   height: 100%;
   display: block;
   overflow: visible;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+  transform-origin: 2px 2px;
+  filter: drop-shadow(0 2px 6px rgba(2, 6, 23, 0.72)) drop-shadow(0 0 9px rgba(56, 189, 248, 0.48));
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), filter 0.14s ease;
+}
+.rocket-cursor.is-hover svg {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 8px rgba(2, 6, 23, 0.8)) drop-shadow(0 0 12px rgba(52, 211, 153, 0.65));
+}
+.rocket-cursor.is-text svg {
+  transform: scale(0.9);
+  filter: drop-shadow(0 1px 5px rgba(2, 6, 23, 0.75)) drop-shadow(0 0 8px rgba(125, 211, 252, 0.55));
+}
+.rocket-cursor.is-boost svg {
+  transform: scale(0.95);
+  filter: drop-shadow(0 2px 8px rgba(2, 6, 23, 0.85)) drop-shadow(0 0 14px rgba(249, 115, 22, 0.72));
+}
+.rocket-cursor .rc-plume-wrap {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  transform: scale(var(--rc-thrust, 1), var(--rc-thrust, 1));
+  transition: transform 0.1s ease-out;
 }
 .rocket-cursor .rc-fire-outer {
+  transform-box: view-box;
   transform-origin: 24px 24px;
-  animation: cursorFlameOuter 0.22s ease-in-out infinite alternate;
+  animation: cursorFlameOuter 0.2s ease-in-out infinite alternate;
+}
+.rocket-cursor .rc-fire-mid {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  animation: cursorFlameMid 0.15s ease-in-out infinite alternate;
 }
 .rocket-cursor .rc-fire-core {
+  transform-box: view-box;
   transform-origin: 24px 24px;
-  animation: cursorFlameCore 0.16s ease-in-out infinite alternate;
+  animation: cursorFlameCore 0.12s ease-in-out infinite alternate;
+}
+.rocket-cursor .rc-spark {
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 28px 28px;
+  animation: cursorSparkDrift 0.55s ease-out infinite;
+}
+.rocket-cursor .rc-spark-2 {
+  animation-delay: 0.24s;
+  animation-duration: 0.48s;
 }
 .rocket-cursor.is-hover .rc-fire-outer,
 .rocket-cursor.is-boost .rc-fire-outer {
-  animation-duration: 0.12s;
-  filter: drop-shadow(0 0 8px #f97316);
+  animation-duration: 0.1s;
+  filter: drop-shadow(0 0 7px rgba(249, 115, 22, 0.85));
+}
+.rocket-cursor.is-boost .rc-plume-wrap {
+  transform: scale(1.42, 1.48);
 }
 .rocket-cursor .rc-tip-halo {
+  transform-box: view-box;
+  transform-origin: 2px 2px;
   opacity: 0;
-  transition: opacity 0.18s ease;
+  transform: scale(0.7);
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .rocket-cursor.is-hover .rc-tip-halo {
-  opacity: 0.9;
+  opacity: 0.95;
+  transform: scale(1);
+}
+.rocket-cursor .rc-tip-dot {
+  filter: drop-shadow(0 0 4px #ffffff);
+}
+.rocket-cursor .rc-click-ring {
+  transform-box: view-box;
+  transform-origin: 2px 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.rocket-cursor.is-pulse .rc-click-ring {
+  animation: cursorClickPulse 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 @keyframes cursorFlameOuter {
-  0% { transform: scale(0.92, 0.9); opacity: 0.86; }
-  100% { transform: scale(1.18, 1.22); opacity: 1; }
+  0% { transform: scale(0.92, 0.92); opacity: 0.84; }
+  100% { transform: scale(1.22, 1.24); opacity: 1; }
+}
+@keyframes cursorFlameMid {
+  0% { transform: scale(0.9, 0.9); opacity: 0.88; }
+  100% { transform: scale(1.18, 1.2); opacity: 1; }
 }
 @keyframes cursorFlameCore {
-  0% { transform: scale(0.88, 0.88); opacity: 0.9; }
-  100% { transform: scale(1.14, 1.18); opacity: 1; }
+  0% { transform: scale(0.86, 0.86); opacity: 0.92; }
+  100% { transform: scale(1.12, 1.14); opacity: 1; }
 }
-@media (hover: hover) and (pointer: fine) {
+@keyframes cursorSparkDrift {
+  0% { transform: translate(0px, 0px) scale(1); opacity: 0.95; }
+  100% { transform: translate(14px, 14px) scale(0.15); opacity: 0; }
+}
+@keyframes cursorClickPulse {
+  0% { transform: scale(0.35); opacity: 0.95; stroke-width: 2.2px; }
+  100% { transform: scale(2.4); opacity: 0; stroke-width: 0.5px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .rocket-cursor { display: block; }
+  html.rocket-cursor-ready,
+  html.rocket-cursor-ready *,
+  html.rocket-cursor-ready *::before,
+  html.rocket-cursor-ready *::after {
+    cursor: none !important;
+  }
 }
 
 /* Animated Rocket Go-To-Top Button */

@@ -9,6 +9,7 @@
 [![Safety](https://img.shields.io/badge/Safety-Dry--Run%20%26%20Full%20Revert-38BDF8?style=for-the-badge)](#safety-dry-run--rollback-architecture)
 [![Engine](https://img.shields.io/badge/Built%20With-Batch%20%2B%20PowerShell-1E293B?style=for-the-badge&logo=powershell&logoColor=38BDF8)](#quick-start)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Third--Party%20Tools-0F172A?style=for-the-badge)](#why-wsoc-vs-generic-batch-cleaners)
+[![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
 
 <p>
   <a href="https://www.wsoctool.com/"><strong>Live Website</strong></a> &bull;
@@ -227,3 +228,5 @@ Get-FileHash ".\WSOC - Windows Speed Optimizer & Junk Cleaner.bat" -Algorithm SH
 - [assets/wsoc-download-cta.svg](./assets/wsoc-download-cta.svg) — Animated big download & website CTA button
 - [assets/wsoc-architecture.svg](./assets/wsoc-architecture.svg) — Animated 4-stage pipeline diagram
 - [assets/wsoc-terminal-demo.svg](./assets/wsoc-terminal-demo.svg) — Animated Windows Terminal preview
+- [LICENSE](./LICENSE) — MIT License (Copyright (c) 2026 Xpert4Cyber)
+- [SHA256SUMS.txt](./SHA256SUMS.txt) — SHA-256 verification checksums for the standalone script and release ZIP archive
