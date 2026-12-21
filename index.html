@@ -8,23 +8,23 @@
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zsk1x3wc1h");
-</script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4QF39XH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta name="yandex-verification" content="d883f250057854e4" />
   <meta name="msvalidate.01" content="E39E13B6B0AD0D65862EA58093B3AB7E" />
   <meta name="google-site-verification" content="7R8269FeyDB0JSJkYgfR-s0hAui9sf_Dx0bivMBamRE" />
-  <meta name="msvalidate.01" content="E39E13B6B0AD0D65862EA58093B3AB7E" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WSOC v2.0: Windows 11/10 Speed Optimizer &amp; A-Z Junk Cleaner</title>
   <meta name="description" content="Free, reversible Windows 11 &amp; 10 speed optimizer &amp; A-Z junk cleaner (.bat). Cleans system/browser caches &amp; tunes SSD TRIM, NTFS, DNS &amp; startup." />
   <meta name="keywords" content="Windows speed optimizer, Windows 11 optimizer, Windows 10 speed booster, Windows junk cleaner, batch script optimizer, free CCleaner alternative, BleachBit Windows alternative, PC cleaner open source, SSD TRIM optimizer, DISM WinSxS cleanup, Windows 11 24H2 optimizer, WSOC" />
-  <meta name="author" content="xpert4cyber" />
+  <meta name="author" content="Xpert4Cyber" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#070d1a" />
   <link rel="canonical" href="https://www.wsoctool.com/" />
@@ -121,7 +121,7 @@
         ],
         "author": {
           "@type": "Person",
-          "name": "xpert4cyber",
+          "name": "Xpert4Cyber",
           "url": "https://github.com/xpert4cyber"
         }
       },
@@ -157,6 +157,9 @@
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -710,13 +713,13 @@
           <div class="verify-row">
             <div>
               <span class="verify-label">Standalone Script (<code>WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat</code>)</span>
-              <div class="hash-code" id="shaHash">B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36</div>
+              <div class="hash-code" id="shaHash">111DD1CA483BC36824010DCD27E837C9D888A7A98A94C57FD7F1272A8691EE4F</div>
             </div>
             <button class="btn btn-secondary" id="copyShaBtn" type="button">Copy .BAT SHA-256</button>
           </div>
           <div class="verify-row">
             <div>
-              <span class="verify-label">Release Archive (<code>WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip</code>)</span>
+              <span class="verify-label">Published Release Archive (<code>WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip</code> &mdash; verify latest on GitHub Releases)</span>
               <div class="hash-code is-zip" id="shaZipHash">8BE3616E391A6949DE6E4BD52D08FDECC9CCEA816DB59926AF14E4E169CF709E</div>
             </div>
             <button class="btn btn-secondary" id="copyZipShaBtn" type="button">Copy .ZIP SHA-256</button>
@@ -840,18 +843,18 @@
 
         <div class="cli-box">
           <div class="cli-toggles" role="group" aria-label="Command mode selector">
-            <button class="cli-chip active" type="button" data-action="/ALL">/ALL (Full A–Z)</button>
-            <button class="cli-chip" type="button" data-action="/CLEAN">/CLEAN (A–M + R/Z)</button>
-            <button class="cli-chip" type="button" data-action="/BOOST">/BOOST (N–Z)</button>
-            <button class="cli-chip" type="button" data-action="/REPAIR">/REPAIR (DISM+SFC)</button>
-            <button class="cli-chip" type="button" data-action="/DIAG">/DIAG (Read-Only)</button>
-            <button class="cli-chip" type="button" data-action="/RESTORE">/RESTORE (Undo)</button>
+            <button class="cli-chip active" type="button" data-action="/ALL" aria-pressed="true">/ALL (Full A–Z)</button>
+            <button class="cli-chip" type="button" data-action="/CLEAN" aria-pressed="false">/CLEAN (A–M + R/Z)</button>
+            <button class="cli-chip" type="button" data-action="/BOOST" aria-pressed="false">/BOOST (N–Z)</button>
+            <button class="cli-chip" type="button" data-action="/REPAIR" aria-pressed="false">/REPAIR (DISM+SFC)</button>
+            <button class="cli-chip" type="button" data-action="/DIAG" aria-pressed="false">/DIAG (Read-Only)</button>
+            <button class="cli-chip" type="button" data-action="/RESTORE" aria-pressed="false">/RESTORE (Undo)</button>
           </div>
           <div class="cli-toggles" role="group" aria-label="Optional modifiers">
-            <button class="cli-chip active" type="button" data-mod="/DRYRUN">+ /DRYRUN (Safe Preview)</button>
-            <button class="cli-chip" type="button" data-mod="/SILENT">+ /SILENT (No Prompts)</button>
-            <button class="cli-chip" type="button" data-mod="/DEVCACHE">+ /DEVCACHE (pip/npm/NuGet)</button>
-            <button class="cli-chip" type="button" data-mod="/HIBEROFF">+ /HIBEROFF (Desktop)</button>
+            <button class="cli-chip active" type="button" data-mod="/DRYRUN" aria-pressed="true">+ /DRYRUN (Safe Preview)</button>
+            <button class="cli-chip" type="button" data-mod="/SILENT" aria-pressed="false">+ /SILENT (No Prompts)</button>
+            <button class="cli-chip" type="button" data-mod="/DEVCACHE" aria-pressed="false">+ /DEVCACHE (pip/npm/NuGet)</button>
+            <button class="cli-chip" type="button" data-mod="/HIBEROFF" aria-pressed="false">+ /HIBEROFF (Desktop)</button>
           </div>
 
           <div class="cli-output-row">
@@ -966,6 +969,7 @@
               </tr>
             </tbody>
           </table>
+        </div>
         <div class="related-grid" style="margin-top:24px;">
           <a class="related-link-card" href="alternatives/ccleaner-alternative.html"><span>Deep Comparison</span>Best Free CCleaner Alternative (WSOC vs CCleaner) &rarr;</a>
           <a class="related-link-card" href="alternatives/bleachbit-vs-wsoc.html"><span>Open-Source Matchup</span>BleachBit vs WSOC: Which Cleaner Is Safer for Win 11? &rarr;</a>
@@ -1123,7 +1127,7 @@
 
           <article class="faq-card">
             <h3>How can I undo WSOC optimizations if I want defaults back?</h3>
-            <p>Before applying registry, power plan, or <code>fsutil</code> tweaks, WSOC writes an exact snapshot to <code>%ProgramData%\WSOC\Backups\</code> and prompts to create a Windows System Restore Point. Run with <code>/RESTORE</code> or choose menu option <code>[9]</code> anytime to revert changes.</p>
+            <p>Before applying registry, power plan, or NTFS <code>fsutil</code> tweaks (<code>MemoryUsage</code>, <code>DisableLastAccess</code>, <code>Disable8dot3</code>), WSOC writes an exact snapshot to <code>%ProgramData%\WSOC\Backups\</code> and prompts to create a Windows System Restore Point. Run with <code>/RESTORE</code> (or <code>/RESTORE /DRYRUN</code> to preview) or choose menu option <code>[9]</code> anytime to revert those backed-up settings. (Changes to <code>hiberfil.sys</code>, <code>DisableDeleteNotify</code>, <code>useplatformclock</code>, and <code>RetailDemo</code> are logged for manual or Restore Point reversal.)</p>
           </article>
         </div>
       </div>
@@ -1219,7 +1223,7 @@
                 </svg>
                 <div>
                   <p class="contact-beacon-title">FormSubmit Direct Relay</p>
-                  <p class="contact-beacon-sub">Encrypted POST forwarding directly to Xpert4Cyber inbox</p>
+                  <p class="contact-beacon-sub">HTTPS POST forwarding via FormSubmit third-party relay to Xpert4Cyber inbox</p>
                 </div>
               </div>
 

@@ -129,32 +129,71 @@
       cliPreview.textContent = '"WSOC - Windows Speed Optimizer & Junk Cleaner.bat" ' + selectedAction + (mods.length ? ' ' + mods.join(' ') : '');
     }
     actionBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
       btn.addEventListener('click', function () {
-        actionBtns.forEach(function (b) { b.classList.remove('active'); });
+        actionBtns.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         selectedAction = btn.getAttribute('data-action');
         updateCli();
       });
     });
     modBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
       btn.addEventListener('click', function () {
-        btn.classList.toggle('active');
+        var on = btn.classList.toggle('active');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
         updateCli();
       });
     });
+  }
+
+  function copyTextSafe(txt, onDone, onFail) {
+    if (!txt) {
+      if (onFail) onFail();
+      return;
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { onDone(); } else if (onFail) { onFail(); }
+      } catch (err) {
+        if (onFail) onFail();
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(onDone, fallback);
+    } else {
+      fallback();
+    }
   }
 
   function wireCopy(btnId, getText, defaultLabel) {
     var b = document.getElementById(btnId);
     if (!b) return;
     b.addEventListener('click', function () {
-      var txt = getText();
-      if (txt && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () {
+      copyTextSafe(
+        getText(),
+        function () {
           b.textContent = 'Copied!';
           setTimeout(function () { b.textContent = defaultLabel; }, 1600);
-        });
-      }
+        },
+        function () {
+          b.textContent = 'Copy Failed';
+          setTimeout(function () { b.textContent = defaultLabel; }, 1800);
+        }
+      );
     });
   }
 
@@ -167,13 +206,19 @@
     btn.addEventListener('click', function () {
       var wrap = btn.closest('.code-block-wrap');
       var pre = wrap ? wrap.querySelector('pre') : null;
-      if (pre && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pre.textContent).then(function () {
-          var prev = btn.textContent;
+      if (!pre) return;
+      var prev = btn.textContent;
+      copyTextSafe(
+        pre.textContent,
+        function () {
           btn.textContent = 'Copied!';
           setTimeout(function () { btn.textContent = prev; }, 1600);
-        });
-      }
+        },
+        function () {
+          btn.textContent = 'Copy Failed';
+          setTimeout(function () { btn.textContent = prev; }, 1800);
+        }
+      );
     });
   });
 
@@ -347,9 +392,8 @@
     var cx = -100, cy = -100, rafId = 0;
     function renderCursor() {
       rafId = 0;
-      rocketCursor.style.transform = 'translate3d(' + (cx - 4) + 'px,' + (cy - 4) + 'px,0)';
+      rocketCursor.style.transform = 'translate3d(' + (cx + 14) + 'px,' + (cy + 14) + 'px,0)';
     }
-    document.body.classList.add('has-rocket-cursor');
     document.addEventListener('mousemove', function (e) {
       cx = e.clientX;
       cy = e.clientY;

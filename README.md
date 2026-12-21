@@ -149,11 +149,11 @@ Many "Windows Speed Booster" scripts copy outdated myths that slow down Windows 
 | `/ALL` or `--all` | Run complete safe A–Z Junk Cleaner & Speed Optimizer |
 | `/CLEAN` | Run A–M Junk Cleaner + `R` (Recycle Bin) + `Z` (Stale Prefetch & Summary) |
 | `/BOOST` | Run N–Z Speed Optimizer & System Tuning |
-| `/REPAIR` | Run Deep Repair (`DISM /RestoreHealth`, `sfc /scannow`, `chkdsk /scan`, optional Winsock/IP reset) |
+| `/REPAIR` | Run Deep Repair standalone or after `/ALL`, `/CLEAN`, or `/BOOST` (`DISM /RestoreHealth`, `sfc /scannow`, `chkdsk /scan`, optional Winsock/IP reset) |
 | `/DIAG` | Run read-only Diagnostics (`H`, `I`, `S`, `Y`) |
 | `/MODULE:A,B,N` | Run only the specified A–Z modules (also accepts `/ONLY:A,B,N`) |
 | `/RESTORE` | Revert registry, power plan, and `fsutil` tweaks from the latest WSOC backup |
-| `/DRYRUN` | Preview every cleanup path, estimated MB, and registry change with zero modifications |
+| `/DRYRUN` | Preview every cleanup path, estimated MB, registry change, or `/RESTORE` rollback with zero modifications |
 | `/SILENT` or `/YES` | Unattended mode (skips prompts/pauses; preserves safe defaults) |
 | `/HIBEROFF` | Allow disabling hibernation on Desktops during `/SILENT` mode |
 | `/DEVCACHE` | Include `pip`, `NuGet`, and `npm` package caches in module `[L]` |
@@ -180,6 +180,7 @@ Many "Windows Speed Booster" scripts copy outdated myths that slow down Windows 
   - `Backups\Backup_<timestamp>\reg_backup.csv` — Exact pre-edit existence, value type, and data for every modified registry entry
   - `Backups\Backup_<timestamp>\system_state.json` — Original active Power Plan GUID and `fsutil` settings (`MemoryUsage`, `DisableLastAccess`, `Disable8dot3`)
 - **System Restore Point:** Prompts (or creates automatically in `/SILENT` optimization flows) via `Checkpoint-Computer` when System Restore is available.
+- **Rollback Scope:** `/RESTORE` reverts the backed-up registry entries, original active Power Plan GUID, and the three `fsutil` settings (`MemoryUsage`, `DisableLastAccess`, `Disable8dot3`). Changes to `hiberfil.sys`, `DisableDeleteNotify`, `useplatformclock`, and `RetailDemo` are logged for manual or System Restore Point reversal.
 - **Built-in Protections:** Never touches `Downloads`, browser passwords/cookies, Windows Defender, Firewall, `WinSxS` files directly, or active `Prefetch` files.
 
 ---
@@ -213,7 +214,7 @@ Get-FileHash ".\WSOC - Windows Speed Optimizer & Junk Cleaner.bat" -Algorithm SH
 
 - **Standalone Script (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`):**
   ```text
-  B019BD6AE22C3F0E245F413D3FD8E1A59524D97BDB93F05A22582C82FB115E36
+  111DD1CA483BC36824010DCD27E837C9D888A7A98A94C57FD7F1272A8691EE4F
   ```
 - **Release ZIP Archive (`WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip`):** Verify against `SHA256SUMS.txt` attached on the [v2.0.0 GitHub Release](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest) or on the [Official Website](https://www.wsoctool.com/#features).
 

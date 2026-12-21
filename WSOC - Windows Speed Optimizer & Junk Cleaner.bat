@@ -14,6 +14,8 @@ set "WSOC_DIR=%~dp0"
 set "WSOC_RAW_ARGS=%*"
 
 set "WSOC_ACTION="
+set "WSOC_DO_REPAIR=0"
+set "WSOC_RP_OFFERED=0"
 set "WSOC_DRYRUN=0"
 set "WSOC_SILENT=0"
 set "WSOC_HIBEROFF=0"
@@ -33,7 +35,7 @@ if /I "%ARG%"=="/ALL" set "WSOC_ACTION=ALL" & shift & goto :ParseArgs
 if /I "%ARG%"=="--all" set "WSOC_ACTION=ALL" & shift & goto :ParseArgs
 if /I "%ARG%"=="/CLEAN" set "WSOC_ACTION=CLEAN" & shift & goto :ParseArgs
 if /I "%ARG%"=="/BOOST" set "WSOC_ACTION=BOOST" & shift & goto :ParseArgs
-if /I "%ARG%"=="/REPAIR" set "WSOC_ACTION=REPAIR" & shift & goto :ParseArgs
+if /I "%ARG%"=="/REPAIR" set "WSOC_DO_REPAIR=1" & shift & goto :ParseArgs
 if /I "%ARG%"=="/DIAG" set "WSOC_ACTION=DIAG" & shift & goto :ParseArgs
 if /I "%ARG%"=="/RESTORE" set "WSOC_ACTION=RESTORE" & shift & goto :ParseArgs
 if /I "%ARG%"=="/DRYRUN" set "WSOC_DRYRUN=1" & shift & goto :ParseArgs
@@ -70,6 +72,7 @@ shift
 goto :ConsumeModuleList
 
 :AfterParseArgs
+if "%WSOC_DO_REPAIR%"=="1" if not defined WSOC_ACTION set "WSOC_ACTION=REPAIR"
 if "%WSOC_DRYRUN%"=="1" if not defined WSOC_ACTION set "WSOC_ACTION=ALL"
 
 :: Check Administrator privileges (fltmc first, fallback net session)
@@ -120,7 +123,7 @@ echo Actions:
 echo   /ALL             Run complete safe A-Z Junk Cleaner ^& Speed Optimizer
 echo   /CLEAN           Run A-M Junk Cleaner + R (Recycle Bin) + Z (Summary)
 echo   /BOOST           Run N-Z Speed Optimizer ^& System Tuning
-echo   /REPAIR          Run Deep Repair (DISM RestoreHealth, SFC, Net Reset)
+echo   /REPAIR          Run Deep Repair standalone or after /ALL, /CLEAN, or /BOOST
 echo   /DIAG            Run read-only System, Storage ^& Cache Diagnostics
 echo   /MODULE:A,B,N    Run specific A-Z modules only (comma-separated letters)
 echo   /RESTORE         Restore previous registry/power/fsutil backup
@@ -315,6 +318,7 @@ call :MeasureSpace "BEFORE"
 if "%WSOC_DRYRUN%"=="0" call :OfferRestorePoint
 if "%WSOC_DRYRUN%"=="0" call :InitRunBackup
 for %%L in (A B C D E F G H I J K L M N O P Q R S T U V W X Y Z) do call :Mod_%%L
+if "%WSOC_DO_REPAIR%"=="1" call :RunDeepRepair
 call :ShowFinalSummary "FULL A-Z OPTIMIZATION"
 exit /b 0
 
@@ -322,6 +326,7 @@ exit /b 0
 call :Log ">>> Starting A-M Junk Cleaner (+ R Recycle Bin & Z Prefetch/Summary) (DryRun=%WSOC_DRYRUN%)..."
 call :MeasureSpace "BEFORE"
 for %%L in (A B C D E F G H I J K L M R Z) do call :Mod_%%L
+if "%WSOC_DO_REPAIR%"=="1" call :RunDeepRepair
 call :ShowFinalSummary "A-M JUNK CLEANER"
 exit /b 0
 
@@ -331,6 +336,7 @@ call :MeasureSpace "BEFORE"
 if "%WSOC_DRYRUN%"=="0" call :OfferRestorePoint
 if "%WSOC_DRYRUN%"=="0" call :InitRunBackup
 for %%L in (N O P Q R S T U V W X Y Z) do call :Mod_%%L
+if "%WSOC_DO_REPAIR%"=="1" call :RunDeepRepair
 call :ShowFinalSummary "N-Z SPEED OPTIMIZER"
 exit /b 0
 
@@ -344,6 +350,7 @@ if exist "%WSOC_TMP_OUT%" (
     for /f "usebackq delims=" %%U in ("%WSOC_TMP_OUT%") do call :RunSingleLetter "%%U"
     del /f /q "%WSOC_TMP_OUT%" >nul 2>&1
 )
+if "%WSOC_DO_REPAIR%"=="1" call :RunDeepRepair
 call :ShowFinalSummary "SELECTIVE MODULES (%REQ_LIST%)"
 exit /b 0
 
@@ -417,7 +424,7 @@ exit /b 0
 
 :Mod_B
 call :Section "B" "Browser Disposable Caches (Preserves Cookies, Passwords & History)"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$dry=($env:WSOC_DRYRUN -eq '1'); $out=@(); $procs=@('msedge','chrome','brave','vivaldi','opera','firefox'); $run=Get-Process -Name $procs -EA SilentlyContinue | Select-Object -ExpandProperty ProcessName -Unique; if($run){$out+='[INFO] Running browsers ('+($run -join ', ')+') - locked cache files will be skipped.'}; $targets=[System.Collections.Generic.List[hashtable]]::new(); $chrom=@(@{N='Edge';P=(Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\User Data')},@{N='Chrome';P=(Join-Path $env:LOCALAPPDATA 'Google\Chrome\User Data')},@{N='Brave';P=(Join-Path $env:LOCALAPPDATA 'BraveSoftware\Brave-Browser\User Data')},@{N='Vivaldi';P=(Join-Path $env:LOCALAPPDATA 'Vivaldi\User Data')}); $subs=@('Cache','Cache\Cache_Data','Code Cache','GPUCache','GrShaderCache','DawnGraphiteCache','DawnWebGPUCache','Crashpad\reports'); foreach($r in $chrom){if(Test-Path -LiteralPath $r.P){$profs=Get-ChildItem -LiteralPath $r.P -Directory -EA SilentlyContinue | Where-Object {$_.Name -eq 'Default' -or $_.Name -like 'Profile *' -or $_.Name -eq 'Guest Profile'}; foreach($pf in $profs){foreach($s in $subs){$p=Join-Path $pf.FullName $s; if(Test-Path -LiteralPath $p){$targets.Add(@{L=($r.N+' ['+$pf.Name+'] '+$s);P=$p})}}}}}; $op=@(@{N='Opera';P=(Join-Path $env:LOCALAPPDATA 'Opera Software\Opera Stable')},@{N='OperaGX';P=(Join-Path $env:LOCALAPPDATA 'Opera Software\Opera GX Stable')},@{N='OperaRoam';P=(Join-Path $env:APPDATA 'Opera Software\Opera Stable')}); foreach($o in $op){if(Test-Path -LiteralPath $o.P){foreach($s in @('Cache','Cache\Cache_Data','Code Cache','GPUCache')){$p=Join-Path $o.P $s; if(Test-Path -LiteralPath $p){$targets.Add(@{L=($o.N+' '+$s);P=$p})}}}}; $ff=Join-Path $env:LOCALAPPDATA 'Mozilla\Firefox\Profiles'; if(Test-Path -LiteralPath $ff){foreach($pf in (Get-ChildItem -LiteralPath $ff -Directory -EA SilentlyContinue)){foreach($s in @('cache2','startupCache','jumpListCache')){$p=Join-Path $pf.FullName $s; if(Test-Path -LiteralPath $p){$targets.Add(@{L=('Firefox ['+$pf.Name+'] '+$s);P=$p})}}}}; if($targets.Count -eq 0){$out+='[SKIP] No supported browser cache directories found.'} else { $tot=[long]0; foreach($t in $targets){$freed=[long]0; $cnt=0; $skip=0; $stk=[System.Collections.Generic.Stack[string]]::new(); $stk.Push($t.P); $dirs=[System.Collections.Generic.List[string]]::new(); while($stk.Count -gt 0){$cur=$stk.Pop(); try{$di=[IO.DirectoryInfo]::new($cur); if(($di.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){continue}; foreach($f in $di.EnumerateFiles()){if(($f.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){continue}; $ln=$f.Length; if($dry){$freed+=$ln; $cnt++}else{try{$f.Delete(); $freed+=$ln; $cnt++}catch{$skip++}}}; foreach($d in $di.EnumerateDirectories()){if(($d.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0){$stk.Push($d.FullName); $dirs.Add($d.FullName)}}}catch{$skip++}}; if(-not $dry){for($i=$dirs.Count-1; $i -ge 0; $i--){try{if([IO.Directory]::GetFileSystemEntries($dirs[$i]).Length -eq 0){[IO.Directory]::Delete($dirs[$i],$false)}}catch{}}}; $tot+=$freed; $mb=[math]::Round($freed/1MB,2); if($cnt -gt 0 -or $skip -gt 0){$tag=if($dry){'[DRY-RUN]'}else{'[OK]'}; $out+=('{0} {1}: {2:N2} MB ({3} files, {4} skipped)' -f $tag,$t.L,$mb,$cnt,$skip)}}; if($env:WSOC_STATS_FILE -and (Test-Path -LiteralPath $env:WSOC_STATS_FILE)){[long]$pv=0; [void][long]::TryParse((Get-Content -LiteralPath $env:WSOC_STATS_FILE -Raw -EA SilentlyContinue),[ref]$pv); [IO.File]::WriteAllText($env:WSOC_STATS_FILE,($pv+$tot).ToString())} }; $out | Set-Content -LiteralPath $env:WSOC_TMP_OUT -Encoding ASCII" >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$dry=($env:WSOC_DRYRUN -eq '1'); $out=@(); $procs=@('msedge','chrome','brave','vivaldi','opera','firefox'); $run=Get-Process -Name $procs -EA SilentlyContinue | Select-Object -ExpandProperty ProcessName -Unique; if($run){$out+='[INFO] Running browsers ('+($run -join ', ')+') - locked cache files will be skipped.'}; $targets=[System.Collections.Generic.List[hashtable]]::new(); $chrom=@(@{N='Edge';P=(Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\User Data')},@{N='Chrome';P=(Join-Path $env:LOCALAPPDATA 'Google\Chrome\User Data')},@{N='Brave';P=(Join-Path $env:LOCALAPPDATA 'BraveSoftware\Brave-Browser\User Data')},@{N='Vivaldi';P=(Join-Path $env:LOCALAPPDATA 'Vivaldi\User Data')}); $subs=@('Cache','Code Cache','GPUCache','GrShaderCache','DawnGraphiteCache','DawnWebGPUCache','Crashpad\reports'); foreach($r in $chrom){if(Test-Path -LiteralPath $r.P){$profs=Get-ChildItem -LiteralPath $r.P -Directory -EA SilentlyContinue | Where-Object {$_.Name -eq 'Default' -or $_.Name -like 'Profile *' -or $_.Name -eq 'Guest Profile'}; foreach($pf in $profs){foreach($s in $subs){$p=Join-Path $pf.FullName $s; if(Test-Path -LiteralPath $p){$targets.Add(@{L=($r.N+' ['+$pf.Name+'] '+$s);P=$p})}}}}}; $op=@(@{N='Opera';P=(Join-Path $env:LOCALAPPDATA 'Opera Software\Opera Stable')},@{N='OperaGX';P=(Join-Path $env:LOCALAPPDATA 'Opera Software\Opera GX Stable')},@{N='OperaRoam';P=(Join-Path $env:APPDATA 'Opera Software\Opera Stable')}); foreach($o in $op){if(Test-Path -LiteralPath $o.P){foreach($s in @('Cache','Code Cache','GPUCache')){$p=Join-Path $o.P $s; if(Test-Path -LiteralPath $p){$targets.Add(@{L=($o.N+' '+$s);P=$p})}}}}; $ff=Join-Path $env:LOCALAPPDATA 'Mozilla\Firefox\Profiles'; if(Test-Path -LiteralPath $ff){foreach($pf in (Get-ChildItem -LiteralPath $ff -Directory -EA SilentlyContinue)){foreach($s in @('cache2','startupCache','jumpListCache')){$p=Join-Path $pf.FullName $s; if(Test-Path -LiteralPath $p){$targets.Add(@{L=('Firefox ['+$pf.Name+'] '+$s);P=$p})}}}}; if($targets.Count -eq 0){$out+='[SKIP] No supported browser cache directories found.'} else { $tot=[long]0; foreach($t in $targets){$freed=[long]0; $cnt=0; $skip=0; $stk=[System.Collections.Generic.Stack[string]]::new(); $stk.Push($t.P); $dirs=[System.Collections.Generic.List[string]]::new(); while($stk.Count -gt 0){$cur=$stk.Pop(); try{$di=[IO.DirectoryInfo]::new($cur); if(($di.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){continue}; foreach($f in $di.EnumerateFiles()){if(($f.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){continue}; $ln=$f.Length; if($dry){$freed+=$ln; $cnt++}else{try{$f.Delete(); $freed+=$ln; $cnt++}catch{$skip++}}}; foreach($d in $di.EnumerateDirectories()){if(($d.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0){$stk.Push($d.FullName); $dirs.Add($d.FullName)}}}catch{$skip++}}; if(-not $dry){for($i=$dirs.Count-1; $i -ge 0; $i--){try{if([IO.Directory]::GetFileSystemEntries($dirs[$i]).Length -eq 0){[IO.Directory]::Delete($dirs[$i],$false)}}catch{}}}; $tot+=$freed; $mb=[math]::Round($freed/1MB,2); if($cnt -gt 0 -or $skip -gt 0){$tag=if($dry){'[DRY-RUN]'}else{'[OK]'}; $out+=('{0} {1}: {2:N2} MB ({3} files, {4} skipped)' -f $tag,$t.L,$mb,$cnt,$skip)}}; if($env:WSOC_STATS_FILE -and (Test-Path -LiteralPath $env:WSOC_STATS_FILE)){[long]$pv=0; [void][long]::TryParse((Get-Content -LiteralPath $env:WSOC_STATS_FILE -Raw -EA SilentlyContinue),[ref]$pv); [IO.File]::WriteAllText($env:WSOC_STATS_FILE,($pv+$tot).ToString())} }; $out | Set-Content -LiteralPath $env:WSOC_TMP_OUT -Encoding ASCII" >nul 2>&1
 call :FlushTmpLog
 exit /b 0
 
@@ -750,7 +757,7 @@ exit /b 0
 
 :Mod_Y
 call :Section "Y" "Your Storage Health, Low-Space Alert (<15 pct) & Disk Diagnostics"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$pc=[char]37; $out=@(); foreach($d in ([IO.DriveInfo]::GetDrives() | Where-Object {$_.DriveType -eq 'Fixed' -and $_.IsReady})){$totGB=[math]::Round($d.TotalSize/1GB,1); $freeGB=[math]::Round($d.AvailableFreeSpace/1GB,1); $pct=if($d.TotalSize -gt 0){[math]::Round(($d.AvailableFreeSpace/$d.TotalSize)*100,1)}else{0}; $tag=if($pct -lt 15){'[WARN LOW SPACE]'}else{'[OK]'}; $out+=('{0} Drive {1} ({2}): {3} GB free of {4} GB ({5}{6} free)' -f $tag,$d.Name.TrimEnd('\'),$d.DriveFormat,$freeGB,$totGB,$pct,$pc); if($pct -lt 15){$out+=('      Tip: Keep >=15'+$pc+' free on SSDs to prevent write slowdown and GC wear!')}}; try{$disks=Get-PhysicalDisk -EA Stop; foreach($pd in $disks){$out+=('[DISK] '+$pd.FriendlyName+' | Media='+$pd.MediaType+' | Health='+$pd.HealthStatus+' | Status='+$pd.OperationalStatus)}}catch{$out+='[INFO] PhysicalDisk WMI query skipped (restricted/unavailable).'}; $out | Set-Content -LiteralPath $env:WSOC_TMP_OUT -Encoding ASCII" >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$pc=[char]37; $out=@(); foreach($d in ([IO.DriveInfo]::GetDrives() | Where-Object {$_.DriveType -eq 'Fixed' -and $_.IsReady})){$totGB=[math]::Round($d.TotalSize/1GB,1); $freeGB=[math]::Round($d.AvailableFreeSpace/1GB,1); $pct=if($d.TotalSize -gt 0){[math]::Round(($d.AvailableFreeSpace/$d.TotalSize)*100,1)}else{0}; $tag=if($pct -lt 15){'[WARN LOW SPACE]'}else{'[OK]'}; $out+=('{0} Drive {1} ({2}): {3} GB free of {4} GB ({5}{6} free)' -f $tag,$d.Name.TrimEnd('\'),$d.DriveFormat,$freeGB,$totGB,$pct,$pc); if($pct -lt 15){$out+=('      Tip: Keep >=15'+$pc+' free on SSDs to prevent write slowdown and GC wear!')}}; try{$disks=Get-PhysicalDisk -EA Stop; foreach($pd in $disks){$out+=('[DISK] '+$pd.FriendlyName+' | Media='+$pd.MediaType+' | Health='+$pd.HealthStatus+' | Status='+$pd.OperationalStatus)}}catch{$out+='[INFO] PhysicalDisk CIM/storage query skipped (restricted/unavailable).'}; $out | Set-Content -LiteralPath $env:WSOC_TMP_OUT -Encoding ASCII" >nul 2>&1
 call :FlushTmpLog
 exit /b 0
 
@@ -778,6 +785,8 @@ exit /b 0
 
 :OfferRestorePoint
 if "%WSOC_DRYRUN%"=="1" exit /b 0
+if "%WSOC_RP_OFFERED%"=="1" exit /b 0
+set "WSOC_RP_OFFERED=1"
 if "%WSOC_SILENT%"=="1" call :CreateRestorePoint & exit /b 0
 echo.
 set "DO_RP="
@@ -831,6 +840,12 @@ if exist "%WSOC_TMP_OUT%" (
     del /f /q "%WSOC_TMP_OUT%" >nul 2>&1
 )
 if not defined LATEST_BKP exit /b 0
+
+if "%WSOC_DRYRUN%"=="1" (
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "$bDir=$env:LATEST_BKP; $out=@('[DRY-RUN] Would restore latest backup: '+$bDir); $csv=Join-Path $bDir 'reg_backup.csv'; if(Test-Path -LiteralPath $csv){$rows=@(Import-Csv -LiteralPath $csv); $out+=('[DRY-RUN] Would revert '+$rows.Count+' backed-up registry entries.')}; $meta=Join-Path $bDir 'system_state.json'; if(Test-Path -LiteralPath $meta){$st=Get-Content -LiteralPath $meta -Raw | ConvertFrom-Json; if($st.PowerPlanGuid){$out+=('[DRY-RUN] Would restore Power Plan GUID: '+$st.PowerPlanGuid)}; if($st.FsutilMemoryUsage -match '^\d+$'){$out+=('[DRY-RUN] Would restore fsutil MemoryUsage = '+$st.FsutilMemoryUsage)}; if($st.FsutilDisableLastAccess -match '^\d+$'){$out+=('[DRY-RUN] Would restore fsutil DisableLastAccess = '+$st.FsutilDisableLastAccess)}; if($st.FsutilDisable8dot3 -match '^\d+$'){$out+=('[DRY-RUN] Would restore fsutil Disable8dot3 = '+$st.FsutilDisable8dot3)}}; $out | Set-Content -LiteralPath $env:WSOC_TMP_OUT -Encoding ASCII" >nul 2>&1
+    call :FlushTmpLog
+    exit /b 0
+)
 
 set "DO_REST=Y"
 if "%WSOC_SILENT%"=="0" (
