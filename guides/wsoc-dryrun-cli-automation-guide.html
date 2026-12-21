@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WSOC Command-Line Flags &amp; /DRYRUN Automation Reference | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,14 +176,14 @@
           
 <div class="answer-box">
   <strong>Concise Technical Solution</strong>
-  <p>WSOC supports modular non-interactive CLI flags combining one primary action (/ALL, /CLEAN, /BOOST, or /RESTORE) with optional modifiers (/DRYRUN for zero-change simulation, /SILENT for unattended execution, /DEVCACHE to include pip/npm/NuGet caches, and /REPAIR for DISM /RestoreHealth + sfc /scannow + chkdsk /scan).</p>
+  <p>WSOC supports modular non-interactive CLI flags combining one primary action (/ALL, /CLEAN, /BOOST, /REPAIR, /DIAG, or /RESTORE) with optional modifiers (/DRYRUN for zero-change simulation including /RESTORE /DRYRUN, /SILENT for unattended execution, /DEVCACHE for pip/npm/NuGet caches, and /HIBEROFF on Desktops). Passing /REPAIR after /ALL, /CLEAN, or /BOOST also runs Deep Repair (DISM /RestoreHealth + sfc /scannow + chkdsk /scan) at the end of that run.</p>
 </div>
 
 <h2 id="root-cause">Diagnostic Mechanics Explained</h2>
 <p>Having predictable CLI switches enables IT teams, developers, and power users to deploy repeatable Windows hygiene via scripts or Task Scheduler.</p>
-<p>Enforcing NTFS reparse guards alongside ACL safety near <code>/ALL | /CLEAN | /BOOST | /RESTORE</code> prevents hardlinked system manifests or cloud folders from accidental edits under <code>WSOC CLI Automation Interface</code>. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/ALL /DRYRUN /SILENT</code> cleanly keeps <code>WSOC A-Z &amp; Automation</code> storage balanced while guarding pins and passwords.</p>
+<p>Enforcing NTFS reparse guards alongside ACL safety near <code>/ALL | /CLEAN | /BOOST | /RESTORE</code> prevents hardlinked system manifests or cloud folders from accidental edits under <code>WSOC CLI Automation Interface</code>. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/ALL /DRYRUN /SILENT</code> keeps <code>WSOC A-Z &amp; Automation</code> storage balanced while guarding pins and passwords.</p>
 <p>Unlike aggressive one-click tweak utilities that overwrite ACLs near <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>, honoring Windows service boundaries (<code>/DRYRUN &amp; /SILENT</code>) keeps <code>WSOC CLI Automation Interface</code> clean across future cumulative feature updates with full audit visibility via <code>%ProgramData%\WSOC\Logs\</code>.</p>
-<p>Before closing maintenance on <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>, check Event Viewer timestamps or Task Manager idles cleanly to confirm <code>WSOC CLI Automation Interface</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
+<p>Before closing maintenance on <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>, check Event Viewer timestamps or Task Manager idles to confirm <code>WSOC CLI Automation Interface</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
 
 <h2 id="targets">System Targets &amp; Guardrails</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -223,9 +241,9 @@
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /ALL /DRYRUN /SILENT</pre>
 </div>
 <ol>
-  <li>Build custom commands cleanly using the Interactive CLI Builder on the Homepage.</li>
+  <li>Build custom commands using the Interactive CLI Builder on the Homepage.</li>
 <li>Always run once with /DRYRUN before deploying live unattended /SILENT schedules.</li>
-<li>Let WSOC complete built-in safety checks across <code>/ALL | /CLEAN | /BOOST | /RESTORE</code> cleanly—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
+<li>Let WSOC complete built-in safety checks across <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
 <li>Inspect generated <code>WSOC CLI Automation Interface</code> log files inside <code>%ProgramData%\WSOC\Logs\</code> afterward and confirm healthy system metrics around <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -237,7 +255,7 @@
 <h2 id="faq">Quick Answers</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Do /DEVCACHE and /REPAIR modify system files when /DRYRUN is also passed?</h3><p>No—/DRYRUN overrides live writes globally so every step stays strictly read-only.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I run /CLEAN /SILENT weekly?</h3><p>Yes—combining /CLEAN /SILENT clears caches quietly without prompting.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>WSOC CLI Automation Interface</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>, WSOC skips unsafe mutations cleanly, logs exact paths, and recommends one normal Windows Restart first.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>WSOC CLI Automation Interface</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>/ALL | /CLEAN | /BOOST | /RESTORE</code>, WSOC skips unsafe mutations, logs exact paths, and recommends one normal Windows Restart first.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>WSOC CLI Automation Interface</code> support Windows 11 24H2/26H2 with backups?</h3><p>Combining Checkpoint-Computer prompts with local JSON/CSV snapshots lets admins verify <code>WSOC CLI Automation Interface</code> safely via <code>/DRYRUN</code> before committing <code>/ALL | /CLEAN | /BOOST | /RESTORE</code> maintenance.</p></article>
 
 <h2 id="related">Related in WSOC A-Z &amp; Automation</h2>

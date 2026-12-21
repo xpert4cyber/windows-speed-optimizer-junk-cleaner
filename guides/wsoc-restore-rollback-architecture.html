@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Inside WSOC /RESTORE Architecture: Exact Pre-Edit Snapshots</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,14 +176,14 @@
           
 <div class="answer-box">
   <strong>Validated Fix Overview</strong>
-  <p>Instead of writing hardcoded &#x27;undo guesses&#x27;, WSOC queries live Power Plan GUIDs, NTFS fsutil flags, and exact HKCU/HKLM registry value existence before applying tweaks, storing structured backup scripts/metadata inside %ProgramData%\WSOC\Backups\ so /RESTORE returns each setting cleanly to its prior state.</p>
+  <p>Instead of writing hardcoded &#x27;undo guesses&#x27;, WSOC queries live Power Plan GUIDs, NTFS fsutil flags, and exact HKCU/HKLM registry value existence before applying tweaks, storing structured backup scripts/metadata inside %ProgramData%\WSOC\Backups\ so /RESTORE returns each setting to its prior state.</p>
 </div>
 
 <h2 id="root-cause">Diagnostic Mechanics Explained</h2>
 <p>If a key like StartupDelayInMSec didn&#x27;t exist at all before optimization, true rollback deletes that created DWORD rather than guessing a default.</p>
-<p>Maintaining both a Windows Restore Point prompt and atomic key-level JSON/CSV exports ensures tweaks tested for <code>How WSOC Captures Exact Windows State Before Applying Optimization Tweaks</code> never lock you into unwanted defaults. Comparing drive free capacity before and after <code>/RESTORE</code> quantifies reclaimed MB clearly without introducing background tray daemons onto <code>How WSOC Captures Exact Windows State Before Applying Optimization Tweaks</code>.</p>
+<p>Maintaining both a Windows Restore Point prompt and atomic key-level JSON/CSV exports ensures tweaks tested for <code>How WSOC Captures Exact Windows State Before Applying Optimization Tweaks</code> never lock you into unwanted defaults. Comparing drive free capacity before and after <code>/RESTORE</code> quantifies reclaimed MB clearly without introducing background tray daemons.</p>
 <p>Pairing clean <code>WSOC Backup &amp; /RESTORE Architecture</code> execution with periodic hardware checks around <code>%ProgramData%\WSOC\Backups\</code> and <code>Registry Absence Tracking</code> safeguards NTFS durability, preserves ClearType and battery profiles, and verifies every reclaim target transparently.</p>
-<p>Before closing maintenance on <code>%ProgramData%\WSOC\Backups\</code>, check Event Viewer timestamps or Task Manager idles cleanly to confirm <code>WSOC Backup &amp; /RESTORE Architecture</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
+<p>Before closing maintenance on <code>%ProgramData%\WSOC\Backups\</code>, check Event Viewer timestamps or Task Manager idles to confirm <code>WSOC Backup &amp; /RESTORE Architecture</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
 
 <h2 id="targets">Operational Boundaries</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -191,7 +209,7 @@
 <tr>
           <td data-label="System Element"><code>WSOC (/RESTORE)</code></td>
           <td data-label="Diagnosed Role">Automated verification &amp; safe cleanup for WSOC A-Z &amp; Automation</td>
-          <td class="wsoc-col" data-label="Verification Boundary">Generates rollback snapshots cleanly inside <code>%ProgramData%\WSOC\Backups\</code></td>
+          <td class="wsoc-col" data-label="Verification Boundary">Generates rollback snapshots inside <code>%ProgramData%\WSOC\Backups\</code></td>
         </tr>
     </tbody>
   </table>
@@ -225,8 +243,8 @@
 <ol>
   <li>Run /ALL live once—WSOC snapshots baseline settings automatically.</li>
 <li>If ever needed, execute /RESTORE or select [9] from the interactive menu.</li>
-<li>Let WSOC complete built-in safety checks across <code>%ProgramData%\WSOC\Backups\</code> cleanly—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
-<li>Compare pre- vs post-cleanup metrics cleanly (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/RESTORE</code> on <code>WSOC Backup &amp; /RESTORE Architecture</code>.</li>
+<li>Let WSOC complete built-in safety checks across <code>%ProgramData%\WSOC\Backups\</code>—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
+<li>Compare pre- vs post-cleanup metrics (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/RESTORE</code> on <code>WSOC Backup &amp; /RESTORE Architecture</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -237,7 +255,7 @@
 <h2 id="faq">Additional FAQ</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How much disk space do WSOC backup files use?</h3><p>Just a few kilobytes of plain text/backup definitions.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC /RESTORE also restore deleted Temp files?</h3><p>No—Temp, shader, and browser cache deletions are storage hygiene; /RESTORE reverts system/registry/power/fsutil configuration changes.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>WSOC Backup &amp; /RESTORE Architecture</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>%ProgramData%\WSOC\Backups\</code>, WSOC skips unsafe mutations cleanly, logs exact paths, and recommends one normal Windows Restart first.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>WSOC Backup &amp; /RESTORE Architecture</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>%ProgramData%\WSOC\Backups\</code>, WSOC skips unsafe mutations, logs exact paths, and recommends one normal Windows Restart first.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can I inspect and revert adjustments tied to <code>WSOC Backup &amp; /RESTORE Architecture</code>?</h3><p>Downloads, browser logins, Quick Access pins, and Defender remain untouched during <code>WSOC A-Z &amp; Automation</code> maintenance while <code>/RESTORE</code> focuses strictly on verified bloat around <code>%ProgramData%\WSOC\Backups\</code>.</p></article>
 
 <h2 id="related">Related in WSOC A-Z &amp; Automation</h2>

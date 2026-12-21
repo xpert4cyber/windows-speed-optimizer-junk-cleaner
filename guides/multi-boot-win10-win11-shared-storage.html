@@ -1,10 +1,25 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dual-Boot Windows 10 + Windows 11 Drive Hygiene (Safe Checklist)</title>
-  <meta name="description" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM." />
+  <meta name="description" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM." />
   <meta name="keywords" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene, Windows optimization checklist, safe Windows setup guide" />
   <meta name="author" content="Xpert4Cyber" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -19,7 +34,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WSOC Windows Optimizer" />
   <meta property="og:title" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene (Safe Checklist)" />
-  <meta property="og:description" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM." />
+  <meta property="og:description" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM." />
   <meta property="og:url" content="https://www.wsoctool.com/guides/multi-boot-win10-win11-shared-storage.html" />
   <meta property="og:image" content="https://www.wsoctool.com/assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
@@ -28,7 +43,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene (Safe Checklist)" />
-  <meta name="twitter:description" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM." />
+  <meta name="twitter:description" content="Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM." />
   <meta name="twitter:image" content="https://www.wsoctool.com/assets/og-preview.png" />
 
   <link rel="stylesheet" href="../assets/site.css" />
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -142,7 +160,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true" class="crumb-sep">/</span> <a href="index.html">Guides</a> <span aria-hidden="true" class="crumb-sep">/</span> <span aria-current="page">Role &amp; PC Playbooks</span></nav>
         <span class="eyebrow">Role &amp; PC Playbooks &bull; Windows Guide</span>
         <h1>Dual-Boot Windows 10 + Windows 11 Drive Hygiene — Step-by-Step Windows Maintenance Playbook</h1>
-        <p class="section-desc">Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM across both OS boots. Safe Windows 11 24H2 &amp; 10 steps with /DRYRUN and /RESTORE.</p>
+        <p class="section-desc">Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM across both OS boots. Safe Windows 11 24H2 &amp; 10 steps with /DRYRUN and /RESTORE.</p>
         <div class="meta-bar">
           <span class="meta-pill">Author: Xpert4Cyber Engineering</span>
           <span class="meta-pill">Published: 2026-11-14</span>
@@ -158,15 +176,15 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p>Optimize for Dual-Boot Windows 10 + Windows 11 Drive Hygiene cleanly without breakage: Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM across both OS boots. Inspect live telemetry (<code>Clear-RecycleBin -Force -EA 0</code>), run <code>/ALL /DRYRUN</code>, and respect the rule: Keep Fast Startup disabled if accessing shared NTFS partitions from another OS.</p>
+  <p>Optimize for Dual-Boot Windows 10 + Windows 11 Drive Hygiene without breakage: Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM across both OS boots. Inspect live telemetry (<code>Clear-RecycleBin -Force -EA 0</code>), run <code>/ALL /DRYRUN</code>, and respect the rule: Keep Fast Startup disabled if accessing shared NTFS partitions from another OS.</p>
 </div>
 
 <h2 id="root-cause">Root Cause &amp; Subsystem Breakdown</h2>
-<p>Aligning Windows 11/10 maintenance with real usage profiles avoids destructive false positives—across Dual-Boot Windows 10 + Windows 11 Drive Hygiene, priorities center cleanly on: Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM across both OS boots.</p>
-<p>Tailored presets prevent clearing half-rendered project temp bins cleanly while reclaiming multi-gigabyte browser/Update bloat. One critical rule governs Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Keep Fast Startup disabled if accessing shared NTFS partitions from another OS.</p>
-<p>Running targeted sweeps cleanly under <code>Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</code> reclaims stagnant cache clutter while keeping recent <code>&lt;1h</code> Temp locks and <code>&lt;30d</code> active shaders safely intact. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
+<p>Aligning Windows 11/10 maintenance with real usage profiles avoids destructive false positives—across Dual-Boot Windows 10 + Windows 11 Drive Hygiene, priorities center on: Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM across both OS boots.</p>
+<p>Tailored presets prevent clearing half-rendered project temp bins while reclaiming multi-gigabyte browser/Update bloat. One critical rule governs Dual-Boot Windows 10 + Windows 11 Drive Hygiene: Keep Fast Startup disabled if accessing shared NTFS partitions from another OS.</p>
+<p>Running targeted sweeps under <code>Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</code> reclaims stagnant cache clutter while keeping recent <code>&lt;1h</code> Temp locks and <code>&lt;30d</code> active shaders safely intact. Reversible configuration backups paired with <code>/DRYRUN</code> dry simulation give technicians auditable change control across desktop and laptop hardware.</p>
 <p>Auditing <code>Profile: Dual-Boot Windows 10 + Windows 11 </code> alongside <code>Mandatory Guardrail</code> ahead of Patch Tuesday rollups keeps compact 128 GB and 256 GB NVMe boot drives reliably serviceable without surprise space errors.</p>
-<p>Before closing maintenance on <code>Profile: Dual-Boot Windows 10 + Windows 11 </code>, check Event Viewer timestamps or Task Manager idles cleanly to confirm <code>Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
+<p>Before closing maintenance on <code>Profile: Dual-Boot Windows 10 + Windows 11 </code>, check Event Viewer timestamps or Task Manager idles to confirm <code>Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</code> cleared resource spikes without impacting connected peripherals or cloud sync.</p>
 
 <h2 id="targets">Operational Boundaries</h2>
 <div class="table-wrap" style="margin:14px 0 22px;">
@@ -181,7 +199,7 @@
     <tbody>
       <tr>
           <td data-label="Analyzed Scope"><code>Profile: Dual-Boot Windows 10 + Windows 11 </code></td>
-          <td data-label="Runtime Behavior">Clear multi-volume Recycle Bins cleanly across shared data drives (Strategy [R]) and verify TRIM across both OS boots</td>
+          <td data-label="Runtime Behavior">Clear multi-volume Recycle Bins across shared data drives (Strategy [R]) and verify TRIM across both OS boots</td>
           <td class="wsoc-col" data-label="Preservation Note">Tailored OS scope &amp; priorities</td>
         </tr>
 <tr>
@@ -207,7 +225,7 @@
   </div>
   <pre>Clear-RecycleBin -Force -EA 0; defrag /C /O</pre>
 </div>
-<p>Keep <code>20+ GB</code> margin open on <code>Profile: Dual-Boot Windows 10 + Windows 11 </code> during Update cycles—PowerShell capacity counters track reclaimed space immediately after <code>/ALL /DRYRUN</code> completes cleanly.</p>
+<p>Keep <code>20+ GB</code> margin open on <code>Profile: Dual-Boot Windows 10 + Windows 11 </code> during Update cycles—PowerShell capacity counters track reclaimed space immediately after <code>/ALL /DRYRUN</code> completes.</p>
 
 <div class="warning-box">
   <strong>Critical Caveat</strong>
@@ -215,7 +233,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</h2>
-<p>Run validated maintenance for <code>Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</code> on demand: WSOC executes open-source Batch + PowerShell routines cleanly, honors Download/login safety, and supports <code>/RESTORE</code>.</p>
+<p>Run validated maintenance for <code>Scenario Playbook (Dual-Boot Windows 10 + Windows 11 Drive Hygiene)</code> on demand: WSOC executes open-source Batch + PowerShell routines, honors Download/login safety, and supports <code>/RESTORE</code>.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Command-Line Switch</span>
@@ -226,7 +244,7 @@
 <ol>
   <li>Inspect live storage, power, and health indicators first inside Terminal.</li>
 <li>Run <code>/ALL /DRYRUN</code> via WSOC to automate safe cache sweeps and tuned OS optimizations.</li>
-<li>Maintain &gt;15% free C: capacity cleanly and keep <code>%ProgramData%\WSOC\Backups\</code> intact for <code>/RESTORE</code>.</li>
+<li>Maintain &gt;15% free C: capacity and keep <code>%ProgramData%\WSOC\Backups\</code> intact for <code>/RESTORE</code>.</li>
 <li>Wait ~2 minutes after <code>/ALL /DRYRUN</code> finishes, re-verify <code>Profile: Dual-Boot Windows 10 + Windows 11 </code> via the PowerShell check above, and keep backups safe for <code>/RESTORE</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -239,7 +257,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>When is the best time to re-run Dual-Boot Windows 10 + Windows 11 Drive Hygiene hygiene?</h3><p>Run monthly right after Patch Tuesday updates for clean cache/TRIM balance, adding <code>/REPAIR</code> quarterly or whenever crashes appear.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does this Dual-Boot Windows 10 + Windows 11 Drive Hygiene workflow preserve personal libraries?</h3><p>Yes—every preset explicitly guards personal data, bookmarks, logins, and Microsoft Defender while adhering strictly to: Keep Fast Startup disabled if accessing shared NTFS partitions from another OS.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What if I only want certain actions from <code>/ALL /DRYRUN</code>?</h3><p>Custom flag combinations (<code>/CLEAN</code>, <code>/BOOST</code>, <code>/ALL</code>, <code>/REPAIR</code>, <code>/DEVCACHE</code>, <code>/DRYRUN</code>) adapt immediately to <code>Dual-Boot Windows 10 + Windows 11 Drive Hygiene</code> preferences.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>/ALL /DRYRUN</code> safe for SSDs and laptops near <code>Profile: Dual-Boot Windows 10 + Windows 11 </code>?</h3><p>App launches stay fast because <code>/ALL /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Role &amp; PC Playbooks</code> (<code>Profile: Dual-Boot Windows 10 + Windows 11 </code>).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Will this workflow slow down app launches or wipe active caches?</h3><p>App launches stay fast because <code>/ALL /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Role &amp; PC Playbooks</code> (<code>Profile: Dual-Boot Windows 10 + Windows 11 </code>).</p></article>
 
 <h2 id="related">Continue Exploring Role &amp; PC Playbooks</h2>
 <div class="related-grid">
