@@ -636,7 +636,9 @@
     })(rocketCursor);
 
     var htmlEl = document.documentElement;
+    var RC_STORE_KEY = 'wsoc_rc_pos';
     var cx = -100, cy = -100, lastX = -100, lastY = -100;
+    var inPage = false;
     var rafId = 0, thrustResetId = 0, pulseResetId = 0;
 
     function enableRocketMode() {
@@ -644,26 +646,76 @@
         htmlEl.classList.add('rocket-cursor-ready');
       }
     }
-    function disableRocketMode() {
+    function saveRocketPos(activeFlag) {
+      if (cx < 0 || cy < 0) return;
+      try {
+        window.sessionStorage.setItem(RC_STORE_KEY, JSON.stringify({
+          x: Math.round(cx),
+          y: Math.round(cy),
+          a: activeFlag ? 1 : 0
+        }));
+      } catch (err) {}
+    }
+    function syncRocketTarget(x, y, targetEl) {
+      var target = targetEl && targetEl.closest ? targetEl : null;
+      if (!target && document.elementFromPoint && x >= 0 && y >= 0) {
+        target = document.elementFromPoint(x, y);
+      }
+      var interactive = target && target.closest ? target.closest('a, button, [role="button"], select, label, summary') : null;
+      var textField = target && target.closest ? target.closest('input, textarea, [contenteditable="true"]') : null;
+      rocketCursor.classList.toggle('is-hover', Boolean(interactive));
+      rocketCursor.classList.toggle('is-text', Boolean(textField && !interactive));
+    }
+    function showRocketImmediate(x, y, targetEl) {
+      cx = lastX = x;
+      cy = lastY = y;
+      inPage = true;
+      enableRocketMode();
+      rocketCursor.style.transition = 'none';
+      rocketCursor.style.transform = 'translate3d(' + (cx - 1.5) + 'px,' + (cy - 1.5) + 'px,0)';
+      rocketCursor.classList.add('is-active');
+      syncRocketTarget(cx, cy, targetEl);
+      window.requestAnimationFrame(function () {
+        rocketCursor.style.transition = '';
+      });
+    }
+    function restoreRocketPos() {
+      try {
+        var raw = window.sessionStorage.getItem(RC_STORE_KEY);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (
+          saved &&
+          typeof saved.x === 'number' && typeof saved.y === 'number' &&
+          isFinite(saved.x) && isFinite(saved.y) &&
+          saved.x >= 0 && saved.y >= 0 &&
+          saved.x <= window.innerWidth && saved.y <= window.innerHeight &&
+          saved.a === 1
+        ) {
+          showRocketImmediate(saved.x, saved.y, null);
+        }
+      } catch (err) {}
+    }
+    function hideRocketVisual() {
       rocketCursor.classList.remove('is-active', 'is-hover', 'is-boost', 'is-text');
     }
     function renderCursor() {
       rafId = 0;
       rocketCursor.style.transform = 'translate3d(' + (cx - 1.5) + 'px,' + (cy - 1.5) + 'px,0)';
     }
-    document.addEventListener('mousemove', function (e) {
-      enableRocketMode();
+
+    // Restore rocket cursor immediately across in-site page navigations (no waiting for mousemove)
+    restoreRocketPos();
+
+    function handlePointerMove(e) {
       var dx = lastX < 0 ? 0 : e.clientX - lastX;
       var dy = lastY < 0 ? 0 : e.clientY - lastY;
       lastX = cx = e.clientX;
       lastY = cy = e.clientY;
+      inPage = true;
+      enableRocketMode();
       rocketCursor.classList.add('is-active');
-
-      var target = e.target && e.target.closest ? e.target : null;
-      var interactive = target ? target.closest('a, button, [role="button"], select, label, summary') : null;
-      var textField = target ? target.closest('input, textarea, [contenteditable="true"]') : null;
-      rocketCursor.classList.toggle('is-hover', Boolean(interactive));
-      rocketCursor.classList.toggle('is-text', Boolean(textField && !interactive));
+      syncRocketTarget(cx, cy, e.target);
 
       var speed = Math.min(40, Math.sqrt(dx * dx + dy * dy));
       var thrust = 1 + (speed / 40) * 0.4;
@@ -674,21 +726,67 @@
       }, 95);
 
       if (!rafId) rafId = window.requestAnimationFrame(renderCursor);
+    }
+
+    document.addEventListener('mousemove', handlePointerMove, { passive: true });
+    document.documentElement.addEventListener('mouseenter', function (e) {
+      if (e.clientX >= 0 && e.clientY >= 0 && (e.clientX > 0 || e.clientY > 0)) {
+        showRocketImmediate(e.clientX, e.clientY, e.target);
+        saveRocketPos(true);
+      }
     }, { passive: true });
-    document.addEventListener('mousedown', function () {
-      enableRocketMode();
+    document.addEventListener('mousedown', function (e) {
+      if (e.detail > 0 || e.clientX !== 0 || e.clientY !== 0) {
+        cx = lastX = e.clientX;
+        cy = lastY = e.clientY;
+        inPage = true;
+        enableRocketMode();
+        rocketCursor.style.transform = 'translate3d(' + (cx - 1.5) + 'px,' + (cy - 1.5) + 'px,0)';
+        rocketCursor.classList.add('is-active');
+        syncRocketTarget(cx, cy, e.target);
+        saveRocketPos(true);
+      }
       rocketCursor.classList.add('is-boost');
       rocketCursor.classList.remove('is-pulse');
       clearTimeout(pulseResetId);
       void rocketCursor.offsetWidth;
       rocketCursor.classList.add('is-pulse');
       pulseResetId = setTimeout(function () { rocketCursor.classList.remove('is-pulse'); }, 400);
-    });
+    }, { capture: true, passive: true });
+    document.addEventListener('click', function (e) {
+      if (e.detail > 0 || e.clientX !== 0 || e.clientY !== 0) {
+        cx = lastX = e.clientX;
+        cy = lastY = e.clientY;
+        inPage = true;
+        saveRocketPos(true);
+      }
+    }, { capture: true, passive: true });
     document.addEventListener('mouseup', function () {
       rocketCursor.classList.remove('is-boost');
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function (e) {
+      if (e.relatedTarget === null) {
+        inPage = false;
+        hideRocketVisual();
+        saveRocketPos(false);
+      }
     });
-    document.documentElement.addEventListener('mouseleave', disableRocketMode);
-    window.addEventListener('blur', disableRocketMode);
+    window.addEventListener('blur', hideRocketVisual);
+    window.addEventListener('focus', function () {
+      if (inPage && cx >= 0 && cy >= 0) {
+        showRocketImmediate(cx, cy, null);
+      }
+    });
+    window.addEventListener('pagehide', function () {
+      saveRocketPos(inPage && cx >= 0 && cy >= 0);
+    });
+    window.addEventListener('pageshow', function () {
+      if (inPage && cx >= 0 && cy >= 0) {
+        showRocketImmediate(cx, cy, null);
+      } else {
+        restoreRocketPos();
+      }
+    });
   }
 
   /* Hero Storage Sectors Scanning Background Animation */
