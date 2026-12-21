@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Get-Volume Guide (Win 11/10) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,14 +176,14 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p>Windows 11/10 guide to <code>Get-Volume</code>: Modern PowerShell Storage cmdlet inspecting FileSystem, AllocationUnitSize, and SizeRemaining without WMIC. Test <code>Get-Volume | Where-Object DriveLetter | Select DriveLetter,FileSystem,HealthStatus,@{N=&#x27;FreeGB&#x27;;E={[math]::Round($_.SizeRemaining/1GB,2)}}</code> first cleanly—it shines because Replaces legacy wmic logicaldisk on Windows 11 24H2+.</p>
+  <p>Windows 11/10 guide to <code>Get-Volume</code>: Modern PowerShell Storage cmdlet inspecting FileSystem, AllocationUnitSize, and SizeRemaining without WMIC. Test <code>Get-Volume | Where-Object DriveLetter | Select DriveLetter,FileSystem,HealthStatus,@{N=&#x27;FreeGB&#x27;;E={[math]::Round($_.SizeRemaining/1GB,2)}}</code> first—it shines because replaces legacy wmic logicaldisk on Windows 11 24H2+.</p>
 </div>
 
 <h2 id="root-cause">Technical Mechanics &amp; Context</h2>
 <p>As Windows 11 24H2 drops legacy tools like WMIC, native expertise around <code>Get-Volume</code> separates modern clean scripts from brittle legacy batch files: Modern PowerShell Storage cmdlet inspecting FileSystem, AllocationUnitSize, and SizeRemaining without WMIC.</p>
-<p>Replacing deprecated <code>wmic.exe</code> calls with <code>Get-Volume</code> keeps scripts 100% functional cleanly on Windows 11 24H2 and 26H2. Crucial detail around <code>Get-Volume</code>: Replaces legacy wmic logicaldisk on Windows 11 24H2+. Keep safety boundaries firm: Read-only diagnostic; zero write impact.</p>
-<p>Scheduling <code>/ALL /DRYRUN</code> safely post-update cleans <code>PowerShell &amp; CMD Reference</code> staging bloat once <code>RebootPending</code> flags clear cleanly across Windows 11/10 restarts. Separate legitimate OS working caches from stagnant multi-gigabyte bloat on <code>Get-Volume</code>—avoid free-space wipers, registry snake oil, or disabling Defender protections for <code>CLI &amp; PowerShell (Get-Volume)</code>.</p>
-<p>Routine telemetry audits around <code>Get-Volume</code> confirm whether <code>Guardrail / 24H2 Rule</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/ALL /DRYRUN</code> on desktops and laptops alike.</p>
+<p>Replacing deprecated <code>wmic.exe</code> calls with <code>Get-Volume</code> keeps scripts 100% functional on Windows 11 24H2 and 26H2. Crucial detail around <code>Get-Volume</code>: Replaces legacy wmic logicaldisk on Windows 11 24H2+. Keep safety boundaries firm: Read-only diagnostic; zero write impact.</p>
+<p>Scheduling <code>/ALL /DRYRUN</code> safely post-update cleans <code>PowerShell &amp; CMD Reference</code> staging bloat once <code>RebootPending</code> flags clear across Windows 11/10 restarts. Separate legitimate OS working caches from stagnant multi-gigabyte bloat on <code>Get-Volume</code>—avoid free-space wipers, registry snake oil, or disabling Defender protections for <code>CLI &amp; PowerShell (Get-Volume)</code>.</p>
+<p>Routine health checks around <code>Get-Volume</code> confirm whether <code>Guardrail / 24H2 Rule</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/ALL /DRYRUN</code> on desktops and laptops alike.</p>
 <p>Admin checklist takeaway for <code>CLI &amp; PowerShell (Get-Volume)</code>: verify SHA-256 checksums on downloaded scripts, simulate targets read-only under <code>/DRYRUN</code>, and preserve automatic rollback points alongside <code>Get-Volume</code> diagnostics.</p>
 
 <h2 id="targets">Operational Boundaries</h2>
@@ -215,7 +233,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: CLI &amp; PowerShell (Get-Volume)</h2>
-<p>Keep maintenance reproducible with <code>/ALL /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches cleanly inside an open-source script.</p>
+<p>Keep maintenance reproducible with <code>/ALL /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches inside an open-source script.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Recommended Flag Usage</span>
@@ -224,10 +242,10 @@
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /ALL /DRYRUN</pre>
 </div>
 <ol>
-  <li>Inspect your current baseline values cleanly with <code>Get-Volume</code> first.</li>
+  <li>Inspect your current baseline values with <code>Get-Volume</code> first.</li>
 <li>Execute WSOC <code>/ALL /DRYRUN</code> to automate paired cleanup, health, and optimization phases.</li>
-<li>Verify exit status cleanly once unattended or interactive execution completes.</li>
-<li>Compare pre- vs post-cleanup metrics cleanly (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/ALL /DRYRUN</code> on <code>CLI &amp; PowerShell (Get-Volume)</code>.</li>
+<li>Verify exit status once unattended or interactive execution completes.</li>
+<li>Compare pre- vs post-cleanup metrics (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/ALL /DRYRUN</code> on <code>CLI &amp; PowerShell (Get-Volume)</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>

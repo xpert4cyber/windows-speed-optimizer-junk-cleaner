@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reduce Shader Compilation Stutter on PC Gaming</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,7 +181,7 @@
 
 <h2 id="root-cause">How Windows Handles This Behavior</h2>
 <p>Every time a user runs a &#x27;Deep Game Cleaner&#x27; that deletes DXCache and D3DSCache blindly, their smooth games regress into stutter-fests for the next hour of play. WSOC protects fresh shaders explicitly.</p>
-<p>Enforcing NTFS reparse guards alongside ACL safety near <code>cleanmgr D3D Shader Cache = 0</code> prevents hardlinked system manifests or cloud folders from accidental edits under <code>Strategy [G] + [K] Shader Preservation</code>. Comparing drive free capacity before and after <code>/CLEAN /DRYRUN</code> quantifies reclaimed MB clearly without introducing background tray daemons onto <code>Stop Causing Accidental Shader Compilation Stutter When Cleaning Windows</code>.</p>
+<p>Enforcing NTFS reparse guards alongside ACL safety near <code>cleanmgr D3D Shader Cache = 0</code> prevents hardlinked system manifests or cloud folders from accidental edits under <code>Strategy [G] + [K] Shader Preservation</code>. Comparing drive free capacity before and after <code>/CLEAN /DRYRUN</code> quantifies reclaimed MB clearly without introducing background tray daemons.</p>
 <p>Inspecting how <code>cleanmgr D3D Shader Cache = 0</code>, <code>NVIDIA/AMD/Intel Shaders &gt; 30d</code>, and <code>WSOC (/CLEAN /DRYRUN)</code> interact inside live Task Manager and storage graphs turns guesswork into clean repeatable <code>Gaming FPS &amp; Network</code> maintenance with reversible snapshots kept intact.</p>
 <p>Post-maintenance summary on <code>Stop Causing Accidental Shader Compilation Stutter When Cleaning Windows</code>: keep <code>%ProgramData%\WSOC\Logs\</code> handy for monthly comparisons, confirm at least 15% free NVMe capacity remains untouched, and rely on <code>/RESTORE</code> anytime baseline defaults need restoring.</p>
 
@@ -191,7 +209,7 @@
 <tr>
           <td data-label="Component / Path"><code>WSOC (/CLEAN /DRYRUN)</code></td>
           <td data-label="Operational Effect">Automated verification &amp; safe cleanup for Gaming FPS &amp; Network</td>
-          <td class="wsoc-col" data-label="Safe Handling Rule">Generates rollback snapshots cleanly inside <code>%ProgramData%\WSOC\Backups\</code></td>
+          <td class="wsoc-col" data-label="Safe Handling Rule">Generates rollback snapshots inside <code>%ProgramData%\WSOC\Backups\</code></td>
         </tr>
     </tbody>
   </table>
@@ -217,7 +235,7 @@
 <p>Instead of manual trial and error around <code>Strategy [G] + [K] Shader Preservation</code>, launch <code>/CLEAN /DRYRUN</code> to preview real byte gains under <code>/DRYRUN</code> while keeping user profiles intact.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
-    <span>Batch + PowerShell Invocation</span>
+    <span>Windows CMD (use &amp; in PowerShell)</span>
     <button class="code-copy-btn" type="button">Copy</button>
   </div>
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /CLEAN /DRYRUN</pre>
@@ -225,8 +243,8 @@
 <ol>
   <li>Audit stale vs active shaders safely via WSOC /CLEAN /DRYRUN.</li>
 <li>WSOC automatically keeps &lt;30-day shaders safe while freeing stale shader bloat.</li>
-<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
-<li>Use Windows Restart once cleanly if <code>Strategy [G] + [K] Shader Preservation</code> reported locked driver handles or queued Servicing operations around <code>Gaming FPS &amp; Network</code>.</li>
+<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved.</li>
+<li>Use Windows Restart once if <code>Strategy [G] + [K] Shader Preservation</code> reported locked driver handles or queued Servicing operations around <code>Gaming FPS &amp; Network</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>

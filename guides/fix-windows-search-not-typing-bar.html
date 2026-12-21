@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fix: Windows 11 Search Bar Won&#x27;t Let You Type (Win 11/10) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>Direct Resolution Brief</strong>
-  <p>Why &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; strikes in Windows 11/10: Corrupted SearchHost/SearchApp LocalCache or stalled ctfmon.exe input service blocks taskbar typing. Confirm subsystem status using <code>Get-Process SearchHost,ctfmon -EA 0 | Select ProcessName,Responding</code> and apply safe stabilization (Clear Search LocalCache cleanly (Strategy [I]) and verify ctfmon.exe stays active in System32) paired with <code>/CLEAN /REPAIR</code>.</p>
+  <p>Why &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; strikes in Windows 11/10: Corrupted SearchHost/SearchApp LocalCache or stalled ctfmon.exe input service blocks taskbar typing. Confirm subsystem status using <code>Get-Process SearchHost,ctfmon -EA 0 | Select ProcessName,Responding</code> and apply safe stabilization (Clear Search LocalCache (Strategy [I]) and verify ctfmon.exe stays active in System32) paired with <code>/CLEAN /REPAIR</code>.</p>
 </div>
 
 <h2 id="root-cause">Root Cause &amp; Subsystem Breakdown</h2>
-<p>Troubleshooting &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; cleanly separates corrupted transient state from healthy personal profiles—remember Corrupted SearchHost/SearchApp LocalCache or stalled ctfmon.exe input service blocks taskbar typing.</p>
-<p>Validating StartMenuExperienceHost and Explorer permissions via <code>/REPAIR</code> settles recurring &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; crashes cleanly. Pairing PowerShell verification cleanly with <code>Clear Search LocalCache cleanly (Strategy [I]) and verify ctfmon.exe stays active in System32</code> cures the symptom safely.</p>
+<p>Troubleshooting &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; separates corrupted transient state from healthy personal profiles—remember Corrupted SearchHost/SearchApp LocalCache or stalled ctfmon.exe input service blocks taskbar typing.</p>
+<p>Validating StartMenuExperienceHost and Explorer permissions via <code>/REPAIR</code> settles recurring &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; crashes. Pairing PowerShell verification with <code>Clear Search LocalCache cleanly (Strategy [I]) and verify ctfmon.exe stays active in System32</code> cures the symptom safely.</p>
 <p>Before executing <code>/CLEAN /REPAIR</code> around <code>Windows 11 Search Bar Won&#x27;t Let You Type</code>, verify internet access is available if DISM needs clean payload replacements from Windows Update endpoints. Confirm elevated Administrator permissions before scanning protected system paths around <code>Windows 11 Search Bar Won&#x27;t Let You Type</code>, and review <code>%ProgramData%\WSOC\Logs\</code> telemetry across recurring Windows 11/10 Fixes &amp; Errors maintenance.</p>
 <p>When evaluating Windows 11 and 10 responsiveness around <code>Windows 11 Search Bar Won&#x27;t Let You Type</code>, checking <code>User Safety Scope</code> and <code>WSOC (/CLEAN /REPAIR)</code> together clarifies where temporary cache growth actually impacts stability versus normal OS headroom during heavy workloads.</p>
 <p>Keeping <code>Windows 11/10 Fixes &amp; Errors</code> healthy on compact Windows 11 drives pairs clean <code>/CLEAN /REPAIR</code> sweeps around <code>Windows 11 Search Bar Won&#x27;t Let You Type</code> with smart monitoring—avoiding oversized log/dump buildup ahead of major Windows feature updates.</p>
@@ -182,7 +200,7 @@
       <tr>
           <td data-label="Resource / Code"><code>Windows 11 Search Bar Won&#x27;t Let You Type</code></td>
           <td data-label="Technical Context">Corrupted SearchHost/SearchApp LocalCache or stalled ctfmon.exe input service blocks taskbar typing</td>
-          <td class="wsoc-col" data-label="Non-Destructive Policy">Clear Search LocalCache cleanly (Strategy [I]) and verify ctfmon.exe stays active in System32</td>
+          <td class="wsoc-col" data-label="Non-Destructive Policy">Clear Search LocalCache (Strategy [I]) and verify ctfmon.exe stays active in System32</td>
         </tr>
 <tr>
           <td data-label="Resource / Code"><code>User Safety Scope</code></td>
@@ -211,11 +229,11 @@
 
 <div class="warning-box">
   <strong>What Not to Do</strong>
-  <p style="margin:0;color:var(--text-1);">Clear Search LocalCache cleanly (Strategy [I]) and verify ctfmon.exe stays active in System32.</p>
+  <p style="margin:0;color:var(--text-1);">Clear Search LocalCache (Strategy [I]) and verify ctfmon.exe stays active in System32.</p>
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</h2>
-<p>Standardize <code>UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</code> cleanly across setups: WSOC runs interactively or scripted with <code>/DRYRUN</code> auditing and reversible configuration backups.</p>
+<p>Standardize <code>UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</code> across setups: WSOC runs interactively or scripted with <code>/DRYRUN</code> auditing and reversible configuration backups.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>WSOC Terminal Command</span>
@@ -226,8 +244,8 @@
 <ol>
   <li>Confirm which shell host or policy triggers &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27; before running broad sweeps.</li>
 <li>Run WSOC <code>/CLEAN /REPAIR</code> safely to clear surrounding Temp/Update bottlenecks smoothly.</li>
-<li>Use Start -&gt; Restart once cleanly to flush kernel drivers and finalize shell fixes.</li>
-<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched cleanly while verifying <code>UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</code> stability post-reboot.</li>
+<li>Use Start -&gt; Restart once to flush kernel drivers and finalize shell fixes.</li>
+<li>Ensure personal shortcuts, Quick Access pins, and Microsoft Defender remain untouched while verifying <code>UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</code> stability post-reboot.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -236,10 +254,10 @@
 </div>
 
 <h2 id="faq">Key Safety &amp; Usage FAQ</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Are user files protected while repairing &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;?</h3><p>User workspaces stay 100% preserved—even when <code>/CLEAN /REPAIR</code> repairs broken system shell stores cleanly.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>When does <code>/CLEAN /REPAIR</code> need <code>/REPAIR</code> for &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;?</h3><p>Chaining DISM <code>/RestoreHealth</code> + <code>sfc /scannow</code> cleanly heals damaged System32 DLLs whenever cache resets alone don&#x27;t clear &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Why restart cleanly after stabilizing &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;?</h3><p>Shut Down utilizes Fast Startup (kernel hibernation) on Windows 11/10, whereas Restart executes a completely fresh kernel/driver initialization cleanly.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Can <code>/CLEAN /REPAIR</code> run offline once downloaded for <code>Windows 11 Search Bar Won&#x27;t Let You Type</code>?</h3><p>Before <code>/CLEAN /REPAIR</code> tunes power plans or NTFS defaults near <code>UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Are user files protected while repairing &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;?</h3><p>User workspaces stay 100% preserved—even when <code>/CLEAN /REPAIR</code> repairs broken system shell stores.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>When does <code>/CLEAN /REPAIR</code> need <code>/REPAIR</code> for &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;?</h3><p>Chaining DISM <code>/RestoreHealth</code> + <code>sfc /scannow</code> heals damaged System32 DLLs whenever cache resets alone don&#x27;t clear &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Why restart after stabilizing &#x27;Windows 11 Search Bar Won&#x27;t Let You Type&#x27;?</h3><p>Shut Down utilizes Fast Startup (kernel hibernation) on Windows 11/10, whereas Restart executes a completely fresh kernel/driver initialization.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Are changes backed up before WSOC modifies system settings?</h3><p>Before <code>/CLEAN /REPAIR</code> tunes power plans or NTFS defaults near <code>UI &amp; Shell Troubleshooting (Windows 11 Search Bar Won&#x27;t Let You Type)</code>, exact pre-run values export to <code>%ProgramData%\WSOC\Backups\</code> for 1-click <code>/RESTORE</code> recovery.</p></article>
 
 <h2 id="related">Recommended Next Guides</h2>
 <div class="related-grid">

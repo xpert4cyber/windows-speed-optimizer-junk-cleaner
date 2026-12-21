@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>How to Keep C:\Windows\Temp ACL Permissions Intact During Cleanup</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -206,7 +224,7 @@
   </div>
   <pre>(Get-Acl C:\Windows\Temp).Access | Select IdentityReference, FileSystemRights, AccessControlType | Format-Table -Auto</pre>
 </div>
-<p>Reviewing returned PowerShell objects on <code>C:\Windows\Temp (Root Directory)</code> verifies digital paths, permissions, and <code>RebootPending</code> flags cleanly before <code>/CLEAN /DRYRUN</code> commits changes.</p>
+<p>Reviewing returned PowerShell objects on <code>C:\Windows\Temp (Root Directory)</code> verifies digital paths, permissions, and <code>RebootPending</code> flags before <code>/CLEAN /DRYRUN</code> commits changes.</p>
 
 <div class="warning-box">
   <strong>Critical Caveat</strong>
@@ -214,7 +232,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Strategy [A] ACL-Preserving Temp Purge</h2>
-<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches cleanly inside an open-source script.</p>
+<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches inside an open-source script.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Recommended Flag Usage</span>
@@ -225,8 +243,8 @@
 <ol>
   <li>WSOC removes only child files/folders inside Temp directories (1h+ old) and leaves parent directory handles intact.</li>
 <li>Audit first using /CLEAN /DRYRUN.</li>
-<li>Let WSOC complete built-in safety checks across <code>C:\Windows\Temp (Root Directory)</code> cleanly—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
-<li>Compare pre- vs post-cleanup metrics cleanly (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DRYRUN</code> on <code>Strategy [A] ACL-Preserving Temp Purge</code>.</li>
+<li>Let WSOC complete built-in safety checks across <code>C:\Windows\Temp (Root Directory)</code>—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
+<li>Compare pre- vs post-cleanup metrics (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DRYRUN</code> on <code>Strategy [A] ACL-Preserving Temp Purge</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -237,7 +255,7 @@
 <h2 id="faq">Common Troubleshooting Q&amp;A</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How do I know if my C:\Windows\Temp ACLs were broken by an old script?</h3><p>Check Get-Acl C:\Windows\Temp—if normal local Users or IIS_IUSRS lack proper create-file access, setups often fail unexpectedly.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC touch C:\Windows\System32 permissions?</h3><p>Never.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [A] ACL-Preserving Temp Purge</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>C:\Windows\Temp (Root Directory)</code>, WSOC skips unsafe mutations cleanly, logs exact paths, and recommends one normal Windows Restart first.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [A] ACL-Preserving Temp Purge</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>C:\Windows\Temp (Root Directory)</code>, WSOC skips unsafe mutations, logs exact paths, and recommends one normal Windows Restart first.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [A] ACL-Preserving Temp Purge</code> support Windows 11 24H2/26H2 with backups?</h3><p>Downloads, browser logins, Quick Access pins, and Defender remain untouched during <code>Storage &amp; Temp Cleanup</code> maintenance while <code>/CLEAN /DRYRUN</code> focuses strictly on verified bloat around <code>C:\Windows\Temp (Root Directory)</code>.</p></article>
 
 <h2 id="related">Related in Storage &amp; Temp Cleanup</h2>
