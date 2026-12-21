@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can You Delete C:\Windows\System32\DriverStore\FileRepository?</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,7 +176,7 @@
           
 <div class="answer-box">
   <strong>Immediate Action Answer</strong>
-  <p>C:\Windows\System32\DriverStore\FileRepository (<code>C:\Windows\System32\DriverStore\FileRepository</code>) safety verdict: **CRITICAL OS DRIVER STORE — Use pnputil ONLY, never manual delete!**. FileRepository stores installed hardware driver binaries. Manually deleting directories inside DriverStore breaks device re-detection and Printer/USB/GPU stability; only prune genuinely obsolete orphaned OEM drivers via pnputil. Check <code>pnputil /enum-drivers | Select-String &#x27;Published Name|Original Name&#x27; | Select -First 16</code> cleanly first.</p>
+  <p>C:\Windows\System32\DriverStore\FileRepository (<code>C:\Windows\System32\DriverStore\FileRepository</code>) safety verdict: **CRITICAL OS DRIVER STORE — Use pnputil ONLY, never manual delete!**. FileRepository stores installed hardware driver binaries. Manually deleting directories inside DriverStore breaks device re-detection and Printer/USB/GPU stability; only prune genuinely obsolete orphaned OEM drivers via pnputil. Check <code>pnputil /enum-drivers | Select-String &#x27;Published Name|Original Name&#x27; | Select -First 16</code> first.</p>
 </div>
 
 <h2 id="root-cause">Engineering Root Cause</h2>
@@ -207,7 +225,7 @@
   </div>
   <pre>pnputil /enum-drivers | Select-String &#x27;Published Name|Original Name&#x27; | Select -First 16</pre>
 </div>
-<p>Checking attributes and configuration values on <code>C:\Windows\System32\DriverStore\FileRepository</code> confirms readiness cleanly ahead of reversible <code>/DRYRUN</code> workflows.</p>
+<p>Checking attributes and configuration values on <code>C:\Windows\System32\DriverStore\FileRepository</code> confirms readiness ahead of reversible <code>/DRYRUN</code> workflows.</p>
 
 <div class="warning-box">
   <strong>Key Safeguard Note</strong>
@@ -226,7 +244,7 @@
 <ol>
   <li>Verify <code>C:\Windows\System32\DriverStore\FileRepository</code> real storage footprint using the PowerShell read-only snippet above.</li>
 <li>Use WSOC <code>/CLEAN /DRYRUN</code> to reclaim validated junk while leaving protected paths around <code>C:\Windows\System32\DriverStore\FileRepository</code> safe.</li>
-<li>Recheck free volume capacity cleanly after finishing servicing cleanup.</li>
+<li>Recheck free volume capacity after finishing servicing cleanup.</li>
 <li>Wait ~2 minutes after <code>/CLEAN /DRYRUN</code> finishes, re-verify <code>C:\Windows\System32\DriverStore\FileRepository</code> via the PowerShell check above, and keep backups safe for <code>/RESTORE</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -236,10 +254,10 @@
 </div>
 
 <h2 id="faq">Help &amp; Edge Cases</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Does deleting C:\Windows\System32\DriverStore\FileRepository speed up Windows 11?</h3><p>Performance stays best when disposable targets empty cleanly while core <code>C:\Windows\System32\DriverStore\FileRepository</code> components (if Use pnputil / DISM Only) stay governed by DISM/API tools.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does deleting C:\Windows\System32\DriverStore\FileRepository speed up Windows 11?</h3><p>Performance stays best when disposable targets empty while core <code>C:\Windows\System32\DriverStore\FileRepository</code> components (if Use pnputil / DISM Only) stay governed by DISM/API tools.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC honor the Use pnputil / DISM Only safety rule for C:\Windows\System32\DriverStore\FileRepository?</h3><p>WSOC enforces <code>CRITICAL OS DRIVER STORE — Use pnputil ONLY, never manual delete!</code> strictly across all 26 A–Z strategies—avoiding protected OS trees, checking pending reboots, and pruning only verified temporary bloat.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What if someone already deleted <code>C:\Windows\System32\DriverStore\FileRepository</code> blindly?</h3><p>Check Recycle Bin or System Restore immediately, then execute WSOC <code>/ALL /REPAIR</code> (<code>DISM /RestoreHealth</code> + <code>sfc /scannow</code>) to regenerate missing OS files.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Can <code>/CLEAN /DRYRUN</code> run offline once downloaded for <code>C:\Windows\System32\DriverStore\FileRepository</code>?</h3><p>App launches stay fast because <code>/CLEAN /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Safe vs Unsafe Windows Folders</code> (<code>C:\Windows\System32\DriverStore\FileRepository</code>).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Will this workflow slow down app launches or wipe active caches?</h3><p>App launches stay fast because <code>/CLEAN /DRYRUN</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Safe vs Unsafe Windows Folders</code> (<code>C:\Windows\System32\DriverStore\FileRepository</code>).</p></article>
 
 <h2 id="related">Continue Exploring Safe vs Unsafe Windows Folders</h2>
 <div class="related-grid">

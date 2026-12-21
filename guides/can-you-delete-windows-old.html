@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can You Delete C:\Windows.old? (Conditional Safe) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>Validated Fix Overview</strong>
-  <p>Thinking of removing C:\Windows.old inside <code>C:\Windows.old</code>? Hold on—verdict is Safe via Disk Cleanup after testing update. Windows.old holds your previous OS build for the 10-day Go Back rollback window after major Windows 11 updates. Once you confirm drivers and apps work cleanly, use cleanmgr -&gt; Previous Windows installation(s) rather than raw manual delete.</p>
+  <p>Thinking of removing C:\Windows.old inside <code>C:\Windows.old</code>? Hold on—verdict is Safe via Disk Cleanup after testing update. Windows.old holds your previous OS build for the 10-day Go Back rollback window after major Windows 11 updates. Once you confirm drivers and apps work, use cleanmgr -&gt; Previous Windows installation(s) rather than raw manual delete.</p>
 </div>
 
 <h2 id="root-cause">Operational Background</h2>
-<p>Directory trees under Windows and AppData vary wildly from disposable log dumps to critical boot manifests. Regarding C:\Windows.old at <code>C:\Windows.old</code>: Windows.old holds your previous OS build for the 10-day Go Back rollback window after major Windows 11 updates. Once you confirm drivers and apps work cleanly, use cleanmgr -&gt; Previous Windows installation(s) rather than raw manual delete.</p>
-<p>Staging and diagnostic folders such as C:\Windows.old can be trimmed only once pending installs, restarts, or crash triage finish cleanly. Respecting <code>/CLEAN /DRYRUN</code> boundaries avoids the classic mistake here: Once Windows.old is deleted, downgrading back via Recovery Settings is disabled.</p>
+<p>Directory trees under Windows and AppData vary wildly from disposable log dumps to critical boot manifests. Regarding C:\Windows.old at <code>C:\Windows.old</code>: Windows.old holds your previous OS build for the 10-day Go Back rollback window after major Windows 11 updates. Once you confirm drivers and apps work, use cleanmgr -&gt; Previous Windows installation(s) rather than raw manual delete.</p>
+<p>Staging and diagnostic folders such as C:\Windows.old can be trimmed only once pending installs, restarts, or crash triage finish. Respecting <code>/CLEAN /DRYRUN</code> boundaries avoids the classic mistake here: Once Windows.old is deleted, downgrading back via Recovery Settings is disabled.</p>
 <p>Executing <code>/CLEAN /DRYRUN</code> interactively or unattended exits memory completely afterward—avoiding persistent tray monitors or CPU drag while stabilizing <code>Can You Safely Delete C:\Windows.old? Verdict: Safe via Disk Cleanup after testing update</code>. Windows 11 24H2 and 26H2 dropped legacy <code>wmic.exe</code>, making native .NET storage checks, PowerShell CIM, and System32 tools essential for <code>Can You Safely Delete C:\Windows.old? Verdict: Safe via Disk Cleanup after testing update</code>.</p>
 <p>Pairing clean <code>Filesystem Audit (Conditional Safe)</code> execution with periodic hardware checks around <code>C:\Windows.old</code> and <code>Safety Boundary</code> safeguards NTFS durability, preserves ClearType and battery profiles, and verifies every reclaim target transparently.</p>
 <p>Keeping <code>Safe vs Unsafe Windows Folders</code> healthy on compact Windows 11 drives pairs clean <code>/CLEAN /DRYRUN</code> sweeps around <code>C:\Windows.old</code> with smart monitoring—avoiding oversized log/dump buildup ahead of major Windows feature updates.</p>
@@ -215,10 +233,10 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Filesystem Audit (Conditional Safe)</h2>
-<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches cleanly inside an open-source script.</p>
+<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches inside an open-source script.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
-    <span>Batch + PowerShell Invocation</span>
+    <span>Windows CMD (use &amp; in PowerShell)</span>
     <button class="code-copy-btn" type="button">Copy</button>
   </div>
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /CLEAN /DRYRUN</pre>
@@ -226,8 +244,8 @@
 <ol>
   <li>Confirm attributes, pending restarts, and hardlink counts inside <code>C:\Windows.old</code> first.</li>
 <li>Use WSOC <code>/CLEAN /DRYRUN</code> to reclaim validated junk while leaving protected paths around <code>C:\Windows.old</code> safe.</li>
-<li>Recheck free volume capacity cleanly after finishing servicing cleanup.</li>
-<li>Use Windows Restart once cleanly if <code>Filesystem Audit (Conditional Safe)</code> reported locked driver handles or queued Servicing operations around <code>Safe vs Unsafe Windows Folders</code>.</li>
+<li>Recheck free volume capacity after finishing servicing cleanup.</li>
+<li>Use Windows Restart once if <code>Filesystem Audit (Conditional Safe)</code> reported locked driver handles or queued Servicing operations around <code>Safe vs Unsafe Windows Folders</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>

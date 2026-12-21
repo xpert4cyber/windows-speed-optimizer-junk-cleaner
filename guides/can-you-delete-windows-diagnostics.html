@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can You Delete C:\Windows\diagnostics? (DO NOT DELETE) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,8 +181,8 @@
 
 <h2 id="root-cause">Engineering Root Cause</h2>
 <p>Panic-deleting unfamiliar directories on C:\ to cure low disk space causes more unbootable PCs than malware. Examining C:\Windows\diagnostics (<code>C:\Windows\diagnostics</code>) clarifies its exact role: Holds official Windows Troubleshooter scripts (Audio, Network, Update, Printer). Removing it breaks Settings troubleshooting wizards while saving &lt;50 MB.</p>
-<p>Operating-system structures at <code>C:\Windows\diagnostics</code> appear deceptively large in Explorer because NTFS hardlinks count shared blocks twice. Guardrail for <code>C:\Windows\diagnostics</code>: Delete %LOCALAPPDATA%\ElevatedDiagnostics temporary outputs (Strategy [L]) instead.</p>
-<p>Before executing <code>/ALL /REPAIR</code> around <code>C:\Windows\diagnostics</code>, verify internet access is available if DISM needs clean payload replacements from Windows Update endpoints. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/ALL /REPAIR</code> cleanly keeps <code>Safe vs Unsafe Windows Folders</code> storage balanced while guarding pins and passwords.</p>
+<p><code>C:\Windows\diagnostics</code> contains built-in Windows troubleshooting packs and manifests; it is relatively small and protected by TrustedInstaller. Guardrail for <code>C:\Windows\diagnostics</code>: Delete %LOCALAPPDATA%\ElevatedDiagnostics temporary outputs (Strategy [L]) instead.</p>
+<p>Before executing <code>/ALL /REPAIR</code> around <code>C:\Windows\diagnostics</code>, verify internet access is available if DISM needs clean payload replacements from Windows Update endpoints. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/ALL /REPAIR</code> keeps <code>Safe vs Unsafe Windows Folders</code> storage balanced while guarding pins and passwords.</p>
 <p>Unlike aggressive one-click tweak utilities that overwrite ACLs near <code>C:\Windows\diagnostics</code>, honoring Windows service boundaries (<code>Safety Boundary</code>) keeps <code>Filesystem Audit (DO NOT DELETE)</code> clean across future cumulative feature updates with full audit visibility via <code>%ProgramData%\WSOC\Logs\</code>.</p>
 <p>Admin checklist takeaway for <code>Filesystem Audit (DO NOT DELETE)</code>: verify SHA-256 checksums on downloaded scripts, simulate targets read-only under <code>/DRYRUN</code>, and preserve automatic rollback points alongside <code>C:\Windows\diagnostics</code> diagnostics.</p>
 
@@ -207,7 +225,7 @@
   </div>
   <pre>Get-ChildItem C:\Windows\diagnostics\system -EA 0 | Select Name</pre>
 </div>
-<p>Comparing folder totals on <code>C:\Windows\diagnostics</code> helps focus cleanup cleanly while leaving neighboring settings or active workspace folders untouched.</p>
+<p>Comparing folder totals on <code>C:\Windows\diagnostics</code> helps focus cleanup while leaving neighboring settings or active workspace folders untouched.</p>
 
 <div class="warning-box">
   <strong>Operational Caution</strong>
@@ -226,7 +244,7 @@
 <ol>
   <li>Verify <code>C:\Windows\diagnostics</code> real storage footprint using the PowerShell read-only snippet above.</li>
 <li>Automate safe DISM / cache hygiene with <code>/ALL /REPAIR</code> matching C:\Windows\diagnostics&#x27;s verdict.</li>
-<li>Keep Restore snapshots active cleanly whenever auditing unfamiliar Windows root trees.</li>
+<li>Keep Restore snapshots active whenever auditing unfamiliar Windows root trees.</li>
 <li>Wait ~2 minutes after <code>/ALL /REPAIR</code> finishes, re-verify <code>C:\Windows\diagnostics</code> via the PowerShell check above, and keep backups safe for <code>/RESTORE</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -239,7 +257,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does deleting C:\Windows\diagnostics speed up Windows 11?</h3><p>Only verified disposable caches yield safe relief; deleting protected paths (DO NOT DELETE) triggers broken updates, slow rebuilds, or boot crashes.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How does WSOC treat C:\Windows\diagnostics automatically?</h3><p>WSOC enforces <code>Built-in Troubleshooters — DO NOT DELETE</code> strictly across all 26 A–Z strategies—avoiding protected OS trees, checking pending reboots, and pruning only verified temporary bloat.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What repairs broken permissions if C:\Windows\diagnostics got Shift+Deleted?</h3><p>Rebuilding broken <code>C:\Windows\diagnostics</code> permissions may require System Restore (<code>/RESTORE</code>) paired with official <code>/REPAIR</code> servicing checks.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Will fixing <code>C:\Windows\diagnostics</code> via <code>Safe vs Unsafe Windows Folders</code> slow app startup later?</h3><p>App launches stay fast because <code>/ALL /REPAIR</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Safe vs Unsafe Windows Folders</code> (<code>C:\Windows\diagnostics</code>).</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Will this workflow slow down app launches or wipe active caches?</h3><p>App launches stay fast because <code>/ALL /REPAIR</code> refuses destructive Prefetch/shader wipes while eliminating stalled bloat across <code>Safe vs Unsafe Windows Folders</code> (<code>C:\Windows\diagnostics</code>).</p></article>
 
 <h2 id="related">More Safe vs Unsafe Windows Folders Guides</h2>
 <div class="related-grid">

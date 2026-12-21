@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>cleanmgr.exe /sagerun:100 Guide (Win 11/10) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p><code>cleanmgr.exe /sagerun:100</code> explained cleanly: Runs Windows classic Disk Cleanup profile #0100 unattended once safe StateFlags are configured. Execute <code>Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\DownloadsFolder&#x27; -EA 0 | Select StateFlags0100</code> in PowerShell or Terminal to inspect state cleanly on Windows 11 24H2/26H2—Lock DownloadsFolder=0 and D3D Shader Cache=0 explicitly beforehand.</p>
+  <p><code>cleanmgr.exe /sagerun:100</code> explained cleanly: Runs Windows classic Disk Cleanup profile #0100 unattended once safe StateFlags are configured. Execute <code>Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\DownloadsFolder&#x27; -EA 0 | Select StateFlags0100</code> in PowerShell or Terminal to inspect state on Windows 11 24H2/26H2—Lock DownloadsFolder=0 and D3D Shader Cache=0 explicitly beforehand.</p>
 </div>
 
 <h2 id="root-cause">Technical Mechanics &amp; Context</h2>
 <p>As Windows 11 24H2 drops legacy tools like WMIC, native expertise around <code>cleanmgr.exe /sagerun:100</code> separates modern clean scripts from brittle legacy batch files: Runs Windows classic Disk Cleanup profile #0100 unattended once safe StateFlags are configured.</p>
-<p>Understanding exact flags inside <code>cleanmgr.exe /sagerun:100</code> unlocks deep Windows telemetry cleanly directly from elevated Terminal. In production automation, remember <code>Lock DownloadsFolder=0 and D3D Shader Cache=0 explicitly beforehand</code> alongside one strict rule: Always wrap unattended cleanmgr execution inside a watchdog timeout.</p>
+<p>Understanding exact flags inside <code>cleanmgr.exe /sagerun:100</code> unlocks deep Windows telemetry directly from elevated Terminal. In production automation, remember <code>Lock DownloadsFolder=0 and D3D Shader Cache=0 explicitly beforehand</code> alongside one strict rule: Always wrap unattended cleanmgr execution inside a watchdog timeout.</p>
 <p>Executing <code>/CLEAN /DRYRUN</code> interactively or unattended exits memory completely afterward—avoiding persistent tray monitors or CPU drag while stabilizing <code>Using cleanmgr.exe /sagerun:100 Safely on Windows 11 (24H2/26H2) &amp; Windows 10</code>. Windows 11 24H2 and 26H2 dropped legacy <code>wmic.exe</code>, making native .NET storage checks, PowerShell CIM, and System32 tools essential for <code>Using cleanmgr.exe /sagerun:100 Safely on Windows 11 (24H2/26H2) &amp; Windows 10</code>.</p>
 <p>Pairing clean <code>CLI &amp; PowerShell (cleanmgr.exe /sagerun:100)</code> execution with periodic hardware checks around <code>cleanmgr.exe /sagerun:100</code> and <code>Guardrail / 24H2 Rule</code> safeguards NTFS durability, preserves ClearType and battery profiles, and verifies every reclaim target transparently.</p>
 <p>Verification wrap-up for <code>CLI &amp; PowerShell (cleanmgr.exe /sagerun:100)</code>: after applying <code>/CLEAN /DRYRUN</code> and completing any queued Windows Restart, re-checking <code>cleanmgr.exe /sagerun:100</code> confirms durable <code>PowerShell &amp; CMD Reference</code> performance without background services remaining loaded.</p>
@@ -215,7 +233,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: CLI &amp; PowerShell (cleanmgr.exe /sagerun:100)</h2>
-<p>Automate CLI &amp; PowerShell (cleanmgr.exe /sagerun:100) cleanly across Windows 11 24H2/26H2 and Windows 10 via transparent Batch + PowerShell automation, backed by <code>/DRYRUN</code> previews and <code>/RESTORE</code> points.</p>
+<p>Automate CLI &amp; PowerShell (cleanmgr.exe /sagerun:100) across Windows 11 24H2/26H2 and Windows 10 via transparent Batch + PowerShell automation, backed by <code>/DRYRUN</code> previews and <code>/RESTORE</code> points.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Recommended Flag Usage</span>
@@ -224,10 +242,10 @@
   <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /CLEAN /DRYRUN</pre>
 </div>
 <ol>
-  <li>Inspect your current baseline values cleanly with <code>cleanmgr.exe /sagerun:100</code> first.</li>
+  <li>Inspect your current baseline values with <code>cleanmgr.exe /sagerun:100</code> first.</li>
 <li>Let WSOC <code>/CLEAN /DRYRUN</code> chain safe storage, networking, or servicing routines together.</li>
-<li>Verify exit status cleanly once unattended or interactive execution completes.</li>
-<li>Compare pre- vs post-cleanup metrics cleanly (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DRYRUN</code> on <code>CLI &amp; PowerShell (cleanmgr.exe /sagerun:100)</code>.</li>
+<li>Verify exit status once unattended or interactive execution completes.</li>
+<li>Compare pre- vs post-cleanup metrics (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DRYRUN</code> on <code>CLI &amp; PowerShell (cleanmgr.exe /sagerun:100)</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -236,7 +254,7 @@
 </div>
 
 <h2 id="faq">Additional FAQ</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>cleanmgr.exe /sagerun:100</code> supported cleanly on Windows 11 24H2 and 26H2?</h3><p>Stock Windows 10 and 11 24H2/26H2 run <code>cleanmgr.exe /sagerun:100</code> out of the box cleanly without downloading external packages.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Is <code>cleanmgr.exe /sagerun:100</code> supported on Windows 11 24H2 and 26H2?</h3><p>Stock Windows 10 and 11 24H2/26H2 run <code>cleanmgr.exe /sagerun:100</code> out of the box without downloading external packages.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>How can I dry-run workflows using <code>cleanmgr.exe /sagerun:100</code> safely?</h3><p>Preview <code>Get-ItemProperty &#x27;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VolumeCaches\DownloadsFolder&#x27; -EA 0 | Select StateFlags0100</code> output directly and validate edge rules first: Always wrap unattended cleanmgr execution inside a watchdog timeout.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Can changes related to <code>cleanmgr.exe /sagerun:100</code> workflows be rolled back?</h3><p>Diagnostic calls leave zero footprint; state-changing optimization modules inside WSOC record native rollback snapshots automatically.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>CLI &amp; PowerShell (cleanmgr.exe /sagerun:100)</code> support Windows 11 24H2/26H2 with backups?</h3><p>Downloads, browser logins, Quick Access pins, and Defender remain untouched during <code>PowerShell &amp; CMD Reference</code> maintenance while <code>/CLEAN /DRYRUN</code> focuses strictly on verified bloat around <code>cleanmgr.exe /sagerun:100</code>.</p></article>

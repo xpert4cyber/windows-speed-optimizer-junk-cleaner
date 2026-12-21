@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>diskpart list volume Read-Only Inspect Guide (Win 11/10) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,8 +181,8 @@
 
 <h2 id="root-cause">Diagnostic Mechanics Explained</h2>
 <p>As Windows 11 24H2 drops legacy tools like WMIC, native expertise around <code>diskpart list volume Read-Only Inspect</code> separates modern clean scripts from brittle legacy batch files: Verifies EFI, Recovery, and mounted drive partition layout safely before adjusting storage.</p>
-<p>Wrapping <code>diskpart list volume Read-Only Inspect</code> cleanly inside defensive checks prevents hanging unattended cleanups or masking real servicing status. In production automation, remember <code>PowerShell Get-Partition prints cleaner non-interactive output than interactive diskpart</code> alongside one strict rule: Never run clean or delete partition inside diskpart unless wiping a whole disk intentionally!</p>
-<p>Testing <code>/ALL /DRYRUN</code> (with <code>/DRYRUN</code> first) checks every target path cleanly across <code>diskpart list volume Read-Only Inspect</code> on Windows 11 24H2/26H2 (<code>wmic</code>-free) and Windows 10 without touching user libraries. Keeping core OS components, AppData configs, and Defender shields strictly intact around <code>diskpart list volume Read-Only Inspect</code> lets <code>PowerShell &amp; CMD Reference</code> repairs stay predictable across reboots.</p>
+<p>Wrapping <code>diskpart list volume Read-Only Inspect</code> inside defensive checks prevents hanging unattended cleanups or masking real servicing status. In production automation, remember <code>PowerShell Get-Partition prints cleaner non-interactive output than interactive diskpart</code> alongside one strict rule: Never run clean or delete partition inside diskpart unless wiping a whole disk intentionally!</p>
+<p>Testing <code>/ALL /DRYRUN</code> (with <code>/DRYRUN</code> first) checks every target path across <code>diskpart list volume Read-Only Inspect</code> on Windows 11 24H2/26H2 (<code>wmic</code>-free) and Windows 10 without touching user libraries. Keeping core OS components, AppData configs, and Defender shields strictly intact around <code>diskpart list volume Read-Only Inspect</code> lets <code>PowerShell &amp; CMD Reference</code> repairs stay predictable across reboots.</p>
 <p>Balancing cleanup savings near <code>diskpart list volume Read-Only Inspect</code> against preserving <code>Guardrail / 24H2 Rule</code> ensures recurring <code>PowerShell &amp; CMD Reference</code> hygiene stays fast without causing cold-cache rebuild slowdowns when launching everyday apps or dev workspaces under <code>CLI &amp; PowerShell (diskpart list volume Read-Only Inspect)</code>.</p>
 <p>Long-term <code>PowerShell &amp; CMD Reference</code> reliability stems from consistent monthly hygiene rather than harsh tweaks: letting <code>/ALL /DRYRUN</code> inspect <code>diskpart list volume Read-Only Inspect</code> conservatively prevents recurring clutter while protecting user workspaces.</p>
 
@@ -199,7 +217,7 @@
 </div>
 
 <h2 id="manual-method">Copy-Ready PowerShell / CMD Check</h2>
-<p>Runs <code>diskpart list volume Read-Only Inspect</code> cleanly inside an elevated Windows Terminal, PowerShell, or CMD session.</p>
+<p>Runs <code>diskpart list volume Read-Only Inspect</code> inside an elevated Windows Terminal, PowerShell, or CMD session.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Built-In Windows CLI</span>
@@ -207,7 +225,7 @@
   </div>
   <pre>Get-Partition | Select DiskNumber,PartitionNumber,DriveLetter,Type,@{N=&#x27;GB&#x27;;E={[math]::Round($_.Size/1GB,2)}}</pre>
 </div>
-<p>Checking attributes and configuration values on <code>diskpart list volume Read-Only Inspect</code> confirms readiness cleanly ahead of reversible <code>/DRYRUN</code> workflows.</p>
+<p>Checking attributes and configuration values on <code>diskpart list volume Read-Only Inspect</code> confirms readiness ahead of reversible <code>/DRYRUN</code> workflows.</p>
 
 <div class="warning-box">
   <strong>Risk &amp; Mistake to Avoid</strong>
@@ -226,7 +244,7 @@
 <ol>
   <li>Verify live diagnostics via the <code>diskpart list volume Read-Only Inspect</code> snippet above before applying automated sweeps.</li>
 <li>Let WSOC <code>/ALL /DRYRUN</code> chain safe storage, networking, or servicing routines together.</li>
-<li>Verify exit status cleanly once unattended or interactive execution completes.</li>
+<li>Verify exit status once unattended or interactive execution completes.</li>
 <li>Inspect generated <code>CLI &amp; PowerShell (diskpart list volume Read-Only Inspect)</code> log files inside <code>%ProgramData%\WSOC\Logs\</code> afterward and confirm healthy system metrics around <code>diskpart list volume Read-Only Inspect</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">

@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean npm, pip &amp; NuGet Developer Caches Safely in Windows 11</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -164,7 +182,7 @@
 <h2 id="root-cause">Subsystem Cause Analysis</h2>
 <p>Developers working offline or building CI pipelines sometimes rely on cached npm/pip wheels, so cleaning them unprompted in a generic cleaner can annoy coders. Putting developer cache purging behind an explicit opt-in /DEVCACHE flag gives programmers full control.</p>
 <p>Developers working offline should verify current dependency mirrors before purging package stores under <code>/CLEAN /DEVCACHE /DRYRUN</code>, since subsequent builds re-fetch cleared upstream archives automatically. Auditing <code>%LOCALAPPDATA%\pip\Cache</code> via native PowerShell queries before applying cleanup ensures locked files or active installers remain untouched around <code>Strategy [L] + /DEVCACHE Developer Mode</code>.</p>
-<p>Routine telemetry audits around <code>%LOCALAPPDATA%\pip\Cache</code> confirm whether <code>%APPDATA%\npm-cache &amp; %LOCALAPPDATA%\npm-cache</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/CLEAN /DEVCACHE /DRYRUN</code> on desktops and laptops alike.</p>
+<p>Routine health checks around <code>%LOCALAPPDATA%\pip\Cache</code> confirm whether <code>%APPDATA%\npm-cache &amp; %LOCALAPPDATA%\npm-cache</code> pressure stems from stale caches, pending restarts, or misconfigured policies before toggling changes safely with <code>/CLEAN /DEVCACHE /DRYRUN</code> on desktops and laptops alike.</p>
 <p>Long-term <code>Browser &amp; App Caches</code> reliability stems from consistent monthly hygiene rather than harsh tweaks: letting <code>/CLEAN /DEVCACHE /DRYRUN</code> inspect <code>%LOCALAPPDATA%\pip\Cache</code> conservatively prevents recurring clutter while protecting user workspaces.</p>
 
 <h2 id="targets">Affected Components Matrix</h2>
@@ -214,7 +232,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Strategy [L] + /DEVCACHE Developer Mode</h2>
-<p>Keep maintenance reproducible with <code>/CLEAN /DEVCACHE /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches cleanly inside an open-source script.</p>
+<p>Keep maintenance reproducible with <code>/CLEAN /DEVCACHE /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches inside an open-source script.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>Recommended Flag Usage</span>
@@ -225,8 +243,8 @@
 <ol>
   <li>Preview exact dev cache savings with /CLEAN /DEVCACHE /DRYRUN.</li>
 <li>Run /CLEAN /DEVCACHE when ready to reclaim space without touching active repo folders.</li>
-<li>Let WSOC complete built-in safety checks across <code>%LOCALAPPDATA%\pip\Cache</code> cleanly—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
-<li>Compare pre- vs post-cleanup metrics cleanly (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DEVCACHE /DRYRUN</code> on <code>Strategy [L] + /DEVCACHE Developer Mode</code>.</li>
+<li>Let WSOC complete built-in safety checks across <code>%LOCALAPPDATA%\pip\Cache</code>—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
+<li>Compare pre- vs post-cleanup metrics (<code>Get-PSDrive</code>) and store <code>%ProgramData%\WSOC\Backups\</code> intact after running <code>/CLEAN /DEVCACHE /DRYRUN</code> on <code>Strategy [L] + /DEVCACHE Developer Mode</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -237,7 +255,7 @@
 <h2 id="faq">Additional FAQ</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will /DEVCACHE delete node_modules or Python virtualenvs inside my repos?</h3><p>No. Only global downloaded package tarball caches under AppData are targeted.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why doesn&#x27;t WSOC /ALL delete dev caches unless /DEVCACHE is added?</h3><p>To prevent breaking offline developer workflows unexpectedly.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [L] + /DEVCACHE Developer Mode</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>%LOCALAPPDATA%\pip\Cache</code>, WSOC skips unsafe mutations cleanly, logs exact paths, and recommends one normal Windows Restart first.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [L] + /DEVCACHE Developer Mode</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>%LOCALAPPDATA%\pip\Cache</code>, WSOC skips unsafe mutations, logs exact paths, and recommends one normal Windows Restart first.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [L] + /DEVCACHE Developer Mode</code> support Windows 11 24H2/26H2 with backups?</h3><p>Downloads, browser logins, Quick Access pins, and Defender remain untouched during <code>Browser &amp; App Caches</code> maintenance while <code>/CLEAN /DEVCACHE /DRYRUN</code> focuses strictly on verified bloat around <code>%LOCALAPPDATA%\pip\Cache</code>.</p></article>
 
 <h2 id="related">Browse Matching Tutorials</h2>

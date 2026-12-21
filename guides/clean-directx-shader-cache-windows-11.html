@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Should You Clear DirectX Shader Cache in Windows 11? | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -191,7 +209,7 @@
 <tr>
           <td data-label="Diagnostic Subject"><code>WSOC (/CLEAN /DRYRUN)</code></td>
           <td data-label="System Role">Automated verification &amp; safe cleanup for Browser &amp; App Caches</td>
-          <td class="wsoc-col" data-label="Engineering Boundary">Logs every step for <code>%LOCALAPPDATA%\D3DSCache (&lt;30 days)</code> cleanly in <code>%ProgramData%\WSOC\Logs\</code></td>
+          <td class="wsoc-col" data-label="Engineering Boundary">Logs every step for <code>%LOCALAPPDATA%\D3DSCache (&lt;30 days)</code> in <code>%ProgramData%\WSOC\Logs\</code></td>
         </tr>
     </tbody>
   </table>
@@ -206,7 +224,7 @@
   </div>
   <pre>$old = Get-ChildItem &quot;$env:LOCALAPPDATA\D3DSCache&quot; -Recurse -File -EA 0 | Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) }; [PSCustomObject]@{StaleFiles=$old.Count; StaleMB=[math]::Round(($old|Measure Length -Sum).Sum/1MB,1)}</pre>
 </div>
-<p>Comparing folder totals on <code>%LOCALAPPDATA%\D3DSCache (&lt;30 days)</code> helps focus cleanup cleanly while leaving neighboring settings or active workspace folders untouched.</p>
+<p>Comparing folder totals on <code>%LOCALAPPDATA%\D3DSCache (&lt;30 days)</code> helps focus cleanup while leaving neighboring settings or active workspace folders untouched.</p>
 
 <div class="warning-box">
   <strong>Preserve Stability</strong>
@@ -214,7 +232,7 @@
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Strategy [G] Stale DirectX Shader Prune</h2>
-<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches cleanly inside an open-source script.</p>
+<p>Keep maintenance reproducible with <code>/CLEAN /DRYRUN</code>—handling native cleanmgr, age-filtered Temp safety, and repair switches inside an open-source script.</p>
 <div class="code-block-wrap">
   <div class="code-block-head">
     <span>WSOC Execution Switch</span>
@@ -225,8 +243,8 @@
 <ol>
   <li>WSOC locks cleanmgr&#x27;s aggressive D3D Shader Cache deletion to 0 in Strategy [K].</li>
 <li>Strategy [G] prunes only shader files older than 30 days across DirectX, NVIDIA, AMD, and Intel.</li>
-<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved cleanly.</li>
-<li>Record reclaimed space or latency gains from <code>%LOCALAPPDATA%\D3DSCache (&lt;30 days)</code> cleanly and re-check <code>Browser &amp; App Caches</code> health monthly following Patch Tuesday.</li>
+<li>Run <code>/CLEAN /DRYRUN</code> inside an elevated Windows Terminal (use <code>/DRYRUN</code> when previewing targets) while keeping active desktop apps saved.</li>
+<li>Record reclaimed space or latency gains from <code>%LOCALAPPDATA%\D3DSCache (&lt;30 days)</code> and re-check <code>Browser &amp; App Caches</code> health monthly following Patch Tuesday.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>

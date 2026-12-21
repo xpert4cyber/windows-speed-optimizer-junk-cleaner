@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can You Delete SoftwareDistribution\DataStore? (Keep</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -163,7 +181,7 @@
 
 <h2 id="root-cause">Underlying Windows Mechanism</h2>
 <p>Panic-deleting unfamiliar directories on C:\ to cure low disk space causes more unbootable PCs than malware. Examining SoftwareDistribution\DataStore (<code>C:\Windows\SoftwareDistribution\DataStore</code>) clarifies its exact role: DataStore\DataStore.edb tracks Windows Update installation history and metadata. Deleting only Download (when RebootPending=False) frees space while keeping update history healthy.</p>
-<p>Even inside cleanable paths like <code>C:\Windows\SoftwareDistribution\DataStore</code>, respecting API cmdlets, file-age filters, and NTFS junctions prevents breaking active apps. Never ignore this caveat on <code>C:\Windows\SoftwareDistribution\DataStore</code>: Use WSOC Strategy [D] so Download clears cleanly while DataStore stays safe.</p>
+<p>Even inside cleanable paths like <code>C:\Windows\SoftwareDistribution\DataStore</code>, respecting API cmdlets, file-age filters, and NTFS junctions prevents breaking active apps. Never ignore this caveat on <code>C:\Windows\SoftwareDistribution\DataStore</code>: Use WSOC Strategy [D] so Download clears while DataStore stays safe.</p>
 <p>Executing <code>/CLEAN /DRYRUN</code> interactively or unattended exits memory completely afterward—avoiding persistent tray monitors or CPU drag while stabilizing <code>Can You Safely Delete SoftwareDistribution\DataStore? Verdict: DO NOT DELETE routinely — Stores Update History!</code>. Windows 11 24H2 and 26H2 dropped legacy <code>wmic.exe</code>, making native .NET storage checks, PowerShell CIM, and System32 tools essential for <code>Can You Safely Delete SoftwareDistribution\DataStore? Verdict: DO NOT DELETE routinely — Stores Update History!</code>.</p>
 <p>Enterprise helpdesks auditing <code>C:\Windows\SoftwareDistribution\DataStore</code> prioritize transparent native scripts over closed binaries because keeping <code>Safety Boundary</code> intact prevents post-cleanup support tickets under <code>Filesystem Audit (Keep (Clean Download Only))</code> and avoids unexpected update retries.</p>
 <p>Keeping <code>Safe vs Unsafe Windows Folders</code> healthy on compact Windows 11 drives pairs clean <code>/CLEAN /DRYRUN</code> sweeps around <code>C:\Windows\SoftwareDistribution\DataStore</code> with smart monitoring—avoiding oversized log/dump buildup ahead of major Windows feature updates.</p>
@@ -187,7 +205,7 @@
 <tr>
           <td data-label="Key Artifact"><code>Safety Boundary</code></td>
           <td data-label="Observed Effect">Subsystem dependency around SoftwareDistribution\DataStore</td>
-          <td class="wsoc-col" data-label="Safety Guarantee">Use WSOC Strategy [D] so Download clears cleanly while DataStore stays safe.</td>
+          <td class="wsoc-col" data-label="Safety Guarantee">Use WSOC Strategy [D] so Download clears while DataStore stays safe.</td>
         </tr>
 <tr>
           <td data-label="Key Artifact"><code>WSOC (/CLEAN /DRYRUN)</code></td>
@@ -211,7 +229,7 @@
 
 <div class="warning-box">
   <strong>Safety Warning</strong>
-  <p style="margin:0;color:var(--text-1);">Use WSOC Strategy [D] so Download clears cleanly while DataStore stays safe.</p>
+  <p style="margin:0;color:var(--text-1);">Use WSOC Strategy [D] so Download clears while DataStore stays safe.</p>
 </div>
 
 <h2 id="wsoc-automation">WSOC Automation: Filesystem Audit (Keep (Clean Download Only))</h2>
@@ -226,7 +244,7 @@
 <ol>
   <li>Confirm attributes, pending restarts, and hardlink counts inside <code>C:\Windows\SoftwareDistribution\DataStore</code> first.</li>
 <li>Automate safe DISM / cache hygiene with <code>/CLEAN /DRYRUN</code> matching SoftwareDistribution\DataStore&#x27;s verdict.</li>
-<li>Keep Restore snapshots active cleanly whenever auditing unfamiliar Windows root trees.</li>
+<li>Keep Restore snapshots active whenever auditing unfamiliar Windows root trees.</li>
 <li>Confirm <code>Safe vs Unsafe Windows Folders</code> stays responsive across normal apps, saving Task Scheduler <code>/SILENT</code> automation only once interactive <code>/CLEAN /DRYRUN</code> tests match expectations.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -239,7 +257,7 @@
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does deleting SoftwareDistribution\DataStore speed up Windows 11?</h3><p>Only verified disposable caches yield safe relief; deleting protected paths (Keep (Clean Download Only)) triggers broken updates, slow rebuilds, or boot crashes.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC honor the Keep (Clean Download Only) safety rule for SoftwareDistribution\DataStore?</h3><p>WSOC enforces <code>DO NOT DELETE routinely — Stores Update History!</code> strictly across all 26 A–Z strategies—avoiding protected OS trees, checking pending reboots, and pruning only verified temporary bloat.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What if someone already deleted <code>C:\Windows\SoftwareDistribution\DataStore</code> blindly?</h3><p>Check Recycle Bin or System Restore immediately, then execute WSOC <code>/ALL /REPAIR</code> (<code>DISM /RestoreHealth</code> + <code>sfc /scannow</code>) to regenerate missing OS files.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Can <code>/CLEAN /DRYRUN</code> run offline once downloaded for <code>C:\Windows\SoftwareDistribution\DataStore</code>?</h3><p>Unlike cloud-fetched <code>iex</code> scripts or bloated GUIs, <code>/CLEAN /DRYRUN</code> runs 100% offline with verifiable SHA-256 checksums cleanly around <code>C:\Windows\SoftwareDistribution\DataStore</code> and <code>Safe vs Unsafe Windows Folders</code>.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC run offline without downloading remote scripts?</h3><p>Unlike cloud-fetched <code>iex</code> scripts or bloated GUIs, <code>/CLEAN /DRYRUN</code> runs 100% offline with verifiable SHA-256 checksums around <code>C:\Windows\SoftwareDistribution\DataStore</code> and <code>Safe vs Unsafe Windows Folders</code>.</p></article>
 
 <h2 id="related">Continue Exploring Safe vs Unsafe Windows Folders</h2>
 <div class="related-grid">

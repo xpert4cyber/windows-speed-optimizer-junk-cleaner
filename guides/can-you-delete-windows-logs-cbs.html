@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Can You Delete C:\Windows\Logs\CBS? (Conditional Safe) | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,11 +176,11 @@
           
 <div class="answer-box">
   <strong>Concise Technical Solution</strong>
-  <p>Should you delete C:\Windows\Logs\CBS (<code>C:\Windows\Logs\CBS</code>)? Verdict: Safe CBS logs when TiWorker idle (rotates automatically). Specifically, CBS.log and CbsPersist_*.cab files grow to 100–800 MB after heavy DISM/SFC servicing runs. Stop TrustedInstaller cleanly before removing archived CbsPersist logs, or let Windows rotate automatically.</p>
+  <p>Should you delete C:\Windows\Logs\CBS (<code>C:\Windows\Logs\CBS</code>)? Verdict: Safe CBS logs when TiWorker idle (rotates automatically). Specifically, CBS.log and CbsPersist_*.cab files grow to 100–800 MB after heavy DISM/SFC servicing runs. Stop TrustedInstaller before removing archived CbsPersist logs, or let Windows rotate automatically.</p>
 </div>
 
 <h2 id="root-cause">Operational Background</h2>
-<p>Knowing why Windows maintains C:\Windows\Logs\CBS inside <code>C:\Windows\Logs\CBS</code> stops risky ACL takeovers: put simply, CBS.log and CbsPersist_*.cab files grow to 100–800 MB after heavy DISM/SFC servicing runs. Stop TrustedInstaller cleanly before removing archived CbsPersist logs, or let Windows rotate automatically.</p>
+<p>Knowing why Windows maintains C:\Windows\Logs\CBS inside <code>C:\Windows\Logs\CBS</code> stops risky ACL takeovers: put simply, CBS.log and CbsPersist_*.cab files grow to 100–800 MB after heavy DISM/SFC servicing runs. Stop TrustedInstaller before removing archived CbsPersist logs, or let Windows rotate automatically.</p>
 <p>Safe scripts enforce lock checks and minimum file ages before sweeping <code>C:\Windows\Logs\CBS</code>. Respecting <code>/CLEAN /DRYRUN</code> boundaries avoids the classic mistake here: Active CBS.log stays locked while Windows Modules Installer runs.</p>
 <p>Executing <code>/CLEAN /DRYRUN</code> interactively or unattended exits memory completely afterward—avoiding persistent tray monitors or CPU drag while stabilizing <code>Can You Safely Delete C:\Windows\Logs\CBS? Verdict: Safe CBS logs when TiWorker idle (rotates automatically)</code>. Keeping core OS components, AppData configs, and Defender shields strictly intact around <code>C:\Windows\Logs\CBS</code> lets <code>Safe vs Unsafe Windows Folders</code> repairs stay predictable across reboots.</p>
 <p>Practically speaking across <code>Safe vs Unsafe Windows Folders</code>, isolating <code>C:\Windows\Logs\CBS</code> carefully from sibling protected areas (<code>Safety Boundary</code>) eliminates accidental breakage during Patch Tuesday commits or app updates while keeping <code>Can You Safely Delete C:\Windows\Logs\CBS? Verdict: Safe CBS logs when TiWorker idle (rotates automatically)</code> stable across Windows 11 and 10 builds.</p>
@@ -207,7 +225,7 @@
   </div>
   <pre>Get-ChildItem C:\Windows\Logs\CBS -EA 0 | Select Name,@{N=&#x27;MB&#x27;;E={[math]::Round($_.Length/1MB,1)}}</pre>
 </div>
-<p>Comparing folder totals on <code>C:\Windows\Logs\CBS</code> helps focus cleanup cleanly while leaving neighboring settings or active workspace folders untouched.</p>
+<p>Comparing folder totals on <code>C:\Windows\Logs\CBS</code> helps focus cleanup while leaving neighboring settings or active workspace folders untouched.</p>
 
 <div class="warning-box">
   <strong>Essential Precaution</strong>
@@ -226,8 +244,8 @@
 <ol>
   <li>Measure exact folder metrics around C:\Windows\Logs\CBS rather than trusting raw Explorer estimates.</li>
 <li>Automate safe DISM / cache hygiene with <code>/CLEAN /DRYRUN</code> matching C:\Windows\Logs\CBS&#x27;s verdict.</li>
-<li>Keep Restore snapshots active cleanly whenever auditing unfamiliar Windows root trees.</li>
-<li>Record reclaimed space or latency gains from <code>C:\Windows\Logs\CBS</code> cleanly and re-check <code>Safe vs Unsafe Windows Folders</code> health monthly following Patch Tuesday.</li>
+<li>Keep Restore snapshots active whenever auditing unfamiliar Windows root trees.</li>
+<li>Record reclaimed space or latency gains from <code>C:\Windows\Logs\CBS</code> and re-check <code>Safe vs Unsafe Windows Folders</code> health monthly following Patch Tuesday.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
   <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
@@ -236,7 +254,7 @@
 </div>
 
 <h2 id="faq">Practical Questions Answered</h2>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I purge C:\Windows\Logs\CBS when C: runs low?</h3><p>Performance stays best when disposable targets empty cleanly while core <code>C:\Windows\Logs\CBS</code> components (if Conditional Safe) stay governed by DISM/API tools.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I purge C:\Windows\Logs\CBS when C: runs low?</h3><p>Performance stays best when disposable targets empty while core <code>C:\Windows\Logs\CBS</code> components (if Conditional Safe) stay governed by DISM/API tools.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does WSOC honor the Conditional Safe safety rule for C:\Windows\Logs\CBS?</h3><p>WSOC enforces <code>Safe CBS logs when TiWorker idle (rotates automatically)</code> strictly across all 26 A–Z strategies—avoiding protected OS trees, checking pending reboots, and pruning only verified temporary bloat.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>What if someone already deleted <code>C:\Windows\Logs\CBS</code> blindly?</h3><p>Rebuilding broken <code>C:\Windows\Logs\CBS</code> permissions may require System Restore (<code>/RESTORE</code>) paired with official <code>/REPAIR</code> servicing checks.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Why avoid third-party registry tweaks around <code>C:\Windows\Logs\CBS</code>?</h3><p>Running <code>/CLEAN /DRYRUN</code> leaves active <code>&lt;30-day</code> shaders and recent Prefetch safe around <code>C:\Windows\Logs\CBS</code>, sends SSD TRIM instead of sector defrag, and previews targets under <code>/DRYRUN</code>.</p></article>

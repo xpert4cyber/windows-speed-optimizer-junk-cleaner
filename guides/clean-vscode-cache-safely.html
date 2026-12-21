@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clean VS Code, Discord &amp; Steam Caches Safely in Windows 11 | WSOC</title>
@@ -85,6 +100,9 @@
   </script>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -158,12 +176,12 @@
           
 <div class="answer-box">
   <strong>At-a-Glance Solution</strong>
-  <p>Electron and Chromium-powered desktop apps—including VS Code, Discord, Microsoft Teams, and Steam—store massive cached web media inside CachedData, Cache, Code Cache, GPUCache, and htmlcache directories. Deleting only those cache subdirectories frees 1–10 GB cleanly without removing VS Code extensions, Discord logins, or Steam games.</p>
+  <p>Electron and Chromium-powered desktop apps—including VS Code, Discord, Microsoft Teams, and Steam—store massive cached web media inside CachedData, Cache, Code Cache, GPUCache, and htmlcache directories. Deleting only those cache subdirectories frees 1–10 GB without removing VS Code extensions, Discord logins, or Steam games.</p>
 </div>
 
 <h2 id="root-cause">Subsystem Cause Analysis</h2>
 <p>Every meme, GIF, video preview, extension asset, and store page viewed inside Discord or Steam caches permanently to AppData until manually pruned or rotated.</p>
-<p>Scheduling <code>/CLEAN /DRYRUN</code> safely post-update cleans <code>Browser &amp; App Caches</code> staging bloat once <code>RebootPending</code> flags clear cleanly across Windows 11/10 restarts. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/CLEAN /DRYRUN</code> cleanly keeps <code>Browser &amp; App Caches</code> storage balanced while guarding pins and passwords.</p>
+<p>Scheduling <code>/CLEAN /DRYRUN</code> safely post-update cleans <code>Browser &amp; App Caches</code> staging bloat once <code>RebootPending</code> flags clear across Windows 11/10 restarts. Right after cumulative monthly updates or major GPU driver upgrades, running <code>/CLEAN /DRYRUN</code> keeps <code>Browser &amp; App Caches</code> storage balanced while guarding pins and passwords.</p>
 <p>When evaluating Windows 11 and 10 responsiveness around <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code>, checking <code>%APPDATA%\discord\Cache &amp; Code Cache</code> and <code>%LOCALAPPDATA%\Steam\htmlcache</code> together clarifies where temporary cache growth actually impacts stability versus normal OS headroom during heavy workloads.</p>
 <p>Admin checklist takeaway for <code>Strategy [L] Local App Disposable Caches</code>: verify SHA-256 checksums on downloaded scripts, simulate targets read-only under <code>/DRYRUN</code>, and preserve automatic rollback points alongside <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code> diagnostics.</p>
 
@@ -225,7 +243,7 @@
 <ol>
   <li>Close VS Code, Discord, Teams, or Steam if convenient so caches aren&#x27;t file-locked.</li>
 <li>Run WSOC /CLEAN /DRYRUN to inspect Strategy [L] totals and execute cleanup safely.</li>
-<li>Let WSOC complete built-in safety checks across <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code> cleanly—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
+<li>Let WSOC complete built-in safety checks across <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code>—never interrupt active DISM, TRIM, or ClearType-safe cleanup steps mid-run.</li>
 <li>Inspect generated <code>Strategy [L] Local App Disposable Caches</code> log files inside <code>%ProgramData%\WSOC\Logs\</code> afterward and confirm healthy system metrics around <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
@@ -237,7 +255,7 @@
 <h2 id="faq">Additional FAQ</h2>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will clearing VS Code CachedExtensionVSIXs uninstall my extensions?</h3><p>No. Installed extensions live inside ~/.vscode/extensions; CachedExtensionVSIXs stores downloaded installer archives.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Will Steam lose my saved login or installed games?</h3><p>No—htmlcache holds only Steam&#x27;s built-in store Chromium browser cache.</p></article>
-<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [L] Local App Disposable Caches</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code>, WSOC skips unsafe mutations cleanly, logs exact paths, and recommends one normal Windows Restart first.</p></article>
+<article class="faq-card" style="margin-bottom:14px;"><h3>Should I preview <code>Strategy [L] Local App Disposable Caches</code> with <code>/DRYRUN</code> first?</h3><p>If active file handles or <code>RebootPending</code> flags block updates around <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code>, WSOC skips unsafe mutations, logs exact paths, and recommends one normal Windows Restart first.</p></article>
 <article class="faq-card" style="margin-bottom:14px;"><h3>Does <code>Strategy [L] Local App Disposable Caches</code> support Windows 11 24H2/26H2 with backups?</h3><p>Combining Checkpoint-Computer prompts with local JSON/CSV snapshots lets admins verify <code>Strategy [L] Local App Disposable Caches</code> safely via <code>/DRYRUN</code> before committing <code>%APPDATA%\Code\Cache &amp; CachedData &amp; CachedExtensionVSIXs</code> maintenance.</p></article>
 
 <h2 id="related">Browse Matching Tutorials</h2>
