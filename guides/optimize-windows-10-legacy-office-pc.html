@@ -39,7 +39,7 @@
   <meta property="og:image" content="https://www.wsoctool.com/assets/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="WSOC v2.0 Windows Speed Optimizer and A-Z Junk Cleaner" />
+  <meta property="og:image:alt" content="WSOC v3.0 Enterprise Windows Speed Optimizer and Junk Cleaner" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Legacy Windows 10 Office PC Pre-Refresh Maintenance | WSOC" />
@@ -107,15 +107,18 @@
 
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="../index.html" class="brand" aria-label="WSOC Home">
-        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1426" stroke="#38bdf8" stroke-width="2.2"/>
-          <rect x="13" y="13" width="17" height="17" rx="3" fill="#00b4ff"/>
-          <rect x="34" y="13" width="17" height="17" rx="3" fill="#0ea5e9"/>
-          <rect x="13" y="34" width="17" height="17" rx="3" fill="#0284c7"/>
-          <rect x="34" y="34" width="17" height="17" rx="3" fill="#10b981"/>
+      <a href="../index.html" class="brand" aria-label="WSOC Enterprise Home">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b162c" stroke="#38bdf8" stroke-width="2.4"/>
+          <rect x="13" y="13" width="17" height="17" rx="3.5" fill="#00b4ff"/>
+          <rect x="34" y="13" width="17" height="17" rx="3.5" fill="#38bdf8"/>
+          <rect x="13" y="34" width="17" height="17" rx="3.5" fill="#0284c7"/>
+          <rect x="34" y="34" width="17" height="17" rx="3.5" fill="#10b981"/>
         </svg>
-        <span>WSOC <span style="color:var(--mint);font-weight:600;">v2.0</span></span>
+        <span class="brand-stack">
+          <span class="brand-title-row">WSOC <span class="brand-ver-pill">v3.0</span></span>
+          <span class="brand-sub">ENTERPRISE COMMAND</span>
+        </span>
       </a>
 
       <nav aria-label="Primary navigation">
@@ -128,26 +131,45 @@
         </button>
 
         <ul class="nav-links" id="primaryNav">
+          <li><a href="../index.html">Dashboard</a></li>
+          <li class="nav-has-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+              Suite
+              <svg class="nav-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul class="nav-dropdown" role="menu">
+              <li role="none"><a role="menuitem" href="../index.html#screenshots"><span class="nav-drop-ico is-green">RAM</span><span class="nav-drop-meta">RAM Cleaner<small>Native Win32/NT kernel standby &amp; working sets</small></span></a></li>
+              <li role="none"><a role="menuitem" href="../index.html#az-strategies"><span class="nav-drop-ico">CLN</span><span class="nav-drop-meta">Junk Cleaner &amp; Performance<small>26 safe modules with Dry-Run &amp; rollback</small></span></a></li>
+              <li role="none"><a role="menuitem" href="../index.html#screenshots"><span class="nav-drop-ico is-amber">LOG</span><span class="nav-drop-meta">Windows Logs &amp; DFIR Toggle<small>492 channels + 1-click enterprise telemetry</small></span></a></li>
+              <li role="none"><a role="menuitem" href="../gaming-ready.html"><span class="nav-drop-ico is-green">FPS</span><span class="nav-drop-meta">Gaming Ready Mode<small>Game Mode, HAGS, VRR, Hz &amp; Anti-Cheat check</small></span></a></li>
+              <li role="none"><a role="menuitem" href="../driver-center-and-soc-audit.html"><span class="nav-drop-ico is-amber">SOC</span><span class="nav-drop-meta">Driver Center &amp; SOC Audit<small>Lynis-style 36 checks + signed WHQL drivers</small></span></a></li>
+              <li role="none"><a role="menuitem" href="../index.html#cli-builder"><span class="nav-drop-ico">CLI</span><span class="nav-drop-meta">Headless CLI Builder<small>Automation flags &amp; SHA-256 reports</small></span></a></li>
+            </ul>
+          </li>
+          <li><a href="../gaming-ready.html">Gaming</a></li>
+          <li><a href="../driver-center-and-soc-audit.html">Drivers &amp; SOC</a></li>
+          <li><a href="../alternatives/index.html">Compare</a></li>
+          <li><a href="../guides/index.html" class="nav-active">500+ Guides</a></li>
+          <li><a href="../about.html">About</a></li>
           <li>
             <a class="nav-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
-              Donate
+              Support
             </a>
           </li>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="../alternatives/index.html">Alternatives</a></li>
-          <li><a href="../guides/index.html" class="nav-active">500+ Guides</a></li>
-          <li><a href="../index.html#az-strategies">A–Z Modules</a></li>
-          <li><a href="../about.html">About</a></li>
-          <li><a href="../contact.html">Contact</a></li>
           <li>
-            <a class="nav-cta" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a class="nav-cta" href="../WSOC-v3.0.0-Enterprise-win-x64.zip" download="WSOC-v3.0.0-Enterprise-win-x64.zip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download v3.0
+            </a>
+          </li>
+          <li>
+            <a class="nav-github" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer" aria-label="View WSOC on GitHub" title="GitHub Repository">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.295 24 17.795 24 12.5 24 5.87 18.627 0.5 12 0.5z"/>
               </svg>
-              Go to Repo
             </a>
           </li>
         </ul>
@@ -239,7 +261,7 @@
     <span>Windows CMD (use &amp; in PowerShell)</span>
     <button class="code-copy-btn" type="button">Copy</button>
   </div>
-  <pre>&quot;WSOC - Windows Speed Optimizer &amp; Junk Cleaner.bat&quot; /ALL /REPAIR</pre>
+  <pre>WSOC.exe --all --repair</pre>
 </div>
 <ol>
   <li>Record baseline metrics before executing automated Legacy Windows 10 Office PC Pre-Refresh Maintenance maintenance.</li>
@@ -248,7 +270,7 @@
 <li>Use Windows Restart once if <code>Scenario Playbook (Legacy Windows 10 Office PC Pre-Refresh Maintenance)</code> reported locked driver handles or queued Servicing operations around <code>Role &amp; PC Playbooks</code>.</li>
 </ol>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 26px;">
-  <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC</a>
+  <a class="btn btn-primary" href="../WSOC-v3.0.0-Enterprise-win-x64.zip" download="WSOC-v3.0.0-Enterprise-win-x64.zip">Download WSOC v3.0 ZIP</a>
   <a class="btn btn-secondary" href="../index.html#cli-builder">CLI Builder</a>
   <a class="btn btn-ghost" href="../alternatives/index.html">Compare Cleaners</a>
 </div>
@@ -306,105 +328,145 @@
   </main>
   <footer id="siteFooter" class="site-footer-pro">
     <div class="container">
-      <div class="footer-grid-4">
-        <div class="footer-col footer-col-brand">
-          <a href="../index.html" class="brand" style="margin-bottom:12px;display:inline-flex;">
-            <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b1426" stroke="#38bdf8" stroke-width="2.2"/>
-              <rect x="13" y="13" width="17" height="17" rx="3" fill="#00b4ff"/>
-              <rect x="34" y="13" width="17" height="17" rx="3" fill="#0ea5e9"/>
-              <rect x="13" y="34" width="17" height="17" rx="3" fill="#0284c7"/>
-              <rect x="34" y="34" width="17" height="17" rx="3" fill="#10b981"/>
+      <div class="footer-status-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="dot-live" aria-hidden="true"></span>
+          <strong>WSOC Enterprise v3.0.0</strong>
+          <span style="color:#64748b;">&bull;</span>
+          <span style="color:#94a3b8;">100% Native .NET 10 WPF &bull; Zero Batch Scripts &bull; Zero Telemetry</span>
+        </div>
+        <div class="footer-status-pills">
+          <span class="footer-status-chip is-green">88/88 TESTS PASS</span>
+          <span class="footer-status-chip">MIT LICENSE</span>
+          <span class="footer-status-chip">SHA-256 VERIFIED</span>
+          <span class="footer-status-chip">WIN 10 / 11 24H2–26H2</span>
+        </div>
+      </div>
+
+      <div class="footer-grid-pro">
+        <div class="footer-brand-panel">
+          <a href="../" class="brand" style="margin-bottom:10px;display:inline-flex;">
+            <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b162c" stroke="#38bdf8" stroke-width="2.4"/>
+              <rect x="13" y="13" width="17" height="17" rx="3.5" fill="#00b4ff"/>
+              <rect x="34" y="13" width="17" height="17" rx="3.5" fill="#38bdf8"/>
+              <rect x="13" y="34" width="17" height="17" rx="3.5" fill="#0284c7"/>
+              <rect x="34" y="34" width="17" height="17" rx="3.5" fill="#10b981"/>
             </svg>
-            <span>WSOC <span style="color:var(--mint);font-weight:600;">v2.0</span></span>
+            <span class="brand-stack">
+              <span class="brand-title-row">WSOC <span class="brand-ver-pill">v3.0</span></span>
+              <span class="brand-sub">ENTERPRISE COMMAND</span>
+            </span>
           </a>
           <p class="footer-tagline">
-            Free, open-source Windows 11 (24H2/26H2) &amp; Windows 10 speed optimizer and 26-module A–Z junk cleaner built with native Batch &amp; PowerShell. Zero telemetry, <code>/DRYRUN</code> preview, and 1-click <code>/RESTORE</code> rollback.
+            Free, open-source Windows 11 &amp; 10 native desktop optimizer (<code>WSOC.exe</code>) combining <strong>RAM Cleaner</strong>, <strong>Junk Cleaner</strong>, <strong>Performance Engine</strong>, <strong>DFIR Logs Toggle</strong>, <strong>Gaming Ready</strong>, <strong>Driver Center</strong>, and <strong>SOC Hardening</strong>.
           </p>
-          <div class="footer-cta-row">
+          <div class="footer-action-pair">
+            <a class="footer-dl-btn" href="../WSOC-v3.0.0-Enterprise-win-x64.zip" download="WSOC-v3.0.0-Enterprise-win-x64.zip">Download v3.0 ZIP</a>
             <a class="footer-donate-pill" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
-              Support / Donate via PayPal
+              Support via PayPal
             </a>
           </div>
-          <div class="footer-trust-chip">
-            <span class="dot-live" aria-hidden="true"></span>
-            <span>SHA-256 Verified &bull; Open Source</span>
+          <div class="footer-brand-meta">
+            <span style="color:#34d399;">&#9679; Open Source MIT</span>
+            <span>&bull;</span>
+            <span>Windows 10/11 x64</span>
+            <span>&bull;</span>
+            <span>Zero wmic</span>
           </div>
         </div>
 
-        <nav class="footer-col" aria-label="Software and Comparisons">
-          <h3>Software &amp; Compare</h3>
+        <nav class="footer-col-pro" aria-label="Product and Modules">
+          <h3>Product &amp; Suite</h3>
           <ul>
-            <li><a href="../index.html">Home &amp; CLI Builder</a></li>
-            <li><a href="../index.html#az-strategies">26 A–Z Maintenance Modules</a></li>
-            <li><a href="../alternatives/index.html">All Alternative Comparisons</a></li>
-            <li><a href="../alternatives/ccleaner-alternative.html">Best CCleaner Alternative</a></li>
+            <li><a href="../">Command Dashboard</a></li>
+            <li><a href="../index.html#screenshots">Live UI Screenshots</a></li>
+            <li><a href="../index.html#az-strategies">Junk Cleaner &amp; Engine</a></li>
+            <li><a href="../gaming-ready.html">Gaming Ready Mode</a></li>
+            <li><a href="../driver-center-and-soc-audit.html">Driver Center &amp; SOC</a></li>
+            <li><a href="../index.html#cli-builder">Interactive CLI Builder</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col-pro" aria-label="Alternative Comparisons">
+          <h3>Comparisons</h3>
+          <ul>
+            <li><a href="../alternatives/index.html">All 10 Comparisons</a></li>
+            <li><a href="../alternatives/ccleaner-alternative.html">CCleaner Alternative</a></li>
             <li><a href="../alternatives/bleachbit-vs-wsoc.html">BleachBit vs WSOC</a></li>
             <li><a href="../alternatives/microsoft-pc-manager-vs-wsoc.html">PC Manager vs WSOC</a></li>
-            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat" target="_blank" rel="noopener noreferrer">Download WSOC (.bat)</a></li>
-            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases (v2.0.0)</a></li>
+            <li><a href="../alternatives/chris-titus-winutil-vs-wsoc.html">WinUtil vs WSOC</a></li>
+            <li><a href="../alternatives/best-free-pc-cleaners-windows-11-2026.html">2026 Cleaner Ranking</a></li>
           </ul>
         </nav>
 
-        <nav class="footer-col" aria-label="Windows Optimization Guides">
-          <h3>Popular Windows Guides</h3>
+        <nav class="footer-col-pro" aria-label="Windows Optimization Guides">
+          <h3>Windows Guides</h3>
           <ul>
-            <li><a href="../guides/index.html">Browse All 500+ Guides</a></li>
-            <li><a href="../guides/wmic-not-recognized-windows-11-24h2-fix.html">Fix WMIC Removed in Win 11 24H2</a></li>
-            <li><a href="../guides/how-to-run-ssd-trim-windows-11.html">SSD TRIM Optimization Guide</a></li>
-            <li><a href="../guides/clear-chrome-cache-without-deleting-passwords.html">Clear Browser Cache Keep Logins</a></li>
-            <li><a href="../guides/clean-winsxs-folder-safely-dism.html">DISM WinSxS Safe Cleanup</a></li>
-            <li><a href="../guides/c-drive-full-windows-11.html">Fix C: Drive Full in Windows 11</a></li>
-            <li><a href="../guides/wsoc-dryrun-cli-automation-guide.html">WSOC /DRYRUN &amp; CLI Automation</a></li>
+            <li><a href="../guides/index.html">Browse All 508 Guides</a></li>
+            <li><a href="../guides/wmic-not-recognized-windows-11-24h2-fix.html">Fix WMIC in Win 11 24H2</a></li>
+            <li><a href="../guides/how-to-run-ssd-trim-windows-11.html">SSD TRIM Guide</a></li>
+            <li><a href="../guides/clear-chrome-cache-without-deleting-passwords.html">Browser Cache Cleanup</a></li>
+            <li><a href="../guides/clean-winsxs-folder-safely-dism.html">DISM WinSxS Cleanup</a></li>
+            <li><a href="../guides/c-drive-full-windows-11.html">Fix C: Drive Full</a></li>
           </ul>
         </nav>
 
-        <nav class="footer-col" aria-label="Company and Legal Policies">
-          <h3>Trust, Policies &amp; Support</h3>
+        <nav class="footer-col-pro" aria-label="Trust, Policies and Support">
+          <h3>Trust &amp; Support</h3>
           <ul>
-            <li><a href="../about.html">About Xpert4Cyber &amp; Editorial</a></li>
-            <li><a href="../contact.html">Contact Support Form</a></li>
+            <li><a href="../about.html">About Xpert4Cyber</a></li>
+            <li><a href="../contact.html">Contact Support</a></li>
             <li><a href="../privacy-policy.html">Privacy Policy</a></li>
             <li><a href="../terms.html">Terms of Use</a></li>
             <li><a href="../disclaimer.html">Software Disclaimer</a></li>
-            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/issues" target="_blank" rel="noopener noreferrer">Report Bug on GitHub</a></li>
-            <li><a href="../sitemap.xml">XML Sitemap</a></li>
-            <li><a href="../llms.txt">LLMs Index</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/issues" target="_blank" rel="noopener noreferrer">GitHub Issues &amp; Bugs</a></li>
           </ul>
         </nav>
       </div>
 
-      <div class="footer-top-center">
-        <button class="go-top-rocket" id="goTopFooter" type="button" aria-label="Go to top of page" title="Launch back to top">
-          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <circle cx="20" cy="20" r="18" fill="#070e1d" stroke="#1e3a5f" stroke-width="1.2"/>
-            <g class="top-rocket-ship">
-              <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
-              <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
-              <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
-              <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
-              <circle cx="20" cy="17.5" r="2.6" fill="#070e1d" stroke="#7dd3fc" stroke-width="1.2"/>
-              <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
-            </g>
-          </svg>
-          <span>Go to Top</span>
-        </button>
+      <div class="footer-svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 1400 16" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="shFootG" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00b4ff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+              <stop offset="80%" stop-color="#34d399" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="8" x2="1400" y2="8" stroke="#162947" stroke-width="1"/>
+          <rect x="-260" y="7" width="260" height="2" fill="url(#shFootG)">
+            <animate attributeName="x" from="-260" to="1420" dur="4.4s" repeatCount="indefinite"/>
+          </rect>
+        </svg>
       </div>
 
-      <div class="footer-copy">
-        <span>&copy; 2026 WSOC &mdash; Windows Speed Optimizer &amp; Junk Cleaner &bull; All Rights Reserved &bull; Developed by</span>
-        <a class="dev-badge" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer" aria-label="Developed by Xpert4Cyber on GitHub">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" fill="#10b981" class="dev-badge-dot"/>
-            <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="16 8">
-              <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="5s" repeatCount="indefinite"/>
-            </circle>
-          </svg>
-          <span class="dev-badge-text">Xpert4Cyber</span>
-        </a>
+      <div class="footer-bottom-bar">
+        <div class="footer-bottom-left">
+          <span>&copy; 2026 WSOC &mdash; Windows Speed Optimizer &amp; Junk Cleaner &bull; Developed by</span>
+          <a class="dev-badge" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer" aria-label="Developed by Xpert4Cyber on GitHub">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="#10b981" class="dev-badge-dot"/>
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="16 8">
+                <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="5s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+            <span class="dev-badge-text">Xpert4Cyber</span>
+          </a>
+        </div>
+        <div class="footer-bottom-links">
+          <a href="../guides/wsoc-dryrun-cli-automation-guide.html">CLI Guide</a>
+          <a href="../SHA256SUMS.txt">SHA256SUMS</a>
+          <a href="../sitemap.xml">XML Sitemap</a>
+          <a href="../llms.txt">LLMs Index</a>
+          <a href="../llms-full.txt">LLMs Full</a>
+          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+        <span class="footer-bottom-build">v3.0.0 &bull; win-x64</span>
       </div>
     </div>
   </footer>
@@ -439,18 +501,27 @@
     </svg>
   </div>
 
-  <!-- Floating Quick Return Rocket Button -->
-  <button class="go-top-rocket go-top-float" id="goTopFloat" type="button" aria-label="Scroll back to top" title="Back to top">
-    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <g class="top-rocket-ship">
-        <path d="M14 23L9.5 27.5L14.5 26Z" fill="#0284c7"/>
-        <path d="M26 23L30.5 27.5L25.5 26Z" fill="#10b981"/>
-        <path d="M20 7C24 12 25.5 18 24.5 26H15.5C14.5 18 16 12 20 7Z" fill="#38bdf8"/>
-        <path d="M20 7C22 9.5 23 12 23.4 14H16.6C17 12 18 9.5 20 7Z" fill="#e0f2fe"/>
-        <circle cx="20" cy="17.5" r="2.6" fill="#070d1d" stroke="#7dd3fc" stroke-width="1.2"/>
-        <path d="M17.2 27.5Q20 35.5 22.8 27.5Z" fill="#f59e0b" class="top-rocket-flame"/>
-      </g>
+  <!-- Scroll-Progress Go-To-Top Button -->
+  <button class="go-top-progress" id="goTopFloat" type="button" aria-label="Scroll back to top (0%)" title="Back to top">
+    <svg class="gtp-svg" viewBox="0 0 60 60" width="58" height="58" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gtpRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00b4ff"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+      </defs>
+      <circle class="gtp-track" cx="30" cy="30" r="26" stroke="#162a48" stroke-width="3.5"/>
+      <circle class="gtp-arc" id="gtpArc" cx="30" cy="30" r="26" stroke="url(#gtpRingGrad)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
     </svg>
+    <span class="gtp-core" aria-hidden="true">
+      <svg class="gtp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5"/>
+        <path d="M6 11l6-6 6 6"/>
+      </svg>
+      <span class="gtp-pct" id="gtpPct">0%</span>
+      <span class="gtp-lbl">TOP</span>
+    </span>
   </button>
 
   <script src="../assets/site.js" defer></script>
