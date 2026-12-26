@@ -1,0 +1,11 @@
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\WSOC.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\WSOC.Core.AssemblyInfoInputs.cache
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\WSOC.Core.AssemblyInfo.cs
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\WSOC.Core.csproj.CoreCompileInputs.cache
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\bin\Release\net10.0-windows\WSOC.Core.deps.json
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\bin\Release\net10.0-windows\WSOC.Core.dll
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\WSOC.Core.dll
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\refint\WSOC.Core.dll
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\ref\WSOC.Core.dll
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\bin\Release\net10.0-windows\WSOC.Core.pdb
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\src\WSOC.Core\obj\Release\net10.0-windows\WSOC.Core.pdb
