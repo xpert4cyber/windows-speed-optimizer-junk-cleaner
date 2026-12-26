@@ -945,7 +945,7 @@
   /* Interactive WSOC v3.0 Hero SVG Dashboard + Circular SCAN -> 0–100% -> Auto Download */
   var heroDash = document.getElementById('wsocHeroDash');
   if (heroDash) {
-    var DOWNLOAD_URL = 'WSOC-v3.0.0-Enterprise-win-x64.zip';
+    var DOWNLOAD_URL = 'https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/download/v3.0.0/WSOC-v3.0.0-Enterprise-win-x64.zip';
     var RELEASE_PAGE = 'https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest';
     var ZIP_SHA = '417609F38628F5B7CE673A0FB2143BB47D770E671384DB1460A343EC8C19CC65';
 
