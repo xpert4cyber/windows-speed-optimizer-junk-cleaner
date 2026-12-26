@@ -1,0 +1,10 @@
+<UserControl x:Class="Wsoc.App.Controls.SparklineChart"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             MinHeight="56">
+  <Grid>
+    <Border Background="#091326" BorderBrush="#1A2E4D" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+      <Canvas x:Name="ChartCanvas" SizeChanged="ChartCanvas_SizeChanged"/>
+    </Border>
+  </Grid>
+</UserControl>

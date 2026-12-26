@@ -1,0 +1,7 @@
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.exe
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.dll
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.deps.json
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.runtimeconfig.json
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.pdb
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.Core.dll
+C:\Users\think\Downloads\windows-speed-optimizer-junk-cleaner-main\windows-speed-optimizer-junk-cleaner-main\dist\WSOC-v3.0.0-Enterprise-win-x64\WSOC.Core.pdb

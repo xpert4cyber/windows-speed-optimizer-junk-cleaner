@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>WSOC</AssemblyName>
+    <RootNamespace>Wsoc.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\wsoc.ico</ApplicationIcon>
+    <Version>3.0.0</Version>
+    <AssemblyVersion>3.0.0.0</AssemblyVersion>
+    <FileVersion>3.0.0.0</FileVersion>
+    <Company>Xpert4Cyber</Company>
+    <Product>WSOC Enterprise — Windows Speed Optimizer &amp; Command Center</Product>
+    <Copyright>Copyright (c) 2026 Xpert4Cyber. MIT License.</Copyright>
+    <Description>Open-source enterprise Windows 10/11 GUI optimizer, A-Z junk cleaner, Gaming Ready suite, Driver Center, SOC posture auditor, and network toolkit.</Description>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WSOC.Core\WSOC.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\wsoc.ico" />
+    <Resource Include="Assets\wsoc-rocket.cur" />
+    <Resource Include="Assets\wsoc-rocket-boost.cur" />
+  </ItemGroup>
+</Project>
