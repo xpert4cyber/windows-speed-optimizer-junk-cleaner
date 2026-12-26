@@ -1,0 +1,36 @@
+# WSOC Enterprise v3.0 — Complete Technical Reference
+
+Author: Xpert4Cyber (https://github.com/xpert4cyber)
+Website: https://www.wsoctool.com/
+License: MIT (Open Source)
+Version: 3.0.0 (100% Native `WSOC.exe` — Zero Batch Scripts)
+Updated: 2026-12-26
+
+## 1. Architecture
+- `src/WSOC.Core` (.NET 10 Windows class library, zero third-party NuGet dependencies)
+- `src/WSOC.App` (Native WPF desktop dashboard + built-in headless CLI `WSOC.exe`, `asInvoker` least-privilege manifest, PerMonitorV2 DPI, custom realistic rocket cursor, in-memory synthesized UI sound effects)
+- `tests/WSOC.Tests` (88 automated unit & sandbox safety tests)
+
+## 2. 12 Built-In GUI Views
+1. Command Dashboard — Large **Scan Whole System** button plus **Deep Scan ALL Drives & Apps** (results rendered directly on the dashboard with ranked app logs, junk categories, largest items & CSV export).
+2. RAM Cleaner (`RAM-01..RAM-07`) — Placed directly before Junk Cleaner. Uses genuine Win32 / NT kernel APIs (`GlobalMemoryStatusEx`, `GetPerformanceInfo`, `EmptyWorkingSet`, `NtSetSystemInformation` class `80` Low-Priority Standby / Modified List / Full Standby / Empty Working Sets & class `130` Memory Combine). Protects kernel/Defender/DWM/anti-cheat/WSOC and active foreground app/game, lists top memory consumers with selective safe trim, and includes an opt-in threshold auto-clean (OFF by default).
+3. Junk Cleaner (`CLN-01..CLN-13`) — ACL-safe Temp (1h+), Browsers (keeps cookies/passwords/history), CrashDumps/WER, pending-reboot-guarded WU Download & DeliveryOptimization, Explorer/INetCache, FontCache/Store LocalCache, >30d GPU shaders, Hibernation audit (laptop-safe), Search DB health, >20 MB non-Security Event Logs, safe `cleanmgr` (`DownloadsFolder=0`), App & optional Dev caches, DISM WinSxS, plus Deep All-Drives Junk Discovery.
+4. Performance Engine (`OPT-01..OPT-13`) — DNS/TCP `autotuninglevel=normal` & `rss=enabled`, SSD TRIM / HDD defrag `/C /O /H`, Laptop/Desktop-aware Power Plan, NTFS `fsutil`, Shell Recycle Bin, StartupDelay=0 & RetailDemo, BCD TSC timer hygiene & shutdown timeouts, UWP promoted bloat prevention, balanced Visual Effects (keeps ClearType), DISM CheckHealth, Game Mode / GameDVR, Storage health & <15% SSD alert, stale >30d Prefetch pruning.
+5. Windows Logs Manager — Includes a single-click **Enterprise DFIR / SOC Windows Logging** toggle (37 channels, 27 audit policies, CmdLine, ACL-locked PowerShell forensics, Defender/ASR, Firewall, AppIDSvc, SMB, RDP, WEF, optional Microsoft-signed Sysmon64, JSON + `auditpol` rollback, Circular default), plus every Windows Event Log channel (`Get-WinEvent -ListLog *`, virtualized zero cap), pill toggle switches, bulk **Clean All Logs** / **Disable All Logs** / **Re-enable Saved Logs**, CSV export, and **All Drives & App Logs** scanner.
+6. Gaming Ready Command Center — Game Mode, GameDVR off, optional HAGS, Windowed Game Optimizations, VRR, AC desktop power plan, >30d stale shader pruning, Win32 refresh-rate check, Anti-Cheat preflight (TPM 2.0/Secure Boot/UEFI/HVCI), Runtime checks (VC++, DirectX, .NET, Steam, Epic), background RAM hogs safe-list, advisory-only VBS/HVCI trade-off matrix.
+7. Driver Center & Hardware Audit — Signed PnP driver inventory (`Win32_PnPEntity` error codes), OEM Driver Store audit, official Windows Update Agent WHQL driver scan, `pnputil` backup export, verified NVIDIA/AMD/Intel HTTPS portals + WinGet hub installs.
+8. Security Auditing & Hardening (SOC, Lynis-Style) — 30+ CIS/NIST/MITRE controls across 9 categories (`BOOT`, `DEF`, `KERN`, `AUTH`, `NET`, `PS`, `LOG`, `PERSIST`, `PATCH`), Hardening Index (0–100 + grade), listening TCP ports + Authenticode verification, Startup persistence hygiene, and backup-snapshotted One-Click Safe Hardening Profile.
+9. Network Engineer Toolkit — Physical adapter inventory, TCP Auto-Tuning/RSS status, ICMP latency/jitter/packet-loss benchmark, uncached UDP DNS resolver speed test, TCP port reachability tester.
+10. Deep Repair & Backup Vault — Streaming `DISM`, `SFC /scannow`, `CHKDSK /scan`, System Restore Points, exact `reg_backup.csv` + `system_state.json` Vault with Dry-Run preview & 1-click rollback.
+11. Startup & Persistence Manager — Run keys & Startup folders with Authenticode verification and reversible disable/enable via `WSOC_DisabledRun`.
+12. Enterprise, CLI & Verification — CLI builder, offline HTML/JSON/CSV compliance reports stamped with SHA-256 digest.
+
+## 3. CLI Options (`WSOC.exe`)
+- Actions: `--scan`, `--deepscan`, `--all`, `--ram`, `--clean`, `--optimize`, `--logs`, `--enterprise-logs-on`, `--enterprise-logs-off`, `--gaming`, `--audit`, `--drivers`, `--net`, `--repair`, `--restore`, `--module:CLN-01,OPT-02`
+- Modifiers: `--dryrun`, `--silent`, `--devcache`, `--hiberoff`, `--report html|json|csv`, `--output <path>`, `--help`
+
+## 4. Verified SHA-256 Checksums
+- `WSOC.exe`: `A15DC121C772793D4757EA2EBDF96826A21FDC57EEA6C73C8B37C4B0923E7211`
+- `WSOC.dll`: `7A850D7FF7DE9667432E01CAADB0DEE4B5CC88D2FC36D26413AC65C88AD56DF4`
+- `WSOC.Core.dll`: `DBEAEA5C9791E75C5C5E5EDA0DB8B10CB42B7EAE56FEC53D4BB9C43B7D3B8D55`
+- `WSOC-v3.0.0-Enterprise-win-x64.zip`: `417609F38628F5B7CE673A0FB2143BB47D770E671384DB1460A343EC8C19CC65`

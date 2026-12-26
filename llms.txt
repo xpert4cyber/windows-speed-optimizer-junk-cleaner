@@ -1,37 +1,25 @@
-# WSOC — Windows Speed Optimizer & Junk Cleaner
+# WSOC Enterprise v3.0 — Windows Speed Optimizer, Logs Manager & Security Command Center
 
-> Official GitHub Pages portal for WSOC v2.0.0 (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`), a free, open-source, reversible Windows 10 and Windows 11 speed optimizer and 26-module A-Z junk cleaner.
+> Official open-source portal for WSOC Enterprise v3.0 by Xpert4Cyber (`WSOC.exe`, 100% native .NET 10 WPF desktop application + built-in CLI). Zero batch files, zero third-party NuGet dependencies, zero telemetry, `wmic`-free for Windows 11 24H2/26H2+ and Windows 10.
 
-## Main Hubs & Essential Pages
-- [Homepage & Interactive CLI Builder](https://www.wsoctool.com/): Interactive 26 A-Z module explorer, Dry-Run CLI builder, SHA-256 verification, and FAQ.
-- [Alternative Comparisons Hub](https://www.wsoctool.com/alternatives/index.html): 10 side-by-side comparisons vs CCleaner, BleachBit, Microsoft PC Manager, WinUtil, Glary, Wise, PrivaZer, IObit, and Storage Sense.
-- [Windows Speed & Cleanup Guides (508 Articles)](https://www.wsoctool.com/guides/index.html): Step-by-step native PowerShell & WSOC solutions for Windows 11 24H2/26H2, C: full drives, browser caches, SSD TRIM, and DISM/SFC repairs.
-- [About Xpert4Cyber](https://www.wsoctool.com/about.html)
-- [Contact Support](https://www.wsoctool.com/contact.html)
-- [Privacy Policy](https://www.wsoctool.com/privacy-policy.html)
-- [Terms of Use](https://www.wsoctool.com/terms.html)
-- [Software Disclaimer](https://www.wsoctool.com/disclaimer.html)
+## Flagship Pages
+- [Homepage, Comparison Matrix & CLI Builder](https://www.wsoctool.com/): Whole-System & Deep All-Drives Scan Dashboard, Native RAM Cleaner (`RAM-01..RAM-07`), Junk Cleaner (`CLN-01..CLN-13`), Performance Engine (`OPT-01..OPT-13`), Windows Logs Manager, real UI screenshots, and SHA-256 verification.
+- [Gaming Ready Mode](https://www.wsoctool.com/gaming-ready.html): 100% safe, reversible Windows 11/10 gaming optimization — Game Mode, GameDVR off, HAGS, Windowed Game Optimizations, VRR, Win32 refresh-rate check (144Hz/240Hz), Anti-Cheat preflight (TPM 2.0 / Secure Boot / UEFI / HVCI), shader cache protection, and VC++/DirectX runtime checks.
+- [Driver Center, Security Hardening (Lynis-Style) & Network Toolkit](https://www.wsoctool.com/driver-center-and-soc-audit.html): 30+ CIS/NIST/MITRE Windows security auditing checks & safe hardening profile, signed PnP driver inventory, Windows Update WHQL scan, `pnputil` backup export, verified NVIDIA/AMD/Intel portals, and ICMP/DNS benchmarks.
+- [Alternative Comparisons Hub](https://www.wsoctool.com/alternatives/index.html)
+- [Windows Speed & Cleanup Guides](https://www.wsoctool.com/guides/index.html)
+- [About Xpert4Cyber](https://www.wsoctool.com/about.html) | [Contact](https://www.wsoctool.com/contact.html) | [Privacy](https://www.wsoctool.com/privacy-policy.html) | [Terms](https://www.wsoctool.com/terms.html) | [Disclaimer](https://www.wsoctool.com/disclaimer.html)
 
-## Alternative Tool Comparisons
-- [Best Free Open-Source CCleaner Alternative (WSOC vs CCleaner)](https://www.wsoctool.com/alternatives/ccleaner-alternative.html)
-- [BleachBit vs WSOC: Open-Source Windows 11 & 10 Comparison](https://www.wsoctool.com/alternatives/bleachbit-vs-wsoc.html)
-- [Microsoft PC Manager vs WSOC: Which Should You Use on Windows 11?](https://www.wsoctool.com/alternatives/microsoft-pc-manager-vs-wsoc.html)
-- [Free Ad-Free Glary Utilities Alternative (WSOC vs Glary)](https://www.wsoctool.com/alternatives/glary-utilities-alternative.html)
-- [Wise Disk Cleaner vs WSOC: Open-Source Cleanup Comparison](https://www.wsoctool.com/alternatives/wise-disk-cleaner-alternative.html)
-- [Free Alternative to IObit Advanced SystemCare (WSOC vs ASC)](https://www.wsoctool.com/alternatives/iobit-advanced-systemcare-alternative.html)
-- [Windows Disk Cleanup & Storage Sense vs WSOC: What's Different?](https://www.wsoctool.com/alternatives/windows-disk-cleanup-storage-sense-vs-wsoc.html)
-- [Chris Titus Tech WinUtil vs WSOC: Debloater vs Safe A–Z Optimizer](https://www.wsoctool.com/alternatives/chris-titus-winutil-vs-wsoc.html)
-- [PrivaZer vs WSOC: Deep Privacy Wiper vs Reversible Speed Optimizer](https://www.wsoctool.com/alternatives/privazer-alternative.html)
-- [Best Free Windows 11 & 10 Speed Optimizers and Junk Cleaners Compared](https://www.wsoctool.com/alternatives/best-free-pc-cleaners-windows-11-2026.html)
+## Downloads & Full Reference
+- [GitHub Repository](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner): Full C# / .NET 10 WPF source (`src/WSOC.Core`, `src/WSOC.App`, `tests/WSOC.Tests`), CI/CD workflow, and `SECURITY.md`.
+- [Latest Release](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest): `WSOC-v3.0.0-Enterprise-win-x64.zip`, `WSOC.exe`, and `SHA256SUMS.txt`.
+- [Full Technical Reference (llms-full.txt)](https://www.wsoctool.com/llms-full.txt)
 
-## Code & Downloads
-- [Download WSOC (.bat)](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/blob/main/WSOC%20-%20Windows%20Speed%20Optimizer%20%26%20Junk%20Cleaner.bat): Standalone Windows Batch + PowerShell script.
-- [GitHub Repository](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner): Source code, README, and issue tracker.
-- [Releases (v2.0.0)](https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest): Standalone `.bat`, full ZIP package, and `SHA256SUMS.txt`.
-- [Donate / Support](https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G): PayPal support link.
-
-## Key Technical Facts
-- Operating systems supported: Windows 10 and Windows 11 (including 24H2 and 26H2 with zero `wmic` dependencies).
-- Safety mechanisms: `/DRYRUN` simulation mode (including `/RESTORE /DRYRUN`), ACL-preserving Temp cleanup (`1h+` filter), NTFS reparse-point skipping, pending-reboot guard for Windows Update, System Restore Point prompt, and 1-click `/RESTORE` rollback for backed-up registry values, Power Plan GUID, and NTFS `fsutil` settings (`MemoryUsage`, `DisableLastAccess`, `Disable8dot3`).
-- SHA-256 (`WSOC - Windows Speed Optimizer & Junk Cleaner.bat`): `111DD1CA483BC36824010DCD27E837C9D888A7A98A94C57FD7F1272A8691EE4F`
-- Release Archive SHA-256 (`WSOC-v2.0.0-Windows-Speed-Optimizer-Junk-Cleaner.zip`): `9C1639169F4C408D527DC8AB1BC1BF3868C41BF8AC98FF641F07C069A2EDF3E7` (contains `.bat`, `README.md`, and MIT `LICENSE`; see `SHA256SUMS.txt`)
+## Key Verified Technical Facts
+- Architecture: 100% native `WSOC.exe` (.NET 10 WPF, zero batch scripts, zero third-party NuGet deps)
+- Tests: 88/88 automated safety & engine unit tests passing (`0 Warning(s), 0 Error(s)`)
+- Key UX & Safety: Native Win32/NT kernel RAM Cleaner (`RAM-01..RAM-07`, `NtSetSystemInformation` / `EmptyWorkingSet` with foreground & OS/SOC guards), single-click **Enterprise DFIR / SOC Windows Logging** toggle (37 channels, 27 audit policies, ACL-locked PowerShell transcripts, Defender/ASR, Firewall, SMB, RDP, WEF, optional Microsoft-signed Sysmon64, JSON + `auditpol` rollback), Deep All-Drives uncapped log & junk scanner, global animated progress bar + live Elapsed/ETA/Cancel, live DISM/SFC `%` streaming, universal `Select All` / `Deselect All`, safe bulk `Clean All Logs` / `Disable All Logs` / `Re-enable Saved Logs` (protecting core OS/SOC logs & Classic clear-only logs), and real `Win32_PnPEntity` device error code auditing
+- SHA-256 (`WSOC.exe`): `A15DC121C772793D4757EA2EBDF96826A21FDC57EEA6C73C8B37C4B0923E7211`
+- SHA-256 (`WSOC.dll`): `7A850D7FF7DE9667432E01CAADB0DEE4B5CC88D2FC36D26413AC65C88AD56DF4`
+- SHA-256 (`WSOC.Core.dll`): `DBEAEA5C9791E75C5C5E5EDA0DB8B10CB42B7EAE56FEC53D4BB9C43B7D3B8D55`
+- SHA-256 (`WSOC-v3.0.0-Enterprise-win-x64.zip`): `417609F38628F5B7CE673A0FB2143BB47D770E671384DB1460A343EC8C19CC65`

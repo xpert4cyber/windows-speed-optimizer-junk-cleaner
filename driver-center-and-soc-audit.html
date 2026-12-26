@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta name="google-adsense-account" content="ca-pub-8588411327340784">
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zsk1x3wc1h");
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W4QF39XH');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Center, SOC Security Audit &amp; Network Toolkit | WSOC v3.0</title>
+  <meta name="description" content="Audit signed PnP drivers, scan Windows Update WHQL drivers, export pnputil backups, run CIS/MITRE SOC checks, and benchmark latency &amp; DNS in WSOC v3.0." />
+  <meta name="author" content="Xpert4Cyber" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#070d1a" />
+  <link rel="canonical" href="https://www.wsoctool.com/driver-center-and-soc-audit.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WSOC Enterprise" />
+  <meta property="og:title" content="Driver Center, SOC Security Audit &amp; Network Toolkit | WSOC v3.0" />
+  <meta property="og:description" content="Official PnP driver inventory, Windows Update WHQL scan, CIS/MITRE Windows security posture scorecard, listening ports + Authenticode verification, and DNS benchmarking." />
+  <meta property="og:url" content="https://www.wsoctool.com/driver-center-and-soc-audit.html" />
+  <meta property="og:image" content="https://www.wsoctool.com/assets/screenshots/wsoc-ui-security.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Driver Center &amp; SOC Security Audit | WSOC v3.0 Enterprise" />
+  <meta name="twitter:description" content="Free open-source Windows driver auditor, CIS/MITRE endpoint security scanner, Authenticode startup inspector &amp; network latency toolkit." />
+  <meta name="twitter:image" content="https://www.wsoctool.com/assets/screenshots/wsoc-ui-security.png" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.wsoctool.com/driver-center-and-soc-audit.html#article",
+        "headline": "Driver Center, SOC Security Posture Audit & Network Engineer Toolkit in WSOC v3.0",
+        "description": "Enterprise-grade read-only driver auditing, CIS/MITRE Windows security posture checks, Authenticode persistence inspection, and ICMP/DNS benchmarking in a single open-source tool.",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Xpert4Cyber", "url": "https://github.com/xpert4cyber" },
+        "publisher": { "@type": "Person", "name": "Xpert4Cyber", "url": "https://www.wsoctool.com/" },
+        "image": "https://www.wsoctool.com/assets/screenshots/wsoc-ui-security.png",
+        "mainEntityOfPage": "https://www.wsoctool.com/driver-center-and-soc-audit.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.wsoctool.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Driver Center & SOC Audit", "item": "https://www.wsoctool.com/driver-center-and-soc-audit.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W4QF39XH" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./" class="brand" aria-label="WSOC Enterprise Home">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b162c" stroke="#38bdf8" stroke-width="2.4"/>
+          <rect x="13" y="13" width="17" height="17" rx="3.5" fill="#00b4ff"/>
+          <rect x="34" y="13" width="17" height="17" rx="3.5" fill="#38bdf8"/>
+          <rect x="13" y="34" width="17" height="17" rx="3.5" fill="#0284c7"/>
+          <rect x="34" y="34" width="17" height="17" rx="3.5" fill="#10b981"/>
+        </svg>
+        <span class="brand-stack">
+          <span class="brand-title-row">WSOC <span class="brand-ver-pill">v3.0</span></span>
+          <span class="brand-sub">ENTERPRISE COMMAND</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="./">Dashboard</a></li>
+          <li class="nav-has-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+              Suite
+              <svg class="nav-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <ul class="nav-dropdown" role="menu">
+              <li role="none"><a role="menuitem" href="./#screenshots"><span class="nav-drop-ico is-green">RAM</span><span class="nav-drop-meta">RAM Cleaner<small>Native Win32/NT kernel standby &amp; working sets</small></span></a></li>
+              <li role="none"><a role="menuitem" href="./#az-strategies"><span class="nav-drop-ico">CLN</span><span class="nav-drop-meta">Junk Cleaner &amp; Performance<small>26 safe modules with Dry-Run &amp; rollback</small></span></a></li>
+              <li role="none"><a role="menuitem" href="./#screenshots"><span class="nav-drop-ico is-amber">LOG</span><span class="nav-drop-meta">Windows Logs &amp; DFIR Toggle<small>492 channels + 1-click enterprise telemetry</small></span></a></li>
+              <li role="none"><a role="menuitem" href="gaming-ready.html"><span class="nav-drop-ico is-green">FPS</span><span class="nav-drop-meta">Gaming Ready Mode<small>Game Mode, HAGS, VRR, Hz &amp; Anti-Cheat check</small></span></a></li>
+              <li role="none"><a role="menuitem" href="driver-center-and-soc-audit.html" class="nav-active"><span class="nav-drop-ico is-amber">SOC</span><span class="nav-drop-meta">Driver Center &amp; SOC Audit<small>Lynis-style 36 checks + signed WHQL drivers</small></span></a></li>
+              <li role="none"><a role="menuitem" href="./#cli-builder"><span class="nav-drop-ico">CLI</span><span class="nav-drop-meta">Headless CLI Builder<small>Automation flags &amp; SHA-256 reports</small></span></a></li>
+            </ul>
+          </li>
+          <li><a href="gaming-ready.html">Gaming</a></li>
+          <li><a href="driver-center-and-soc-audit.html" class="nav-active">Drivers &amp; SOC</a></li>
+          <li><a href="alternatives/index.html">Compare</a></li>
+          <li><a href="guides/index.html">500+ Guides</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <a class="nav-donate" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Support
+            </a>
+          </li>
+          <li>
+            <a class="nav-cta" href="WSOC-v3.0.0-Enterprise-win-x64.zip" download="WSOC-v3.0.0-Enterprise-win-x64.zip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download v3.0
+            </a>
+          </li>
+          <li>
+            <a class="nav-github" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner" target="_blank" rel="noopener noreferrer" aria-label="View WSOC on GitHub" title="GitHub Repository">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.295 24 17.795 24 12.5 24 5.87 18.627 0.5 12 0.5z"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" style="padding:48px 20px 64px;">
+    <span class="eyebrow">WSOC v3.0 Enterprise • Security Hardening, Logs &amp; Administration</span>
+    <h1>Lynis-Style Windows Security Hardening, Logs Manager &amp; Driver Center</h1>
+    <p class="hero-lead" style="max-width:860px;">
+      <strong>WSOC v3.0 Enterprise</strong> brings Linux-caliber <strong>Lynis-style security auditing &amp; safe reversible hardening</strong> to Windows 10 &amp; 11 inside <code>WSOC.exe</code>—combined with a complete <strong>Windows Event &amp; Third-Party Logs Manager</strong>, <strong>Official Driver Center</strong>, and <strong>Network Latency/DNS Toolkit</strong>.
+    </p>
+
+    <h2 style="margin-top:34px;">1. Windows Security Auditing &amp; Hardening ("Lynis for Windows")</h2>
+    <p>Executes <strong>30+ real Windows security checks</strong> across 9 categories (<code>BOOT</code>, <code>DEF</code>, <code>KERN</code>, <code>AUTH</code>, <code>NET</code>, <code>PS</code>, <code>LOG</code>, <code>PERSIST</code>, <code>PATCH</code>) mapped to CIS Benchmarks, NIST 800-53, MITRE ATT&amp;CK, and Microsoft Security Baselines—with a Hardening Index (0–100) and backup-snapshotted <strong>One-Click Safe Hardening Profile</strong>.</p>
+    <div style="margin:20px 0 32px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#070e1c;">
+      <img src="assets/screenshots/wsoc-ui-security.png" alt="Real screenshot of WSOC v3.0 Lynis-style Windows Security Auditing and Hardening console" style="width:100%;height:auto;display:block;" />
+    </div>
+
+    <h2 style="margin-top:38px;">2. Windows Logs Manager (Event Log Toggle Switches + Disk Log Audit)</h2>
+    <p>Inspect every Windows Event Log channel (<code>Get-WinEvent -ListLog *</code>) with search, filters (Enabled, Disabled, Oversized &ge;10 MB, Core Windows, Third-Party), live <strong>Enabled/Disabled toggle switches</strong> (<code>wevtutil sl</code> with critical-log guard warnings), Clear actions, CSV export, plus a <strong>Third-Party &amp; OS Disk Log Files</strong> scanner.</p>
+    <div style="margin:20px 0 32px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#070e1c;">
+      <img src="assets/screenshots/wsoc-ui-logs.png" alt="Real screenshot of WSOC v3.0 Windows Logs Manager listing 487 Event Log channels with toggle switches" style="width:100%;height:auto;display:block;" />
+    </div>
+
+    <h2 style="margin-top:38px;">3. Safe Driver Center (Zero Shady Driver Updaters)</h2>
+    <p>Third-party "Driver Booster" tools bundle bloatware and broken INF packages. WSOC uses only official Windows mechanisms and direct HTTPS vendor portals.</p>
+    <div style="margin:20px 0 32px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#070e1c;">
+      <img src="assets/screenshots/wsoc-ui-drivers.png" alt="Real screenshot of WSOC v3.0 Driver Center showing NVIDIA, AMD, Intel portals and signed PnP driver inventory" style="width:100%;height:auto;display:block;" />
+    </div>
+    <ul>
+      <li><strong>Signed PnP Driver Inventory:</strong> Queries <code>Win32_PnPSignedDriver</code> for GPU, Network, Audio, Storage, Chipset, USB, and Bluetooth drivers, flagging unsigned or aging vendor drivers.</li>
+      <li><strong>Windows Update WHQL Scan:</strong> Uses the official <code>Microsoft.Update.Session</code> COM API to check for certified Microsoft driver updates.</li>
+      <li><strong>Full Driver Backup Export:</strong> Exports third-party OEM drivers cleanly with <code>pnputil.exe /export-driver * &lt;folder&gt;</code> before upgrading.</li>
+      <li><strong>Verified Vendor Portals:</strong> Detects NVIDIA, AMD, and Intel GPUs and links directly to official HTTPS pages and verified WinGet companion apps.</li>
+    </ul>
+
+    <h2 style="margin-top:38px;">3. Network Engineer Toolkit &amp; Compliance Reports</h2>
+    <p>Inspect physical adapters, verify <code>autotuninglevel=normal</code> and <code>rss=enabled</code>, run 4-ping ICMP latency/jitter/packet-loss benchmarks (Gateway, 1.1.1.1, 8.8.8.8, 9.9.9.9), run raw uncached UDP DNS resolver speed tests, test TCP port reachability, and export tamper-evident <strong>HTML / JSON / CSV</strong> compliance reports stamped with a <strong>SHA-256 digest</strong>.</p>
+
+    <div class="cli-box" style="margin:18px 0 36px;">
+      <code class="cli-cmd">WSOC.exe --audit --report json --output C:\Reports\soc-audit.json</code>
+    </div>
+
+    <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">
+      <a class="btn btn-primary" href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">Download WSOC v3.0 Enterprise</a>
+      <a class="btn btn-secondary" href="gaming-ready.html">Explore Gaming Ready Mode &rarr;</a>
+      <a class="btn btn-secondary" href="./">Back to Homepage</a>
+    </div>
+  </main>
+
+  <footer id="siteFooter" class="site-footer-pro">
+    <div class="container">
+      <div class="footer-status-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="dot-live" aria-hidden="true"></span>
+          <strong>WSOC Enterprise v3.0.0</strong>
+          <span style="color:#64748b;">&bull;</span>
+          <span style="color:#94a3b8;">100% Native .NET 10 WPF &bull; Zero Batch Scripts &bull; Zero Telemetry</span>
+        </div>
+        <div class="footer-status-pills">
+          <span class="footer-status-chip is-green">88/88 TESTS PASS</span>
+          <span class="footer-status-chip">MIT LICENSE</span>
+          <span class="footer-status-chip">SHA-256 VERIFIED</span>
+          <span class="footer-status-chip">WIN 10 / 11 24H2–26H2</span>
+        </div>
+      </div>
+
+      <div class="footer-grid-pro">
+        <div class="footer-brand-panel">
+          <a href="./" class="brand" style="margin-bottom:10px;display:inline-flex;">
+            <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#0b162c" stroke="#38bdf8" stroke-width="2.4"/>
+              <rect x="13" y="13" width="17" height="17" rx="3.5" fill="#00b4ff"/>
+              <rect x="34" y="13" width="17" height="17" rx="3.5" fill="#38bdf8"/>
+              <rect x="13" y="34" width="17" height="17" rx="3.5" fill="#0284c7"/>
+              <rect x="34" y="34" width="17" height="17" rx="3.5" fill="#10b981"/>
+            </svg>
+            <span class="brand-stack">
+              <span class="brand-title-row">WSOC <span class="brand-ver-pill">v3.0</span></span>
+              <span class="brand-sub">ENTERPRISE COMMAND</span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            Free, open-source Windows 11 &amp; 10 native desktop optimizer (<code>WSOC.exe</code>) combining <strong>RAM Cleaner</strong>, <strong>Junk Cleaner</strong>, <strong>Performance Engine</strong>, <strong>DFIR Logs Toggle</strong>, <strong>Gaming Ready</strong>, <strong>Driver Center</strong>, and <strong>SOC Hardening</strong>.
+          </p>
+          <div class="footer-action-pair">
+            <a class="footer-dl-btn" href="WSOC-v3.0.0-Enterprise-win-x64.zip" download="WSOC-v3.0.0-Enterprise-win-x64.zip">Download v3.0 ZIP</a>
+            <a class="footer-donate-pill" href="https://www.paypal.com/ncp/payment/NC6X9GYLLUP7G" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#34d399" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              Support via PayPal
+            </a>
+          </div>
+          <div class="footer-brand-meta">
+            <span style="color:#34d399;">&#9679; Open Source MIT</span>
+            <span>&bull;</span>
+            <span>Windows 10/11 x64</span>
+            <span>&bull;</span>
+            <span>Zero wmic</span>
+          </div>
+        </div>
+
+        <nav class="footer-col-pro" aria-label="Product and Modules">
+          <h3>Product &amp; Suite</h3>
+          <ul>
+            <li><a href="./">Command Dashboard</a></li>
+            <li><a href="index.html#screenshots">Live UI Screenshots</a></li>
+            <li><a href="index.html#az-strategies">Junk Cleaner &amp; Engine</a></li>
+            <li><a href="gaming-ready.html">Gaming Ready Mode</a></li>
+            <li><a href="driver-center-and-soc-audit.html">Driver Center &amp; SOC</a></li>
+            <li><a href="index.html#cli-builder">Interactive CLI Builder</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col-pro" aria-label="Alternative Comparisons">
+          <h3>Comparisons</h3>
+          <ul>
+            <li><a href="alternatives/index.html">All 10 Comparisons</a></li>
+            <li><a href="alternatives/ccleaner-alternative.html">CCleaner Alternative</a></li>
+            <li><a href="alternatives/bleachbit-vs-wsoc.html">BleachBit vs WSOC</a></li>
+            <li><a href="alternatives/microsoft-pc-manager-vs-wsoc.html">PC Manager vs WSOC</a></li>
+            <li><a href="alternatives/chris-titus-winutil-vs-wsoc.html">WinUtil vs WSOC</a></li>
+            <li><a href="alternatives/best-free-pc-cleaners-windows-11-2026.html">2026 Cleaner Ranking</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col-pro" aria-label="Windows Optimization Guides">
+          <h3>Windows Guides</h3>
+          <ul>
+            <li><a href="guides/index.html">Browse All 508 Guides</a></li>
+            <li><a href="guides/wmic-not-recognized-windows-11-24h2-fix.html">Fix WMIC in Win 11 24H2</a></li>
+            <li><a href="guides/how-to-run-ssd-trim-windows-11.html">SSD TRIM Guide</a></li>
+            <li><a href="guides/clear-chrome-cache-without-deleting-passwords.html">Browser Cache Cleanup</a></li>
+            <li><a href="guides/clean-winsxs-folder-safely-dism.html">DISM WinSxS Cleanup</a></li>
+            <li><a href="guides/c-drive-full-windows-11.html">Fix C: Drive Full</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col-pro" aria-label="Trust, Policies and Support">
+          <h3>Trust &amp; Support</h3>
+          <ul>
+            <li><a href="about.html">About Xpert4Cyber</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="disclaimer.html">Software Disclaimer</a></li>
+            <li><a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/issues" target="_blank" rel="noopener noreferrer">GitHub Issues &amp; Bugs</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-svg-divider" aria-hidden="true">
+        <svg viewBox="0 0 1400 16" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="shFootG" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00b4ff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+              <stop offset="80%" stop-color="#34d399" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="8" x2="1400" y2="8" stroke="#162947" stroke-width="1"/>
+          <rect x="-260" y="7" width="260" height="2" fill="url(#shFootG)">
+            <animate attributeName="x" from="-260" to="1420" dur="4.4s" repeatCount="indefinite"/>
+          </rect>
+        </svg>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div class="footer-bottom-left">
+          <span>&copy; 2026 WSOC &mdash; Windows Speed Optimizer &amp; Junk Cleaner &bull; Developed by</span>
+          <a class="dev-badge" href="https://github.com/xpert4cyber" target="_blank" rel="noopener noreferrer" aria-label="Developed by Xpert4Cyber on GitHub">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="#10b981" class="dev-badge-dot"/>
+              <circle cx="12" cy="12" r="9.5" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="16 8">
+                <animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="5s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+            <span class="dev-badge-text">Xpert4Cyber</span>
+          </a>
+        </div>
+        <div class="footer-bottom-links">
+          <a href="guides/wsoc-dryrun-cli-automation-guide.html">CLI Guide</a>
+          <a href="SHA256SUMS.txt">SHA256SUMS</a>
+          <a href="sitemap.xml">XML Sitemap</a>
+          <a href="llms.txt">LLMs Index</a>
+          <a href="llms-full.txt">LLMs Full</a>
+          <a href="https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+        <span class="footer-bottom-build">v3.0.0 &bull; win-x64</span>
+      </div>
+    </div>
+  </footer>
+  <!-- Scroll-Progress Go-To-Top Button -->
+  <button class="go-top-progress" id="goTopFloat" type="button" aria-label="Scroll back to top (0%)" title="Back to top">
+    <svg class="gtp-svg" viewBox="0 0 60 60" width="58" height="58" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gtpRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00b4ff"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#34d399"/>
+        </linearGradient>
+      </defs>
+      <circle class="gtp-track" cx="30" cy="30" r="26" stroke="#162a48" stroke-width="3.5"/>
+      <circle class="gtp-arc" id="gtpArc" cx="30" cy="30" r="26" stroke="url(#gtpRingGrad)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"/>
+    </svg>
+    <span class="gtp-core" aria-hidden="true">
+      <svg class="gtp-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 19V5"/>
+        <path d="M6 11l6-6 6 6"/>
+      </svg>
+      <span class="gtp-pct" id="gtpPct">0%</span>
+      <span class="gtp-lbl">TOP</span>
+    </span>
+  </button>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

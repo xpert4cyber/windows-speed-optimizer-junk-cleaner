@@ -1,4 +1,6 @@
-# Search Engine & AI Search Crawler Directives
+# Search Engine, AI Search & Agentic Crawler Directives
+# Separate groups by crawler purpose (search vs training vs user-triggered).
+
 User-agent: Googlebot
 Allow: /
 
@@ -14,6 +16,7 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# AI Search Citability Crawlers (Answer Engines & AI Search)
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -27,6 +30,19 @@ User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot
+Allow: /
+
+# Generative Training / Grounding Crawlers (Open-Source Documentation Policy)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 User-agent: *

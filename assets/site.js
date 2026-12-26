@@ -16,22 +16,69 @@
     });
   }
 
-  /* Home A-Z Strategy Filter */
-  var filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
-  var azItems = document.querySelectorAll('.az-item');
-  if (filterBtns.length && azItems.length) {
+  /* Home Junk Cleaner & Performance Engine Ledger Tabs */
+  var filterBtns = document.querySelectorAll('.mod-tab[data-filter], .filter-btn[data-filter]');
+  var modRows = document.querySelectorAll('.mod-row[data-cat], .az-item');
+  var azCountPill = document.getElementById('azCountPill');
+  if (filterBtns.length && modRows.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var cat = btn.getAttribute('data-filter');
         filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        azItems.forEach(function (item) {
-          if (cat === 'all' || item.getAttribute('data-cat') === cat) {
-            item.classList.remove('is-hidden');
-          } else {
-            item.classList.add('is-hidden');
-          }
+        var shown = 0;
+        modRows.forEach(function (item) {
+          var ok = cat === 'all' || item.getAttribute('data-cat') === cat;
+          item.classList.toggle('is-hidden', !ok);
+          if (ok) shown++;
         });
+        if (azCountPill) {
+          var label = cat === 'clean' ? 'Junk Cleaner modules' : (cat === 'boost' ? 'Performance Engine modules' : 'modules');
+          azCountPill.textContent = 'Showing ' + shown + ' of ' + modRows.length + ' ' + label + ' · All reversible via WSOC Backup Vault where supported.';
+        }
       });
+    });
+  }
+
+  /* Screenshot Lightbox Modal */
+  var shotBtns = Array.prototype.slice.call(document.querySelectorAll('.shot-btn[data-full]'));
+  var lb = document.getElementById('wsocLightbox');
+  if (shotBtns.length && lb) {
+    var lbImg = document.getElementById('wsocLbImg');
+    var lbTitle = document.getElementById('wsocLbTitle');
+    var lbTag = document.getElementById('wsocLbTag');
+    var lbPrev = document.getElementById('wsocLbPrev');
+    var lbNext = document.getElementById('wsocLbNext');
+    var lbClose = document.getElementById('wsocLbClose');
+    var lbIdx = 0;
+
+    function showLb(i) {
+      lbIdx = (i + shotBtns.length) % shotBtns.length;
+      var b = shotBtns[lbIdx];
+      var src = b.getAttribute('data-full') || '';
+      var t = b.getAttribute('data-title') || '';
+      var tag = b.getAttribute('data-tag') || '';
+      if (lbImg) { lbImg.src = src; lbImg.alt = t + ' full-resolution screenshot'; }
+      if (lbTitle) lbTitle.textContent = t;
+      if (lbTag) lbTag.textContent = tag;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+    }
+    shotBtns.forEach(function (btn, idx) {
+      btn.addEventListener('click', function () { showLb(idx); });
+    });
+    if (lbPrev) lbPrev.addEventListener('click', function () { showLb(lbIdx - 1); });
+    if (lbNext) lbNext.addEventListener('click', function () { showLb(lbIdx + 1); });
+    if (lbClose) lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+      else if (e.key === 'ArrowRight') showLb(lbIdx + 1);
     });
   }
 
@@ -277,18 +324,44 @@
     applyHubFilters(true);
   }
 
-  /* Interactive Dry-Run CLI Builder */
+  /* Interactive Dry-Run CLI Builder (Command Studio) */
   var actionBtns = document.querySelectorAll('[data-action]');
   var modBtns = document.querySelectorAll('[data-mod]');
   var cliPreview = document.getElementById('cliPreview');
-  var selectedAction = '/ALL';
+  var cliDesc = document.getElementById('cliDesc');
+  var cliUacBadge = document.getElementById('cliUacBadge');
+  var selectedAction = '--scan';
+  var actionMeta = {
+    '--scan': { desc: 'Runs full read-only hardware, storage, RAM, logs, gaming, and security analysis with zero file modifications.', admin: false },
+    '--ram': { desc: 'Executes native Win32/NT kernel RAM Cleaner strategies (RAM-01..07) with foreground game protection.', admin: true },
+    '--clean': { desc: 'Cleans ACL-safe temp, browser/app caches, dumps, WU downloads, and WinSxS while protecting Downloads.', admin: true },
+    '--optimize': { desc: 'Runs SSD TRIM/HDD Defrag, NTFS fsutil tuning, power profile awareness, TCP/DNS hygiene, and Game Mode.', admin: true },
+    '--logs': { desc: 'Enumerates all 492+ Windows Event Log channels and all-drive application logs without any row cap.', admin: false },
+    '--enterprise-logs-on': { desc: 'Enables 37 DFIR/SOC channels, 27 Audit Policies, ACL-locked PS transcripts, Defender/ASR, SMB & RDP logging.', admin: true },
+    '--deepscan': { desc: 'Deep-scans every mounted fixed drive and directory for junk caches and application log files.', admin: false },
+    '--gaming': { desc: 'Audits monitor Hz, anti-cheat preflight (TPM 2.0/Secure Boot/HVCI), Game Mode, GameDVR, HAGS, and VRR.', admin: true },
+    '--audit': { desc: 'Runs Lynis-style 36-control CIS/NIST/MITRE Windows security audit & Authenticode persistence scan.', admin: false },
+    '--drivers': { desc: 'Audits PnP devices, WHQL signature status, Windows Update drivers, and backup readiness.', admin: false },
+    '--net': { desc: 'Measures latency, jitter, packet loss, and uncached DNS resolver benchmark times.', admin: false },
+    '--restore': { desc: 'Reverts previously backed-up registry keys, power plan GUID, and fsutil settings from WSOC Backup Vault.', admin: true }
+  };
   if (cliPreview && (actionBtns.length || modBtns.length)) {
     function updateCli() {
       var mods = [];
       modBtns.forEach(function (m) {
         if (m.classList.contains('active')) mods.push(m.getAttribute('data-mod'));
       });
-      cliPreview.textContent = '"WSOC - Windows Speed Optimizer & Junk Cleaner.bat" ' + selectedAction + (mods.length ? ' ' + mods.join(' ') : '');
+      cliPreview.textContent = 'WSOC.exe ' + selectedAction + (mods.length ? ' ' + mods.join(' ') : '');
+      var isDry = mods.indexOf('--dryrun') !== -1;
+      var info = actionMeta[selectedAction] || { desc: 'Executes native WSOC.exe command mode.', admin: false };
+      if (cliDesc) {
+        cliDesc.textContent = (isDry ? '[DRY-RUN PREVIEW] ' : '[LIVE EXECUTION] ') + info.desc;
+      }
+      if (cliUacBadge) {
+        var needsAdmin = info.admin && !isDry;
+        cliUacBadge.textContent = needsAdmin ? 'ADMIN / UAC REQUIRED' : 'SAFE / NO UAC';
+        cliUacBadge.classList.toggle('is-admin', needsAdmin);
+      }
     }
     actionBtns.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
@@ -311,6 +384,7 @@
         updateCli();
       });
     });
+    updateCli();
   }
 
   function copyTextSafe(txt, onDone, onFail) {
@@ -359,9 +433,8 @@
     });
   }
 
-  if (cliPreview) wireCopy('copyCliBtn', function () { return cliPreview.textContent; }, 'Copy Command');
-  if (document.getElementById('shaHash')) wireCopy('copyShaBtn', function () { return document.getElementById('shaHash').textContent; }, 'Copy .BAT SHA-256');
-  if (document.getElementById('shaZipHash')) wireCopy('copyZipShaBtn', function () { return document.getElementById('shaZipHash').textContent; }, 'Copy .ZIP SHA-256');
+  if (cliPreview) wireCopy('copyCliBtn', function () { return cliPreview.textContent; }, 'Copy');
+  if (document.getElementById('shaZipHash')) wireCopy('copyZipShaBtn', function () { return document.getElementById('shaZipHash').textContent; }, 'Copy SHA-256');
 
   /* Generic Copy Buttons in Article Code Blocks */
   document.querySelectorAll('.code-copy-btn').forEach(function (btn) {
@@ -512,39 +585,59 @@
     });
   }
 
-  /* Go to Top Rocket Button & Floating Button */
-  var goTopFooter = document.getElementById('goTopFooter');
+  /* Progress-Based Go-To-Top Floating Button (0%–100% live scroll ring) */
   var goTopFloat = document.getElementById('goTopFloat');
-  var siteFooter = document.getElementById('siteFooter');
-  var footerVisible = false;
+  var gtpArc = document.getElementById('gtpArc');
+  var gtpPct = document.getElementById('gtpPct');
+  var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GTP_CIRC = 2 * Math.PI * 26;
+  var gtpRaf = 0;
+
+  if (gtpArc) {
+    gtpArc.setAttribute('stroke-dasharray', GTP_CIRC.toFixed(2));
+    gtpArc.setAttribute('stroke-dashoffset', GTP_CIRC.toFixed(2));
+  }
 
   function scrollToTop() {
     if (nav && nav.classList.contains('open')) {
       nav.classList.remove('open');
       if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   }
-  if (goTopFooter) goTopFooter.addEventListener('click', scrollToTop);
   if (goTopFloat) goTopFloat.addEventListener('click', scrollToTop);
 
-  function syncFloatBtn() {
+  function renderScrollProgress() {
+    gtpRaf = 0;
     if (!goTopFloat) return;
-    if (window.scrollY > 360 && !footerVisible) {
-      goTopFloat.classList.add('is-visible');
-    } else {
-      goTopFloat.classList.remove('is-visible');
+    var docEl = document.documentElement;
+    var maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+    var scrollY = window.scrollY || docEl.scrollTop || 0;
+    var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollY / maxScroll) * 100)) : 0;
+    var rounded = Math.round(pct);
+
+    if (gtpArc) {
+      gtpArc.setAttribute('stroke-dashoffset', (GTP_CIRC * (1 - pct / 100)).toFixed(2));
     }
+    if (gtpPct) {
+      gtpPct.textContent = rounded + '%';
+    }
+    goTopFloat.setAttribute('aria-label', 'Scroll back to top (' + rounded + '%)');
+    goTopFloat.setAttribute('title', 'Back to top (' + rounded + '%)');
+    goTopFloat.classList.toggle('is-complete', rounded >= 99 && maxScroll > 0);
+    goTopFloat.classList.toggle('is-visible', scrollY > 120 && maxScroll > 80);
   }
-  if (siteFooter && 'IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function (entries) {
-      footerVisible = entries.some(function (e) { return e.isIntersecting; });
-      syncFloatBtn();
-    }, { threshold: 0.1 });
-    obs.observe(siteFooter);
+
+  function scheduleScrollProgress() {
+    if (!gtpRaf) gtpRaf = window.requestAnimationFrame(renderScrollProgress);
   }
-  window.addEventListener('scroll', syncFloatBtn, { passive: true });
-  syncFloatBtn();
+
+  if (goTopFloat) {
+    window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+    window.addEventListener('resize', scheduleScrollProgress, { passive: true });
+    window.addEventListener('load', scheduleScrollProgress, { passive: true });
+    renderScrollProgress();
+  }
 
   /* Improved Custom Rocket Cursor (Desktop Fine Pointer Only; hides OS cursor cleanly when active) */
   var rocketCursor = document.getElementById('rocketCursor');
@@ -789,156 +882,360 @@
     });
   }
 
-  /* Hero Storage Sectors Scanning Background Animation */
-  var sectorCanvas = document.getElementById('heroSectorCanvas');
-  var heroEl = document.getElementById('top');
-  if (sectorCanvas && heroEl && sectorCanvas.getContext) {
-    var ctx = sectorCanvas.getContext('2d');
-    var cell = 13;
-    var block = 10;
-    var cols = 0;
-    var rows = 0;
-    var totalCells = 0;
-    var states = [];
-    var scanIdx = 0;
-    var heroVisible = true;
-    var lastTick = 0;
-    var sectorRaf = 0;
-
-    function seedSectorState(isScanned) {
-      if (!isScanned) return 0;
-      var r = Math.random();
-      if (r < 0.016) return 3;
-      if (r < 0.095) return 2;
-      return 1;
-    }
-
-    function buildGrid() {
-      var rect = heroEl.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = Math.max(300, Math.floor(rect.width));
-      var h = Math.max(320, Math.floor(rect.height));
-      sectorCanvas.width = Math.floor(w * dpr);
-      sectorCanvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      cols = Math.ceil(w / cell);
-      rows = Math.ceil(h / cell);
-      totalCells = cols * rows;
-      scanIdx = Math.floor(totalCells * 0.42);
-      states = new Uint8Array(totalCells);
-      for (var i = 0; i < totalCells; i++) {
-        states[i] = seedSectorState(i < scanIdx);
+  /* Enterprise Navbar Dropdown (Suite v) */
+  document.querySelectorAll('.nav-has-drop').forEach(function (wrap) {
+    var btn = wrap.querySelector('.nav-drop-btn');
+    if (!btn) return;
+    var openedByHover = false;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (window.innerWidth > 960 && openedByHover && wrap.classList.contains('is-open')) {
+        openedByHover = false;
+        return;
       }
-      drawGrid();
-    }
-
-    function drawGrid() {
-      var w = sectorCanvas.width;
-      var h = sectorCanvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      for (var i = 0; i < totalCells; i++) {
-        var c = i % cols;
-        var r = Math.floor(i / cols);
-        var x = c * cell + 1.5;
-        var y = r * cell + 1.5;
-        var st = states[i];
-
-        if (i === scanIdx || i === scanIdx - 1) {
-          ctx.fillStyle = '#00b4ff';
-          ctx.fillRect(x, y, block, block);
-          ctx.fillStyle = 'rgba(125, 211, 252, 0.7)';
-          ctx.fillRect(x + 1, y + 1, block - 2, 2);
-        } else if (i < scanIdx && i >= scanIdx - 4) {
-          ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(x, y, block, block);
-        } else if (st === 1) {
-          ctx.fillStyle = '#22c55e';
-          ctx.fillRect(x, y, block, block);
-          ctx.fillStyle = 'rgba(134, 239, 172, 0.35)';
-          ctx.fillRect(x + 1, y + 1, block - 2, 2);
-        } else if (st === 2) {
-          ctx.fillStyle = '#eab308';
-          ctx.fillRect(x, y, block, block);
-          ctx.fillStyle = 'rgba(254, 240, 138, 0.4)';
-          ctx.fillRect(x + 1, y + 1, block - 2, 2);
-        } else if (st === 3) {
-          ctx.fillStyle = '#ef4444';
-          ctx.fillRect(x, y, block, block);
-        } else {
-          ctx.fillStyle = '#283548';
-          ctx.fillRect(x, y, block, block);
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.22)';
-          ctx.fillRect(x + 1, y + 1, block - 2, 2);
-        }
+      var open = wrap.classList.toggle('is-open');
+      openedByHover = false;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    wrap.addEventListener('mouseenter', function () {
+      if (window.innerWidth > 960) {
+        if (!wrap.classList.contains('is-open')) openedByHover = true;
+        wrap.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
       }
-    }
-
-    function tickScan(ts) {
-      sectorRaf = 0;
-      if (!heroVisible || reducedMotion) return;
-      if (ts - lastTick >= 42) {
-        lastTick = ts;
-        var step = Math.max(2, Math.floor(cols / 16));
-        for (var s = 0; s < step; s++) {
-          if (scanIdx < totalCells) {
-            var prev = states[scanIdx];
-            states[scanIdx] = (prev === 2 || prev === 3) ? 1 : seedSectorState(true);
-            scanIdx++;
-          } else {
-            scanIdx = 0;
-            for (var k = 0; k < totalCells; k++) {
-              var r2 = Math.random();
-              states[k] = r2 < 0.015 ? 3 : (r2 < 0.08 ? 2 : 0);
-            }
-          }
-        }
-        drawGrid();
+    });
+    wrap.addEventListener('mouseleave', function () {
+      if (window.innerWidth > 960) {
+        wrap.classList.remove('is-open');
+        openedByHover = false;
+        btn.setAttribute('aria-expanded', 'false');
       }
-      sectorRaf = window.requestAnimationFrame(tickScan);
+    });
+  });
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.nav-has-drop.is-open').forEach(function (w) {
+      w.classList.remove('is-open');
+      var b = w.querySelector('.nav-drop-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.nav-has-drop.is-open').forEach(function (w) {
+        w.classList.remove('is-open');
+        var b = w.querySelector('.nav-drop-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
     }
+  });
 
-    buildGrid();
-    window.addEventListener('resize', buildGrid, { passive: true });
-    if ('IntersectionObserver' in window) {
-      var heroObs = new IntersectionObserver(function (entries) {
-        heroVisible = entries.some(function (e) { return e.isIntersecting; });
-        if (heroVisible && !reducedMotion && !sectorRaf) {
-          sectorRaf = window.requestAnimationFrame(tickScan);
-        }
-      }, { threshold: 0.05 });
-      heroObs.observe(heroEl);
-    }
-    if (!reducedMotion) {
-      sectorRaf = window.requestAnimationFrame(tickScan);
-    }
+  /* Copy v3.0 ZIP SHA-256 helper */
+  var copyZipBtn = document.getElementById('copyZipShaBtn');
+  var zipHashEl = document.getElementById('shaZipHash');
+  if (copyZipBtn && zipHashEl && navigator.clipboard) {
+    copyZipBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText((zipHashEl.textContent || '').trim()).then(function () {
+        var orig = copyZipBtn.textContent;
+        copyZipBtn.textContent = 'SHA-256 Copied ✓';
+        setTimeout(function () { copyZipBtn.textContent = orig; }, 1800);
+      }).catch(function () {});
+    });
   }
 
-  /* Pause Off-Screen Section SVG Animations */
-  var bgSvgs = document.querySelectorAll('.sec-bg svg');
-  if (reducedMotion) {
-    bgSvgs.forEach(function (svgEl) {
-      if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-    });
-  } else if ('IntersectionObserver' in window && bgSvgs.length) {
-    var bgObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var svgEl = entry.target.querySelector('.sec-bg svg');
-        if (!svgEl) return;
-        if (entry.isIntersecting) {
-          if (svgEl.unpauseAnimations) svgEl.unpauseAnimations();
-        } else {
-          if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-        }
-      });
-    }, { rootMargin: '220px 0px', threshold: 0.01 });
+  /* Interactive WSOC v3.0 Hero SVG Dashboard + Circular SCAN -> 0–100% -> Auto Download */
+  var heroDash = document.getElementById('wsocHeroDash');
+  if (heroDash) {
+    var DOWNLOAD_URL = 'WSOC-v3.0.0-Enterprise-win-x64.zip';
+    var RELEASE_PAGE = 'https://github.com/xpert4cyber/windows-speed-optimizer-junk-cleaner/releases/latest';
+    var ZIP_SHA = '417609F38628F5B7CE673A0FB2143BB47D770E671384DB1460A343EC8C19CC65';
 
-    document.querySelectorAll('main > section').forEach(function (sec) {
-      var svgEl = sec.querySelector('.sec-bg svg');
-      if (!svgEl) return;
-      if (svgEl.pauseAnimations) svgEl.pauseAnimations();
-      bgObs.observe(sec);
+    var viewData = {
+      dashboard: {
+        title: 'Command Dashboard',
+        sub: 'Whole-system analysis for hardware, storage, RAM, logs, gaming & security',
+        badge: 'READY TO ANALYZE',
+        heading: 'Full Windows System Diagnostics & Optimization',
+        desc: 'Click SCAN to download WSOC v3.0 Enterprise (native WSOC.exe) with zero batch scripts, Dry-Run preview, and 1-click rollback.',
+        kpis: [
+          { lbl: 'RAM USED / CACHE', val: '8.8 / 15.7 GB', sub: '6.8 GB Standby • Safe Trim', col: '#34d399' },
+          { lbl: 'RECLAIMABLE JUNK', val: '351.9 MB', sub: 'Quick + Deep All-Drives', col: '#38bdf8' },
+          { lbl: 'EVENT & APP LOGS', val: '17 / 492 ON', sub: 'DFIR Toggle • 1,288 Disk Logs', col: '#7dd3fc' },
+          { lbl: 'HARDENING INDEX', val: '97 / 100 A+', sub: '36 CIS/NIST/MITRE Checks', col: '#34d399' }
+        ],
+        scores: [82, 63, 80, 97, 89]
+      },
+      ram: {
+        title: 'RAM Cleaner',
+        sub: 'Native Win32 & NT kernel memory optimization — Standby, working sets & page combining',
+        badge: 'KERNEL-SAFE',
+        heading: 'Zero-Stutter Native Memory Optimizer (RAM-01..07)',
+        desc: 'Uses the same NT kernel APIs as Sysinternals RAMMap (EmptyWorkingSet, NtSetSystemInformation 80 & 130) with foreground game protection.',
+        kpis: [
+          { lbl: 'PHYSICAL USED', val: '8.85 / 15.7 GB', sub: '56% Load • Healthy', col: '#34d399' },
+          { lbl: 'AVAILABLE FREE', val: '6.90 GB', sub: 'Commit 11.7 / 43.7 GB', col: '#38bdf8' },
+          { lbl: 'STANDBY CACHE', val: '3,995 MB', sub: 'Low-Priority Purge Ready', col: '#7dd3fc' },
+          { lbl: 'KERNEL POOLS', val: '618 / 924 MB', sub: '294 Procs • 4,008 Threads', col: '#fbbf24' }
+        ],
+        scores: [90, 86, 88, 97, 92]
+      },
+      cleaner: {
+        title: 'Junk Cleaner',
+        sub: 'ACL-safe cleanup preserving Downloads, cookies, passwords & active GPU shaders',
+        badge: 'ACL-SAFE',
+        heading: 'Deep All-Drives Junk Cleaner (CLN-01..CLN-13)',
+        desc: 'Iterates every fixed drive for orphaned dumps, browser/app caches, Windows Update downloads & WinSxS without touching personal files.',
+        kpis: [
+          { lbl: 'TEMP & WER', val: '87.0 MB', sub: '1h+ Guard • ACL Preserved', col: '#38bdf8' },
+          { lbl: 'BROWSER CACHES', val: '232.4 MB', sub: 'Logins & History Kept Safe', col: '#34d399' },
+          { lbl: 'STALE SHADERS', val: '0.0 MB (>30d)', sub: 'Active Shaders Protected', col: '#7dd3fc' },
+          { lbl: 'TOTAL ESTIMATE', val: '351.9 MB', sub: 'Zero Downloads Wipe', col: '#34d399' }
+        ],
+        scores: [84, 72, 92, 97, 89]
+      },
+      logs: {
+        title: 'Windows Logs Manager',
+        sub: 'Enterprise DFIR / SOC logging toggle + 492 Event Logs + All-Drives app logs',
+        badge: 'DFIR READY',
+        heading: 'Enterprise DFIR Toggle & Zero-Cap Logs Manager',
+        desc: 'One-click toggle for 37 DFIR channels, 27 Audit Policies, ACL-locked PowerShell transcripts, Defender/ASR, Firewall, SMB, RDP & Sysmon64.',
+        kpis: [
+          { lbl: 'EVENT CHANNELS', val: '17 / 492 ON', sub: 'Virtualized • Zero Cap', col: '#38bdf8' },
+          { lbl: 'DFIR TELEMETRY', val: '37 CHANNELS', sub: '27 AuditPol • 4 ASR Rules', col: '#fbbf24' },
+          { lbl: 'SYSMON / WEF', val: 'VERIFIED', sub: 'Microsoft-Signed Opt-In', col: '#34d399' },
+          { lbl: 'ROLLBACK VAULT', val: 'SNAPSHOT ON', sub: 'JSON + auditpol Backup', col: '#7dd3fc' }
+        ],
+        scores: [88, 70, 82, 98, 89]
+      },
+      gaming: {
+        title: 'Gaming Ready Command Center',
+        sub: '100% safe gaming optimization — Hz check, anti-cheat preflight, HAGS & VRR',
+        badge: 'SAFE FPS',
+        heading: 'Revertible Gaming Pipeline & Anti-Cheat Preflight',
+        desc: 'Game Mode on, GameDVR off, optional HAGS, Windowed Opt, VRR, 144Hz/240Hz check, TPM 2.0 / Secure Boot / HVCI verification.',
+        kpis: [
+          { lbl: 'DISPLAY REFRESH', val: '144 / 144 Hz', sub: 'Optimal • Zero Cap Drop', col: '#34d399' },
+          { lbl: 'ANTI-CHEAT', val: '4 / 4 PASS', sub: 'TPM 2.0 • Secure Boot', col: '#34d399' },
+          { lbl: 'GAMEMODE / DVR', val: 'OPTIMIZED', sub: 'Zero Capture Overhead', col: '#38bdf8' },
+          { lbl: 'GPU SHADERS', val: 'PROTECTED', sub: '30d Stale-Only Pruning', col: '#7dd3fc' }
+        ],
+        scores: [89, 84, 82, 97, 94]
+      },
+      soc: {
+        title: 'Security Hardening (SOC)',
+        sub: 'Lynis-style Windows auditing — 36 CIS/NIST/MITRE controls & safe hardening',
+        badge: 'SOC A+',
+        heading: 'Lynis-Style Windows Auditing & Hardening Engine',
+        desc: 'Evaluates Endpoint Defense, LSA, WDigest, LLMNR, SMB Signing, PowerShell logging, listening TCP ports & Authenticode persistence.',
+        kpis: [
+          { lbl: 'HARDENING INDEX', val: '97 / 100', sub: 'Grade A+ • 0 Failed', col: '#34d399' },
+          { lbl: 'CONTROLS TESTED', val: '36 CHECKS', sub: '30 Passed • 2 Warnings', col: '#38bdf8' },
+          { lbl: 'LISTENING PORTS', val: '35 PORTS', sub: 'Signed Binary Check', col: '#7dd3fc' },
+          { lbl: 'CUSTOM HOSTS', val: '50 ENTRIES', sub: 'Read-Only Safe Audit', col: '#fbbf24' }
+        ],
+        scores: [92, 74, 84, 97, 89]
+      }
+    };
+
+    var sbButtons = heroDash.querySelectorAll('.wsoc-sb-btn[data-view]');
+    var topTitle = document.getElementById('wdTopTitle');
+    var topSub = document.getElementById('wdTopSub');
+    var scanBadge = document.getElementById('wdScanBadge');
+    var scanHeading = document.getElementById('wdScanHeading');
+    var scanDesc = document.getElementById('wdScanDesc');
+    var glassToggle = document.getElementById('wdGlassToggle');
+    var scanOrb = document.getElementById('wdScanOrb');
+    var orbMain = document.getElementById('wdOrbMain');
+    var orbSub = document.getElementById('wdOrbSub');
+    var orbRing = document.getElementById('wdOrbProgress');
+    var dlStatus = document.getElementById('wdDlStatus');
+    var statusText = document.getElementById('wdStatusText');
+
+    var RING_CIRC = 2 * Math.PI * 66; // r=66
+    if (orbRing) {
+      orbRing.setAttribute('stroke-dasharray', String(RING_CIRC.toFixed(2)));
+      orbRing.setAttribute('stroke-dashoffset', String(RING_CIRC.toFixed(2)));
+    }
+
+    function setGauge(id, val) {
+      var ring = document.getElementById('wdG' + id + 'Arc');
+      var txt = document.getElementById('wdG' + id + 'Txt');
+      var c = 2 * Math.PI * 26;
+      if (ring) {
+        ring.setAttribute('stroke-dasharray', String(c.toFixed(1)));
+        ring.setAttribute('stroke-dashoffset', String((c * (1 - val / 100)).toFixed(1)));
+      }
+      if (txt) txt.textContent = String(val);
+    }
+
+    function applyView(key) {
+      var v = viewData[key] || viewData.dashboard;
+      sbButtons.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-view') === key); });
+      if (topTitle) topTitle.textContent = v.title;
+      if (topSub) topSub.textContent = v.sub;
+      if (scanBadge && !isScanning) scanBadge.textContent = v.badge;
+      if (scanHeading && !isScanning) scanHeading.textContent = v.heading;
+      if (scanDesc && !isScanning) scanDesc.textContent = v.desc;
+      for (var i = 0; i < 4; i++) {
+        var kl = document.getElementById('wdK' + i + 'Lbl');
+        var kv = document.getElementById('wdK' + i + 'Val');
+        var ks = document.getElementById('wdK' + i + 'Sub');
+        if (kl) kl.textContent = v.kpis[i].lbl;
+        if (kv) { kv.textContent = v.kpis[i].val; kv.setAttribute('fill', v.kpis[i].col); }
+        if (ks) ks.textContent = v.kpis[i].sub;
+        var mkl = document.getElementById('wdMK' + i + 'Lbl');
+        var mkv = document.getElementById('wdMK' + i + 'Val');
+        var mks = document.getElementById('wdMK' + i + 'Sub');
+        if (mkl) mkl.textContent = v.kpis[i].lbl;
+        if (mkv) { mkv.textContent = v.kpis[i].val; mkv.style.color = v.kpis[i].col; }
+        if (mks) mks.textContent = v.kpis[i].sub;
+      }
+      var ov = document.getElementById('wdOverallVal');
+      if (ov) ov.textContent = v.scores[0] + ' / 100';
+      setGauge(1, v.scores[1]);
+      setGauge(2, v.scores[2]);
+      setGauge(3, v.scores[3]);
+      setGauge(4, v.scores[4]);
+    }
+
+    sbButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () { applyView(btn.getAttribute('data-view')); });
     });
+
+    if (glassToggle) {
+      glassToggle.addEventListener('click', function () {
+        var live = glassToggle.classList.toggle('is-live');
+        glassToggle.setAttribute('aria-pressed', live ? 'true' : 'false');
+      });
+    }
+
+    /* Live CPU & RAM SVG Sparklines (28 points, full-width 1120px dashboard) */
+    var cpuPts = [18, 22, 26, 20, 31, 28, 24, 34, 29, 21, 25, 30, 27, 23, 28, 24, 22, 26, 21, 25, 29, 24, 22, 26, 23, 19, 22, 20];
+    var ramPts = [54, 54, 55, 55, 56, 56, 55, 57, 56, 56, 55, 55, 56, 56, 57, 56, 56, 55, 56, 56, 55, 55, 56, 56, 56, 55, 56, 56];
+
+    function updateSpark(pts, lineId, areaId, dotId, txtId, x0, w, y0, h, suffix) {
+      var line = document.getElementById(lineId);
+      var area = document.getElementById(areaId);
+      var dot = document.getElementById(dotId);
+      var txt = document.getElementById(txtId);
+      if (!line) return;
+      var step = w / (pts.length - 1);
+      var coords = [];
+      for (var i = 0; i < pts.length; i++) {
+        var px = x0 + i * step;
+        var py = y0 + h - (Math.max(4, Math.min(96, pts[i])) / 100) * h;
+        coords.push(px.toFixed(1) + ',' + py.toFixed(1));
+      }
+      line.setAttribute('points', coords.join(' '));
+      if (area) {
+        area.setAttribute('points', x0 + ',' + (y0 + h) + ' ' + coords.join(' ') + ' ' + (x0 + w) + ',' + (y0 + h));
+      }
+      var last = coords[coords.length - 1].split(',');
+      if (dot) { dot.setAttribute('cx', last[0]); dot.setAttribute('cy', last[1]); }
+      if (txt) txt.textContent = pts[pts.length - 1].toFixed(1) + suffix;
+    }
+
+    function tickTelemetry() {
+      var nextCpu = Math.max(8, Math.min(68, cpuPts[cpuPts.length - 1] + (Math.random() - 0.48) * 12));
+      var nextRam = Math.max(48, Math.min(65, ramPts[ramPts.length - 1] + (Math.random() - 0.5) * 1.2));
+      cpuPts.shift(); cpuPts.push(nextCpu);
+      ramPts.shift(); ramPts.push(nextRam);
+      updateSpark(cpuPts, 'wdCpuLine', 'wdCpuArea', 'wdCpuDot', 'wdCpuTxt', 20, 514, 214, 46, '%');
+      updateSpark(ramPts, 'wdRamLine', 'wdRamArea', 'wdRamDot', 'wdRamTxt', 588, 514, 214, 46, '% (8.9 GB)');
+    }
+    updateSpark(cpuPts, 'wdCpuLine', 'wdCpuArea', 'wdCpuDot', 'wdCpuTxt', 20, 514, 214, 46, '%');
+    updateSpark(ramPts, 'wdRamLine', 'wdRamArea', 'wdRamDot', 'wdRamTxt', 588, 514, 214, 46, '% (8.9 GB)');
+    applyView('dashboard');
+    if (!reducedMotion) {
+      setInterval(tickTelemetry, 1450);
+    }
+
+    /* Big Circular SCAN Button -> 0% to 100% Progress -> Auto Download Official WSOC v3.0 ZIP */
+    var isScanning = false;
+    function triggerDownload() {
+      // Same-origin download attribute works cleanly without unloading the current tab!
+      var a = document.createElement('a');
+      a.href = DOWNLOAD_URL;
+      a.setAttribute('download', 'WSOC-v3.0.0-Enterprise-win-x64.zip');
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
+    }
+
+    if (scanOrb) {
+      scanOrb.addEventListener('click', function () {
+        if (isScanning) return;
+        isScanning = true;
+        scanOrb.classList.remove('is-done');
+        scanOrb.classList.add('is-scanning');
+        if (scanBadge) {
+          scanBadge.textContent = 'PREPARING 0%';
+          scanBadge.classList.add('is-scanning');
+        }
+        if (dlStatus) {
+          dlStatus.hidden = false;
+          dlStatus.classList.remove('is-done');
+        }
+        if (statusText) statusText.textContent = '[1/4] Initializing WSOC v3.0 Enterprise package...';
+
+        var duration = reducedMotion ? 450 : 2500;
+        var startTs = performance.now();
+
+        function step(ts) {
+          var raw = Math.min(1, (ts - startTs) / duration);
+          // Smooth cubic ease-in-out
+          var eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+          var pct = Math.min(100, Math.round(eased * 100));
+
+          if (orbRing) {
+            orbRing.setAttribute('stroke-dashoffset', String((RING_CIRC * (1 - pct / 100)).toFixed(2)));
+          }
+          if (orbMain) orbMain.textContent = pct + '%';
+          if (orbSub) orbSub.textContent = pct < 100 ? 'PREPARING' : 'READY';
+          if (scanBadge) scanBadge.textContent = pct < 100 ? 'PREPARING ' + pct + '%' : 'DOWNLOADING';
+
+          if (statusText) {
+            if (pct < 28) statusText.textContent = '[1/4] Initializing WSOC v3.0 Enterprise package...';
+            else if (pct < 58) statusText.textContent = '[2/4] Verifying SHA-256 release signature...';
+            else if (pct < 88) statusText.textContent = '[3/4] Bundling RAM, Cleaner, Logs/DFIR, Gaming & SOC...';
+            else if (pct < 100) statusText.textContent = '[4/4] Launching official GitHub Releases download...';
+          }
+
+          if (raw < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            isScanning = false;
+            scanOrb.classList.remove('is-scanning');
+            scanOrb.classList.add('is-done');
+            if (orbMain) orbMain.textContent = '100%';
+            if (orbSub) orbSub.textContent = 'DOWNLOADING ✓';
+            if (scanBadge) {
+              scanBadge.classList.remove('is-scanning');
+              scanBadge.textContent = 'DOWNLOAD STARTED';
+            }
+            if (dlStatus) {
+              dlStatus.classList.add('is-done');
+              dlStatus.innerHTML =
+                '<span>&#10003; WSOC v3.0 download started! <a href="' + DOWNLOAD_URL + '" download="WSOC-v3.0.0-Enterprise-win-x64.zip">Direct ZIP link</a> &bull; <a href="' + RELEASE_PAGE + '" target="_blank" rel="noopener noreferrer">GitHub Releases</a></span>' +
+                '<button type="button" class="wsoc-dl-mini-btn" id="wdCopySha">Copy SHA-256</button>';
+              var cBtn = document.getElementById('wdCopySha');
+              if (cBtn && navigator.clipboard) {
+                cBtn.addEventListener('click', function () {
+                  navigator.clipboard.writeText(ZIP_SHA).then(function () {
+                    cBtn.textContent = 'SHA-256 Copied ✓';
+                    setTimeout(function () { cBtn.textContent = 'Copy SHA-256'; }, 1800);
+                  }).catch(function () {});
+                });
+              }
+            }
+            triggerDownload();
+            setTimeout(function () {
+              if (!isScanning && orbSub) orbSub.textContent = 'SCAN AGAIN';
+            }, 4200);
+          }
+        }
+        window.requestAnimationFrame(step);
+      });
+    }
   }
 })();

@@ -1,7 +1,7 @@
 {
-  "name": "WSOC - Windows Speed Optimizer & Junk Cleaner",
-  "short_name": "WSOC Optimizer",
-  "description": "Free, reversible Windows 11 & 10 speed optimizer and A-Z junk cleaner (.bat).",
+  "name": "WSOC Enterprise v3.0 — Windows Speed Optimizer & Security Command Center",
+  "short_name": "WSOC v3.0",
+  "description": "Free, open-source Windows 11 & 10 desktop software (WSOC.exe) with Whole-System Scan, Junk Optimizer, Performance Engine, Windows Logs Manager, Gaming Ready, Driver Center, and Lynis-style Security Hardening.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
